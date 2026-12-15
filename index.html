@@ -116,7 +116,7 @@ header a,header button{pointer-events:auto}
     <div>
       <div class="lab" data-k="h0">Telecom engineer · Lead Developer — Gran Canaria, Spain</div>
       <h1>GABRIEL<span>GIL<i></i></span></h1>
-      <p class="lead" data-k="h1" data-html>I build software <em>end to end</em> for agencies and startups: from the first sketch to the platform people use.</p>
+      <p class="lead" data-k="h1" data-html>I build software <em>end to end</em>: from the signal and the sensor to the web, the app or the platform people actually use.</p>
       <div class="row">
         <a class="btn p" href="#contact" data-k="c1">Work with me</a>
         <a class="btn" href="#work" data-k="c2">See the work</a>
@@ -125,9 +125,6 @@ header a,header button{pointer-events:auto}
     </div>
     <figure class="fig">
       <img src="art/caliper.svg" alt="Isometric drawing: a digital caliper on a machined black plinth, measuring a blue part" width="720" height="520">
-      <span class="tagl b" style="left:8%;top:14%" data-k="t1">Measured first</span>
-      <span class="tagl" style="right:4%;top:30%" data-k="t2">Built to spec</span>
-      <span class="tagl" style="left:30%;bottom:10%" data-k="t3">Shipped to production</span>
     </figure>
   </div>
 </section>
@@ -156,28 +153,23 @@ header a,header button{pointer-events:auto}
 
 
 <style>
-.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:clamp(40px,6vw,72px)}
-.sv{border:1.5px solid var(--ink);border-radius:16px;padding:20px 22px 24px;background:#EAE9E4;display:flex;flex-direction:column}
-.sv img{width:100%;height:auto;aspect-ratio:720/520;object-fit:contain;margin:-6px 0 6px}
-.sv h3{font-size:clamp(30px,3vw,40px);margin:6px 0 10px}
-.sv p{color:var(--soft);font-size:17px;margin:0}
-.sv.cta{background:var(--blue);border-color:var(--blue);color:#fff;justify-content:flex-end;min-height:280px}
-.sv.cta h3{color:#fff}.sv.cta p{color:#D9DCFF}.sv.cta em{color:#fff}
-.sv.cta a{margin-top:20px;align-self:flex-start;border-color:#fff;color:#fff}
-@media(max-width:1000px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:620px){.svc{grid-template-columns:minmax(0,1fr)}}
+.sl{margin-top:clamp(36px,5vw,64px);border-top:2px solid var(--ink)}
+.sr{display:grid;grid-template-columns:200px minmax(0,1fr) minmax(0,1.1fr);gap:clamp(16px,3vw,40px);align-items:center;padding:22px 0;border-bottom:1px solid var(--line)}
+.sr img{width:100%;height:auto}
+.sr h3{font-size:clamp(30px,3.4vw,46px)}
+.sr p{margin:0;color:var(--soft)}
+@media(max-width:760px){.sr{grid-template-columns:120px minmax(0,1fr)}.sr p{grid-column:1 / 3}}
 </style>
 <section class="band" id="services" style="padding-top:0">
   <div class="wrap">
     <div class="lab sec" data-k="v0">02 — Services</div>
     <h2 class="big" data-k="v1" data-html>What I<br><em>build</em>.</h2>
-    <div class="svc">
-      <article class="sv"><img src="art/build.svg" alt="" loading="lazy"><span class="lab b">Next.js · React</span><h3 data-k="v2">Design to production</h3><p data-k="v2b">Your Figma turned into a fast, responsive web app. No design yet? I design a clean interface as part of the job.</p></article>
-      <article class="sv"><img src="art/saas.svg" alt="" loading="lazy"><span class="lab b">Node · PostgreSQL</span><h3 data-k="v3">Platforms and SaaS</h3><p data-k="v3b">Accounts and roles, dashboards, bookings, payments and admin panels on a solid data model.</p></article>
-      <article class="sv"><img src="art/ai.svg" alt="" loading="lazy"><span class="lab b">APIs · LLMs</span><h3 data-k="v4">Integrations and AI</h3><p data-k="v4b">APIs, webhooks and the glue between tools, plus AI assistants and automations that remove manual work.</p></article>
-      <article class="sv"><img src="art/cloud.svg" alt="" loading="lazy"><span class="lab b">Docker · Kubernetes</span><h3 data-k="v5">Cloud and DevOps</h3><p data-k="v5b">Containers, Kubernetes, CI/CD and monitoring, so it stays up after launch day.</p></article>
-      <article class="sv"><img src="art/iot.svg" alt="" loading="lazy"><span class="lab b">IoT · Raspberry Pi</span><h3 data-k="v6">Connected systems</h3><p data-k="v6b">From the sensor to the dashboard: devices, gateways and real-time panels for industry.</p></article>
-      <article class="sv cta"><h3 data-k="v7" data-html>Got an <em>idea</em>?</h3><p data-k="v7b">Tell me what you need. Within 48 hours you get scope, price and dates.</p><a class="btn" href="#contact" data-k="v7c">Let's talk</a></article>
+    <div class="sl">
+      <div class="sr"><img src="art/build.svg" alt="" loading="lazy"><h3 data-k="v2">Webs and web apps</h3><p data-k="v2b">From your Figma, or from a conversation if there's no design yet. Mostly Next.js and React.</p></div>
+      <div class="sr"><img src="art/saas.svg" alt="" loading="lazy"><h3 data-k="v3">Platforms and SaaS</h3><p data-k="v3b">The part users don't see: accounts, roles, bookings, payments, admin panels. Syncbiosis charges school fees by SEPA every month.</p></div>
+      <div class="sr"><img src="art/ai.svg" alt="" loading="lazy"><h3 data-k="v4">Integrations and AI</h3><p data-k="v4b">Connecting tools that don't talk to each other, and assistants like Atenta, which books real appointments over WhatsApp.</p></div>
+      <div class="sr"><img src="art/cloud.svg" alt="" loading="lazy"><h3 data-k="v5">Cloud and Kubernetes</h3><p data-k="v5b">I led my company's backend migration to Kubernetes. I can set up yours, or just the CI/CD.</p></div>
+      <div class="sr"><img src="art/iot.svg" alt="" loading="lazy"><h3 data-k="v6">Hardware and IoT</h3><p data-k="v6b">My background is telecom engineering: Raspberry Pi, sensors, gateways and the dashboards that read them.</p></div>
     </div>
   </div>
 </section>
@@ -232,33 +224,29 @@ header a,header button{pointer-events:auto}
 <div class="strip" aria-label="Clients"><div class="tr" id="strip"></div></div>
 
 <style>
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:clamp(40px,6vw,72px)}
-.steps div{border-top:2px solid var(--ink);padding-top:18px}
-.steps h3{font-size:34px;margin:10px 0 12px}
-.steps p{color:var(--soft);font-size:17px}
-.offers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:48px}
-.of{border:1.5px solid var(--ink);border-radius:14px;padding:26px}
-.of.on{background:var(--ink);color:var(--bg)}
-.of.on .lab{color:#B9B8B2}
-.of strong{display:block;font:850 clamp(40px,4.5vw,60px)/1 var(--sans);font-stretch:72%;text-transform:uppercase;margin:14px 0}
-.of p{margin:0;font-size:17px;opacity:.8}
-@media(max-width:860px){.steps,.offers{grid-template-columns:minmax(0,1fr)}}
+.ag{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);margin-top:clamp(28px,4vw,48px)}
+.ag p{font-size:clamp(19px,1.8vw,23px);line-height:1.5;color:var(--ink)}
+.ag p.s{color:var(--soft)}
+.terms{border-top:2px solid var(--ink);padding-top:18px}
+.terms div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:18px}
+.terms b{font-weight:700;white-space:nowrap}
+@media(max-width:860px){.ag{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band" id="agencies">
   <div class="wrap">
     <div class="lab sec" data-k="g0">05 — For agencies</div>
     <h2 class="big" data-k="g1" data-html>You keep<br>the <em>client</em>.</h2>
-    <p style="font-size:clamp(20px,2vw,26px);line-height:1.35;margin-top:28px;max-width:40ch" data-k="g2">I build it under your brand: white-label development for design and marketing agencies, on time and without noise.</p>
-    <div class="steps">
-      <div><span class="lab b">1 / 4</span><h3 data-k="s1">Brief</h3><p data-k="s1b">Send the design or the idea. Within 48 hours: scope, fixed price and date.</p></div>
-      <div><span class="lab b">2 / 4</span><h3 data-k="s2">Build</h3><p data-k="s2b">Short cycles with a preview link you can show your client any time.</p></div>
-      <div><span class="lab b">3 / 4</span><h3 data-k="s3">Deliver</h3><p data-k="s3b">Under your brand, with documented code that belongs to you or your client.</p></div>
-      <div><span class="lab b">4 / 4</span><h3 data-k="s4">Maintain</h3><p data-k="s4b">Fixes, updates and new features with a small monthly retainer.</p></div>
-    </div>
-    <div class="offers">
-      <div class="of on"><span class="lab" data-k="o1">Fixed-price project</span><strong data-k="o1p">from €1,900</strong><p data-k="o1b">A complete website or web app with clear scope and delivery date.</p></div>
-      <div class="of"><span class="lab" data-k="o2">Monthly retainer</span><strong data-k="o2p">20 h / month</strong><p data-k="o2b">Reserved hours for your client work, prepaid each month.</p></div>
-      <div class="of"><span class="lab" data-k="o3">Hourly support</span><strong data-k="o3p">On demand</strong><p data-k="o3b">A feature, an integration, a bug or a deployment.</p></div>
+    <div class="ag">
+      <div>
+        <p data-k="g2">If your agency designs and sells, but nobody on the team builds the hard part, I can be that person. Login, bookings, payments, an integration that keeps breaking: send it over.</p>
+        <p class="s" data-k="g3">I work under your name if you prefer. You get a preview link to show your client while it's being built, and documented code at the end.</p>
+      </div>
+      <div class="terms">
+        <div><span data-k="g4">Closed-scope project</span><b data-k="g4b">from €1,900</b></div>
+        <div><span data-k="g5">Monthly hours for ongoing work</span><b data-k="g5b">20 h / month</b></div>
+        <div><span data-k="g6">One-off fix or feature</span><b data-k="g6b">by the hour</b></div>
+        <div><span data-k="g7">Languages</span><b data-k="g7b">English, Spanish</b></div>
+      </div>
     </div>
   </div>
 </section>
@@ -277,8 +265,8 @@ header a,header button{pointer-events:auto}
 <section class="band contact" id="contact">
   <div class="wrap">
     <div class="lab sec" data-k="k0">06 — Contact · cota 1.949 m</div>
-    <h2 class="big" data-k="k1" data-html>Let's build<br>it <em>together</em>.</h2>
-    <p style="font-size:clamp(20px,2vw,26px);line-height:1.35;margin-top:28px;max-width:40ch;color:#CFCEC8" data-k="k2">Send me the brief or the design. Within 48 hours you'll have scope, price and dates.</p>
+    <h2 class="big" data-k="k1" data-html>Write<br><em>to me</em>.</h2>
+    <p style="font-size:clamp(20px,2vw,26px);line-height:1.35;margin-top:28px;max-width:40ch;color:#CFCEC8" data-k="k2">Tell me what you need, even if it's half an idea. I usually reply the same day.</p>
     <div class="mailbox">
       <code id="em">cotaengstudio@gmail.com</code>
       <button class="btn p" id="copy" type="button" data-k="k3">Copy email</button>
@@ -316,7 +304,7 @@ const wk=[
  {k:T("My studio","Mi estudio"),n:"COTA",d:T("The website of my custom digital engineering studio: software, apps, artificial intelligence, data and IoT, with one point of contact from start to finish.","La web de mi estudio de ingeniería digital a medida: software, apps, inteligencia artificial, datos e IoT, con un único interlocutor de principio a fin."),t:["Own brand","Custom software","AI","IoT"],u:"https://cota-studio-kohl.vercel.app",l:"cota-studio-kohl.vercel.app"}
 ];
 const strip=["Frantana","Armonía Show","Muxgo","La Casa del Abuelo","Comercial Rovesa","Syncbiosis","LuxOps","Grupo Boluda","La Fábrica Tropical","H2TRAIN"];
-const es={h0:"Ingeniero de Telecomunicación · Lead Developer — Gran Canaria",h1:"Construyo software <em>de principio a fin</em> para agencias y startups: del primer boceto a la plataforma que usa la gente.",t1:"Medido antes",t2:"Hecho a medida",t3:"En producción",v0:"02 — Servicios",v1:"Lo que<br><em>construyo</em>.",v2:"Del diseño a producción",v2b:"Tu Figma convertido en una web app rápida y responsive. ¿Sin diseño? Diseño la interfaz como parte del trabajo.",v3:"Plataformas y SaaS",v3b:"Cuentas y roles, paneles, reservas, pagos y administración sobre un modelo de datos sólido.",v4:"Integraciones e IA",v4b:"APIs, webhooks y la unión entre herramientas, más asistentes de IA y automatizaciones que eliminan trabajo manual.",v5:"Cloud y DevOps",v5b:"Contenedores, Kubernetes, CI/CD y monitorización, para que siga en pie después del lanzamiento.",v6:"Sistemas conectados",v6b:"Del sensor al panel: dispositivos, gateways y paneles en tiempo real para la industria.",v7:"¿Tienes una <em>idea</em>?",v7b:"Cuéntame lo que necesitas. En 48 horas tienes alcance, precio y fechas.",v7c:"Hablemos",c1:"Trabajemos juntos",c2:"Ver proyectos",sc:"Desliza para subir",a0:"01 — Sobre mí",a1:"Soy Gabriel, <em>ingeniero de telecomunicaciones</em>. He trabajado en un laboratorio acústico, en una fábrica, en software para el puerto y en un proyecto europeo de investigación. Hoy soy Lead Developer y, desde mi estudio Cota, construyo software completo: hardware, datos, apps y webs.",fa:"Formación",fa1:"Grado y Máster en Ing. de Telecomunicación · ULPGC",fb:"Base",fb1:"Gran Canaria, en remoto para todo el mundo",fc:"En producción",fc1:"11 webs y plataformas",fd:"Hago",fd1:"Software, cloud, IoT, datos, IA y web",e0:"03 — Trayectoria",e1:"Más que<br><em>webs</em>.",w0:"04 — Once webs en producción",w1:"Trabajo<br><em>seleccionado</em>.",g0:"05 — Para agencias",g1:"Tú te quedas<br>con el <em>cliente</em>.",g2:"Yo lo construyo con tu marca: desarrollo en marca blanca para agencias de diseño y marketing, en plazo y sin ruido.",s1:"Brief",s1b:"Me mandas el diseño o la idea. En 48 horas: alcance, precio cerrado y fecha.",s2:"Desarrollo",s2b:"Ciclos cortos con un enlace de vista previa para enseñar a tu cliente cuando quieras.",s3:"Entrega",s3b:"Con tu marca y con código documentado que es tuyo o de tu cliente.",s4:"Mantenimiento",s4b:"Arreglos, actualizaciones y nuevas funciones con una pequeña cuota mensual.",o1:"Proyecto a precio cerrado",o1p:"desde 1.900 €",o1b:"Una web o web app completa con alcance y fecha de entrega claros.",o2:"Bolsa mensual",o2p:"20 h / mes",o2b:"Horas reservadas para el trabajo de tus clientes, pagadas por adelantado cada mes.",o3:"Soporte por horas",o3p:"Bajo demanda",o3b:"Una funcionalidad, una integración, un error o un despliegue.",k0:"06 — Contacto · cota 1.949 m",k1:"Construyámoslo<br><em>juntos</em>.",k2:"Mándame el brief o el diseño. En 48 horas tendrás alcance, precio y fechas.",k3:"Copiar correo",k4:"Escribir un correo",k5:"Has llegado a la cima · Pico de las Nieves, 1.949 m"};
+const es={h0:"Ingeniero de Telecomunicación · Lead Developer — Gran Canaria",h1:"Construyo software <em>de principio a fin</em>: de la señal y el sensor a la web, la app o la plataforma que usa la gente.",v0:"02 — Servicios",v1:"Lo que<br><em>construyo</em>.",v2:"Webs y web apps",v2b:"Desde tu Figma, o desde una conversación si aún no hay diseño. Sobre todo con Next.js y React.",v3:"Plataformas y SaaS",v3b:"La parte que el usuario no ve: cuentas, roles, reservas, pagos, paneles de administración. Syncbiosis cobra cada mes las cuotas de las academias por SEPA.",v4:"Integraciones e IA",v4b:"Conectar herramientas que no se hablan entre sí, y asistentes como Atenta, que reserva citas reales por WhatsApp.",v5:"Cloud y Kubernetes",v5b:"Lideré la migración del backend de mi empresa a Kubernetes. Puedo montar el tuyo, o solo el CI/CD.",v6:"Hardware e IoT",v6b:"Vengo de la ingeniería de telecomunicación: Raspberry Pi, sensores, gateways y los paneles que los leen.",c1:"Trabajemos juntos",c2:"Ver proyectos",sc:"Desliza para subir",a0:"01 — Sobre mí",a1:"Soy Gabriel, <em>ingeniero de telecomunicaciones</em>. He trabajado en un laboratorio acústico, en una fábrica, en software para el puerto y en un proyecto europeo de investigación. Hoy soy Lead Developer y, desde mi estudio Cota, construyo software completo: hardware, datos, apps y webs.",fa:"Formación",fa1:"Grado y Máster en Ing. de Telecomunicación · ULPGC",fb:"Base",fb1:"Gran Canaria, en remoto para todo el mundo",fc:"En producción",fc1:"11 webs y plataformas",fd:"Hago",fd1:"Software, cloud, IoT, datos, IA y web",e0:"03 — Trayectoria",e1:"Más que<br><em>webs</em>.",w0:"04 — Once webs en producción",w1:"Trabajo<br><em>seleccionado</em>.",g0:"05 — Para agencias",g1:"Tú te quedas<br>con el <em>cliente</em>.",g2:"Si tu agencia diseña y vende, pero en el equipo nadie construye la parte difícil, puedo ser esa persona. Login, reservas, pagos, una integración que siempre falla: pásamelo.",g3:"Trabajo con tu nombre si lo prefieres. Tienes un enlace de vista previa para enseñárselo a tu cliente mientras lo construyo, y código documentado al final.",g4:"Proyecto con alcance cerrado",g4b:"desde 1.900 €",g5:"Horas mensuales para trabajo continuo",g5b:"20 h / mes",g6:"Un arreglo o una funcionalidad suelta",g6b:"por horas",g7:"Idiomas",g7b:"Español, inglés",k0:"06 — Contacto · cota 1.949 m",k1:"Escríbeme<em>.</em>",k2:"Cuéntame lo que necesitas, aunque sea media idea. Suelo responder el mismo día.",k3:"Copiar correo",k4:"Escribir un correo",k5:"Has llegado a la cima · Pico de las Nieves, 1.949 m"};
 let lang="en";
 try{lang=localStorage.getItem("gg-lang")||"en"}catch(e){}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
