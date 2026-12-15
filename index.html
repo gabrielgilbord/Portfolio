@@ -59,18 +59,23 @@ header a,header button{pointer-events:auto}
 </header>
 
 <style>
-.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;padding-top:120px}
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden;padding-top:110px}
 .topo{position:absolute;inset:0;width:100%;height:100%}
-.topo path{fill:none;stroke:#8F8E8A;stroke-width:1.1;opacity:.75}
-.topo path.hi{stroke:var(--blue);stroke-width:2.4;opacity:1}
+.topo path{fill:none;stroke:#8F8E8A;stroke-width:1;opacity:.45}
+.topo path.hi{stroke:var(--blue);stroke-width:2.2;opacity:.9}
 .topo text{font:400 20px var(--mono);fill:#77776F}
 .topo text.hl{fill:var(--blue)}
-.hero .wrap{position:relative;width:100%}
-.hero h1{font-size:clamp(84px,17vw,250px);line-height:.84;margin:18px 0 32px}
+.hero .wrap{position:relative;width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(16px,3vw,48px);align-items:center}
+.hero h1{font-size:clamp(72px,10.5vw,168px);line-height:.84;margin:18px 0 28px}
 .hero h1 span{display:block;padding-left:.45em}
 .hero h1 i{display:inline-block;width:.13em;height:.13em;border-radius:50%;background:var(--blue);margin-left:.02em}
-.hero .lead{font-size:clamp(22px,2.6vw,34px);line-height:1.25;letter-spacing:-.01em;max-width:30ch}
-.hero .row{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:36px}
+.hero .lead{font-size:clamp(21px,2.1vw,30px);line-height:1.25;letter-spacing:-.01em;max-width:28ch}
+.hero .row{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:32px}
+.fig{position:relative;margin:0}
+.fig img{width:100%;height:auto;display:block;filter:drop-shadow(0 30px 40px rgba(14,16,17,.18))}
+.fig .tagl{position:absolute;font:400 13px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink);background:var(--bg);border:1.5px solid var(--ink);border-radius:999px;padding:6px 12px;white-space:nowrap}
+.fig .tagl.b{color:var(--blue);border-color:var(--blue)}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.fig{order:2;max-width:560px}.fig .tagl{display:none}}
 </style>
 <section class="band hero" id="top">
   <svg class="topo" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M806 430 L806 432 L805 433 L805 435 L804 437 L804 438 L803 440 L802 441 L801 443 L799 444 L798 445 L796 447 L795 448 L793 449 L791 450 L789 450 L787 451 L785 451 L782 452 L780 452 L778 452 L776 452 L774 452 L772 453 L771 453 L769 453 L767 453 L765 454 L764 454 L762 455 L760 455 L758 456 L756 456 L754 457 L752 457 L749 458 L747 458 L745 458 L742 458 L740 458 L738 457 L735 457 L733 456 L731 455 L729 454 L728 453 L726 451 L725 450 L723 449 L722 447 L721 446 L720 444 L719 443 L718 441 L718 440 L717 438 L717 436 L716 435 L716 433 L716 432 L716 430 L716 428 L717 427 L718 425 L719 424 L720 422 L721 421 L722 420 L723 419 L725 417 L726 416 L728 415 L729 414 L731 413 L732 412 L733 411 L735 410 L736 409 L737 408 L739 407 L740 406 L742 405 L744 404 L746 404 L748 403 L750 403 L752 402 L754 402 L756 402 L758 402 L760 402 L762 403 L764 403 L766 403 L768 404 L770 405 L771 405 L773 406 L775 406 L777 407 L779 407 L781 408 L783 408 L785 409 L787 409 L789 410 L791 410 L793 411 L795 412 L797 413 L799 414 L800 416 L802 417 L803 418 L804 420 L805 422 L805 423 L806 425 L806 427 L806 428 L806 430Z"/>
@@ -108,14 +113,22 @@ header a,header button{pointer-events:auto}
 <path d="M2569 430 L2585 497 L2599 566 L2608 636 L2613 707 L2614 780 L2610 853 L2599 927 L2581 1001 L2555 1074 L2521 1146 L2478 1215 L2426 1282 L2365 1344 L2295 1403 L2218 1456 L2134 1504 L2044 1546 L1950 1582 L1852 1614 L1753 1641 L1653 1664 L1553 1683 L1453 1701 L1354 1717 L1256 1732 L1158 1746 L1060 1761 L961 1775 L861 1789 L760 1802 L657 1814 L552 1822 L445 1828 L338 1829 L229 1824 L121 1813 L15 1795 L-88 1770 L-187 1737 L-280 1697 L-366 1650 L-445 1597 L-515 1538 L-576 1474 L-629 1407 L-672 1337 L-706 1266 L-733 1193 L-752 1121 L-763 1049 L-768 978 L-767 908 L-759 840 L-747 774 L-728 711 L-704 649 L-673 590 L-637 533 L-596 480 L-548 430 L-495 384 L-437 341 L-375 303 L-311 270 L-244 241 L-177 216 L-111 195 L-48 177 L12 162 L67 148 L117 136 L160 123 L197 109 L229 94 L256 75 L278 54 L298 29 L317 1 L335 -31 L354 -64 L377 -99 L402 -135 L432 -171 L467 -205 L506 -237 L550 -266 L598 -291 L649 -311 L704 -328 L760 -340 L818 -348 L877 -353 L937 -355 L997 -355 L1058 -353 L1120 -349 L1183 -345 L1248 -341 L1315 -336 L1384 -330 L1456 -324 L1530 -316 L1607 -306 L1686 -294 L1766 -278 L1846 -258 L1926 -234 L2004 -206 L2079 -173 L2150 -135 L2216 -92 L2277 -45 L2333 5 L2382 59 L2426 116 L2464 175 L2497 236 L2525 299 L2549 364 L2569 430Z"/>
 <text x="1151" y="230" class="hl">1476</text><text x="881" y="282">1609</text><text x="735" y="437">1949</text></svg>
   <div class="wrap">
-    <div class="lab" data-k="h0">Telecom engineer · Lead Developer — Gran Canaria, Spain</div>
-    <h1>GABRIEL<span>GIL<i></i></span></h1>
-    <p class="lead" data-k="h1" data-html>I build software <em>end to end</em>: from the signal and the sensor to the web, app or platform people use.</p>
-    <div class="row">
-      <a class="btn p" href="#contact" data-k="c1">Work with me</a>
-      <a class="btn" href="#work" data-k="c2">See the work</a>
-      <span class="lab" data-k="sc">Scroll to climb</span>
+    <div>
+      <div class="lab" data-k="h0">Telecom engineer · Lead Developer — Gran Canaria, Spain</div>
+      <h1>GABRIEL<span>GIL<i></i></span></h1>
+      <p class="lead" data-k="h1" data-html>I build software <em>end to end</em> for agencies and startups: from the first sketch to the platform people use.</p>
+      <div class="row">
+        <a class="btn p" href="#contact" data-k="c1">Work with me</a>
+        <a class="btn" href="#work" data-k="c2">See the work</a>
+        <span class="lab" data-k="sc">Scroll to climb</span>
+      </div>
     </div>
+    <figure class="fig">
+      <img src="art/caliper.svg" alt="Isometric drawing: a digital caliper on a machined black plinth, measuring a blue part" width="720" height="520">
+      <span class="tagl b" style="left:8%;top:14%" data-k="t1">Measured first</span>
+      <span class="tagl" style="right:4%;top:30%" data-k="t2">Built to spec</span>
+      <span class="tagl" style="left:30%;bottom:10%" data-k="t3">Shipped to production</span>
+    </figure>
   </div>
 </section>
 
@@ -141,6 +154,34 @@ header a,header button{pointer-events:auto}
   </div>
 </section>
 
+
+<style>
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:clamp(40px,6vw,72px)}
+.sv{border:1.5px solid var(--ink);border-radius:16px;padding:20px 22px 24px;background:#EAE9E4;display:flex;flex-direction:column}
+.sv img{width:100%;height:auto;aspect-ratio:720/520;object-fit:contain;margin:-6px 0 6px}
+.sv h3{font-size:clamp(30px,3vw,40px);margin:6px 0 10px}
+.sv p{color:var(--soft);font-size:17px;margin:0}
+.sv.cta{background:var(--blue);border-color:var(--blue);color:#fff;justify-content:flex-end;min-height:280px}
+.sv.cta h3{color:#fff}.sv.cta p{color:#D9DCFF}.sv.cta em{color:#fff}
+.sv.cta a{margin-top:20px;align-self:flex-start;border-color:#fff;color:#fff}
+@media(max-width:1000px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.svc{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="services" style="padding-top:0">
+  <div class="wrap">
+    <div class="lab sec" data-k="v0">02 — Services</div>
+    <h2 class="big" data-k="v1" data-html>What I<br><em>build</em>.</h2>
+    <div class="svc">
+      <article class="sv"><img src="art/build.svg" alt="" loading="lazy"><span class="lab b">Next.js · React</span><h3 data-k="v2">Design to production</h3><p data-k="v2b">Your Figma turned into a fast, responsive web app. No design yet? I design a clean interface as part of the job.</p></article>
+      <article class="sv"><img src="art/saas.svg" alt="" loading="lazy"><span class="lab b">Node · PostgreSQL</span><h3 data-k="v3">Platforms and SaaS</h3><p data-k="v3b">Accounts and roles, dashboards, bookings, payments and admin panels on a solid data model.</p></article>
+      <article class="sv"><img src="art/ai.svg" alt="" loading="lazy"><span class="lab b">APIs · LLMs</span><h3 data-k="v4">Integrations and AI</h3><p data-k="v4b">APIs, webhooks and the glue between tools, plus AI assistants and automations that remove manual work.</p></article>
+      <article class="sv"><img src="art/cloud.svg" alt="" loading="lazy"><span class="lab b">Docker · Kubernetes</span><h3 data-k="v5">Cloud and DevOps</h3><p data-k="v5b">Containers, Kubernetes, CI/CD and monitoring, so it stays up after launch day.</p></article>
+      <article class="sv"><img src="art/iot.svg" alt="" loading="lazy"><span class="lab b">IoT · Raspberry Pi</span><h3 data-k="v6">Connected systems</h3><p data-k="v6b">From the sensor to the dashboard: devices, gateways and real-time panels for industry.</p></article>
+      <article class="sv cta"><h3 data-k="v7" data-html>Got an <em>idea</em>?</h3><p data-k="v7b">Tell me what you need. Within 48 hours you get scope, price and dates.</p><a class="btn" href="#contact" data-k="v7c">Let's talk</a></article>
+    </div>
+  </div>
+</section>
+
 <style>
 .tl{position:relative;margin-top:clamp(48px,7vw,96px);padding-left:72px}
 .tl::before{content:"";position:absolute;left:21px;top:10px;bottom:0;width:3px;background:linear-gradient(var(--blue) var(--p,0%),var(--line) var(--p,0%))}
@@ -154,7 +195,7 @@ header a,header button{pointer-events:auto}
 </style>
 <section class="band" id="experience">
   <div class="wrap">
-    <div class="lab sec" data-k="e0">02 — Experience</div>
+    <div class="lab sec" data-k="e0">03 — Experience</div>
     <h2 class="big" data-k="e1" data-html>More than<br><em>webs</em>.</h2>
     <div class="tl" id="tl"></div>
   </div>
@@ -176,7 +217,7 @@ header a,header button{pointer-events:auto}
 </style>
 <section class="band" id="work">
   <div class="wrap">
-    <div class="lab sec" data-k="w0">03 — Eleven webs in production</div>
+    <div class="lab sec" data-k="w0">04 — Eleven webs in production</div>
     <h2 class="big" data-k="w1" data-html>Selected<br><em>work</em>.</h2>
     <div class="wk" id="wk"></div>
   </div>
@@ -205,7 +246,7 @@ header a,header button{pointer-events:auto}
 </style>
 <section class="band" id="agencies">
   <div class="wrap">
-    <div class="lab sec" data-k="g0">04 — For agencies</div>
+    <div class="lab sec" data-k="g0">05 — For agencies</div>
     <h2 class="big" data-k="g1" data-html>You keep<br>the <em>client</em>.</h2>
     <p style="font-size:clamp(20px,2vw,26px);line-height:1.35;margin-top:28px;max-width:40ch" data-k="g2">I build it under your brand: white-label development for design and marketing agencies, on time and without noise.</p>
     <div class="steps">
@@ -235,7 +276,7 @@ header a,header button{pointer-events:auto}
 </style>
 <section class="band contact" id="contact">
   <div class="wrap">
-    <div class="lab sec" data-k="k0">05 — Contact · cota 1.949 m</div>
+    <div class="lab sec" data-k="k0">06 — Contact · cota 1.949 m</div>
     <h2 class="big" data-k="k1" data-html>Let's build<br>it <em>together</em>.</h2>
     <p style="font-size:clamp(20px,2vw,26px);line-height:1.35;margin-top:28px;max-width:40ch;color:#CFCEC8" data-k="k2">Send me the brief or the design. Within 48 hours you'll have scope, price and dates.</p>
     <div class="mailbox">
@@ -275,7 +316,7 @@ const wk=[
  {k:T("My studio","Mi estudio"),n:"COTA",d:T("The website of my custom digital engineering studio: software, apps, artificial intelligence, data and IoT, with one point of contact from start to finish.","La web de mi estudio de ingeniería digital a medida: software, apps, inteligencia artificial, datos e IoT, con un único interlocutor de principio a fin."),t:["Own brand","Custom software","AI","IoT"],u:"https://cota-studio-kohl.vercel.app",l:"cota-studio-kohl.vercel.app"}
 ];
 const strip=["Frantana","Armonía Show","Muxgo","La Casa del Abuelo","Comercial Rovesa","Syncbiosis","LuxOps","Grupo Boluda","La Fábrica Tropical","H2TRAIN"];
-const es={h0:"Ingeniero de Telecomunicación · Lead Developer — Gran Canaria",h1:"Construyo software <em>de principio a fin</em>: de la señal y el sensor a la web, la app o la plataforma que usa la gente.",c1:"Trabajemos juntos",c2:"Ver proyectos",sc:"Desliza para subir",a0:"01 — Sobre mí",a1:"Soy Gabriel, <em>ingeniero de telecomunicaciones</em>. He trabajado en un laboratorio acústico, en una fábrica, en software para el puerto y en un proyecto europeo de investigación. Hoy soy Lead Developer y, desde mi estudio Cota, construyo software completo: hardware, datos, apps y webs.",fa:"Formación",fa1:"Grado y Máster en Ing. de Telecomunicación · ULPGC",fb:"Base",fb1:"Gran Canaria, en remoto para todo el mundo",fc:"En producción",fc1:"11 webs y plataformas",fd:"Hago",fd1:"Software, cloud, IoT, datos, IA y web",e0:"02 — Trayectoria",e1:"Más que<br><em>webs</em>.",w0:"03 — Once webs en producción",w1:"Trabajo<br><em>seleccionado</em>.",g0:"04 — Para agencias",g1:"Tú te quedas<br>con el <em>cliente</em>.",g2:"Yo lo construyo con tu marca: desarrollo en marca blanca para agencias de diseño y marketing, en plazo y sin ruido.",s1:"Brief",s1b:"Me mandas el diseño o la idea. En 48 horas: alcance, precio cerrado y fecha.",s2:"Desarrollo",s2b:"Ciclos cortos con un enlace de vista previa para enseñar a tu cliente cuando quieras.",s3:"Entrega",s3b:"Con tu marca y con código documentado que es tuyo o de tu cliente.",s4:"Mantenimiento",s4b:"Arreglos, actualizaciones y nuevas funciones con una pequeña cuota mensual.",o1:"Proyecto a precio cerrado",o1p:"desde 1.900 €",o1b:"Una web o web app completa con alcance y fecha de entrega claros.",o2:"Bolsa mensual",o2p:"20 h / mes",o2b:"Horas reservadas para el trabajo de tus clientes, pagadas por adelantado cada mes.",o3:"Soporte por horas",o3p:"Bajo demanda",o3b:"Una funcionalidad, una integración, un error o un despliegue.",k0:"05 — Contacto · cota 1.949 m",k1:"Construyámoslo<br><em>juntos</em>.",k2:"Mándame el brief o el diseño. En 48 horas tendrás alcance, precio y fechas.",k3:"Copiar correo",k4:"Escribir un correo",k5:"Has llegado a la cima · Pico de las Nieves, 1.949 m"};
+const es={h0:"Ingeniero de Telecomunicación · Lead Developer — Gran Canaria",h1:"Construyo software <em>de principio a fin</em> para agencias y startups: del primer boceto a la plataforma que usa la gente.",t1:"Medido antes",t2:"Hecho a medida",t3:"En producción",v0:"02 — Servicios",v1:"Lo que<br><em>construyo</em>.",v2:"Del diseño a producción",v2b:"Tu Figma convertido en una web app rápida y responsive. ¿Sin diseño? Diseño la interfaz como parte del trabajo.",v3:"Plataformas y SaaS",v3b:"Cuentas y roles, paneles, reservas, pagos y administración sobre un modelo de datos sólido.",v4:"Integraciones e IA",v4b:"APIs, webhooks y la unión entre herramientas, más asistentes de IA y automatizaciones que eliminan trabajo manual.",v5:"Cloud y DevOps",v5b:"Contenedores, Kubernetes, CI/CD y monitorización, para que siga en pie después del lanzamiento.",v6:"Sistemas conectados",v6b:"Del sensor al panel: dispositivos, gateways y paneles en tiempo real para la industria.",v7:"¿Tienes una <em>idea</em>?",v7b:"Cuéntame lo que necesitas. En 48 horas tienes alcance, precio y fechas.",v7c:"Hablemos",c1:"Trabajemos juntos",c2:"Ver proyectos",sc:"Desliza para subir",a0:"01 — Sobre mí",a1:"Soy Gabriel, <em>ingeniero de telecomunicaciones</em>. He trabajado en un laboratorio acústico, en una fábrica, en software para el puerto y en un proyecto europeo de investigación. Hoy soy Lead Developer y, desde mi estudio Cota, construyo software completo: hardware, datos, apps y webs.",fa:"Formación",fa1:"Grado y Máster en Ing. de Telecomunicación · ULPGC",fb:"Base",fb1:"Gran Canaria, en remoto para todo el mundo",fc:"En producción",fc1:"11 webs y plataformas",fd:"Hago",fd1:"Software, cloud, IoT, datos, IA y web",e0:"03 — Trayectoria",e1:"Más que<br><em>webs</em>.",w0:"04 — Once webs en producción",w1:"Trabajo<br><em>seleccionado</em>.",g0:"05 — Para agencias",g1:"Tú te quedas<br>con el <em>cliente</em>.",g2:"Yo lo construyo con tu marca: desarrollo en marca blanca para agencias de diseño y marketing, en plazo y sin ruido.",s1:"Brief",s1b:"Me mandas el diseño o la idea. En 48 horas: alcance, precio cerrado y fecha.",s2:"Desarrollo",s2b:"Ciclos cortos con un enlace de vista previa para enseñar a tu cliente cuando quieras.",s3:"Entrega",s3b:"Con tu marca y con código documentado que es tuyo o de tu cliente.",s4:"Mantenimiento",s4b:"Arreglos, actualizaciones y nuevas funciones con una pequeña cuota mensual.",o1:"Proyecto a precio cerrado",o1p:"desde 1.900 €",o1b:"Una web o web app completa con alcance y fecha de entrega claros.",o2:"Bolsa mensual",o2p:"20 h / mes",o2b:"Horas reservadas para el trabajo de tus clientes, pagadas por adelantado cada mes.",o3:"Soporte por horas",o3p:"Bajo demanda",o3b:"Una funcionalidad, una integración, un error o un despliegue.",k0:"06 — Contacto · cota 1.949 m",k1:"Construyámoslo<br><em>juntos</em>.",k2:"Mándame el brief o el diseño. En 48 horas tendrás alcance, precio y fechas.",k3:"Copiar correo",k4:"Escribir un correo",k5:"Has llegado a la cima · Pico de las Nieves, 1.949 m"};
 let lang="en";
 try{lang=localStorage.getItem("gg-lang")||"en"}catch(e){}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
