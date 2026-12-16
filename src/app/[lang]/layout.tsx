@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import "../globals.css";
 import Header from "@/components/Header";
 import SmoothScroll from "@/components/SmoothScroll";
-import Wipe from "@/components/Wipe";
 import { LANGS, isLang, SITE, type Lang } from "@/lib/content";
 import { notFound } from "next/navigation";
 
@@ -11,7 +10,7 @@ export function generateStaticParams() {
   return LANGS.map((lang) => ({ lang }));
 }
 
-export const viewport: Viewport = { themeColor: "#E4E3DE", width: "device-width", initialScale: 1, viewportFit: "cover" };
+export const viewport: Viewport = { themeColor: "#E8E8E5", width: "device-width", initialScale: 1, viewportFit: "cover" };
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
@@ -38,7 +37,6 @@ export default async function LangLayout({ children, params }: { children: React
         <Header lang={lang as Lang} />
         <SmoothScroll />
         <main id="main">{children}</main>
-        <Wipe />
       </body>
     </html>
   );

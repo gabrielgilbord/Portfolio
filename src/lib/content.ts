@@ -314,8 +314,13 @@ const ui = {
     lead: { en: "Telecom engineer and Lead Developer in Gran Canaria. Design and marketing agencies send me the part they can't build in-house, and deliver it to their clients as their own.", es: "Ingeniero de telecomunicación y Lead Developer en Gran Canaria. Las agencias de diseño y marketing me pasan la parte que no pueden construir dentro, y se la entregan a sus clientes como suya." },
     cta: { en: "Send me a brief", es: "Mándame un brief" },
     cta2: { en: "See the work", es: "Ver proyectos" },
-    deck: { en: "Eleven live sites. Move the cursor to fan them out.", es: "Once webs en producción. Mueve el cursor para abrirlas." },
-    deckTouch: { en: "Eleven live sites. Swipe through them.", es: "Once webs en producción. Desliza para verlas." },
+    pages: { en: "Projects", es: "Proyectos" },
+    inspect: { en: "Inspect", es: "Inspeccionar" },
+    wire: { en: "Design", es: "Diseño" },
+    building: { en: "Building", es: "Construyendo" },
+    live: { en: "Live", es: "En producción" },
+    note: { en: "Every wireframe here is traced from the live site. Pick a project to rebuild it.", es: "Cada boceto está calcado de la web real. Elige un proyecto para reconstruirlo." },
+    replay: { en: "Rebuild", es: "Reconstruir" },
   },
   work: {
     title: { en: "Selected work", es: "Trabajo seleccionado" },
@@ -334,7 +339,6 @@ const ui = {
     p: { en: "Telecom engineer, BSc and MSc from the University of Las Palmas. I've worked in an acoustic lab, a factory, port software and a European research project. Today I lead a development team and run my own studio, Cota.", es: "Ingeniero de telecomunicación, grado y máster por la Universidad de Las Palmas. He trabajado en un laboratorio acústico, en una fábrica, en software para el puerto y en un proyecto europeo de investigación. Hoy lidero un equipo de desarrollo y llevo mi propio estudio, Cota." },
   },
   contact: {
-    kicker: { en: "Summit, 1949 m. Pico de las Nieves", es: "Cima, 1949 m. Pico de las Nieves" },
     title: { en: "Send me a brief", es: "Mándame un brief" },
     p: { en: "A Figma link, a deadline and a rough budget is enough. I usually reply the same day.", es: "Con un enlace al Figma, una fecha y un presupuesto aproximado me basta. Suelo responder el mismo día." },
     copy: { en: "Copy email", es: "Copiar correo" },
@@ -352,7 +356,7 @@ const ui = {
     next: { en: "Next project", es: "Siguiente proyecto" },
     cta: { en: "Need something like this for a client?", es: "¿Necesitas algo así para un cliente?" },
   },
-  pick: { line: "Two trails, one summit. Pick yours.", line2: "Dos caminos, una cima. Elige el tuyo." },
+  pick: { line: "Choose a language to continue.", line2: "Elige un idioma para continuar." },
 };
 export default ui;
 

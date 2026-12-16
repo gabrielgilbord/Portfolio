@@ -1,24 +1,24 @@
 .cs { padding-top: 120px; }
 .head { position: relative; }
-.back { display: inline-block; font-weight: 600; color: var(--rock); text-decoration: none; margin-bottom: clamp(36px, 6vw, 72px); transition: color 0.2s; }
-.back:hover { color: var(--route); }
-.kind { font-weight: 650; color: var(--route); margin: 0 0 18px; }
-.title { font-size: clamp(72px, 13vw, 230px); line-height: 0.84; }
-.meta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin: clamp(40px, 5vw, 64px) 0 0; border-top: 2px solid var(--ink); padding-top: 18px; }
-.meta dt { color: var(--rock); font-size: 15px; margin-bottom: 4px; }
+.back { display: inline-block; font-weight: 600; color: var(--mute); text-decoration: none; margin-bottom: clamp(36px, 6vw, 72px); transition: color 0.2s; }
+.back:hover { color: var(--sel); }
+.kind { font: 400 12.5px var(--mono); color: var(--sel); margin: 0 0 18px; }
+.title { font-size: clamp(56px, 9vw, 150px); }
+.meta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin: clamp(40px, 5vw, 64px) 0 0; border-top: 1.5px solid var(--ink); padding-top: 18px; }
+.meta dt { color: var(--mute); font-size: 15px; margin-bottom: 4px; }
 .meta dd { margin: 0; font-weight: 650; }
-.meta a { color: var(--route); text-underline-offset: 4px; }
+.meta a { color: var(--sel); text-underline-offset: 4px; }
 .shot { margin-top: clamp(48px, 7vw, 100px); }
 .body { margin-top: clamp(70px, 10vw, 140px); }
-.summary { font-size: clamp(26px, 2.8vw, 42px); line-height: 1.22; max-width: 30ch; margin: 0 0 clamp(56px, 8vw, 110px); letter-spacing: -0.01em; }
+.summary { font-size: clamp(24px, 2.4vw, 36px); line-height: 1.3; font-weight: 500; max-width: 30ch; margin: 0 0 clamp(56px, 8vw, 110px); letter-spacing: -0.01em; }
 .cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 7vw, 110px); }
-.h { font-size: clamp(30px, 3vw, 44px); margin-bottom: 22px; padding-bottom: 14px; border-bottom: 2px solid var(--ink); }
+.h { font-size: clamp(26px, 2.4vw, 36px); margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1.5px solid var(--ink); }
 .brief { font-size: clamp(20px, 1.7vw, 24px); line-height: 1.5; color: var(--ink-2); max-width: 34ch; }
 .built { list-style: none; margin: 0; padding: 0; }
-.built li { padding: 14px 0 14px 30px; border-bottom: 1px solid var(--rule); position: relative; font-size: 18px; }
-.built li::before { content: ""; position: absolute; left: 4px; top: 24px; width: 10px; height: 10px; border-radius: 50%; background: var(--route); }
+.built li { padding: 14px 0 14px 30px; border-bottom: 1px solid var(--hair); position: relative; font-size: 18px; }
+.built li::before { content: ""; position: absolute; left: 4px; top: 22px; width: 8px; height: 8px; border: 1.5px solid var(--sel); background: #fff; }
 .cta { margin-top: clamp(80px, 11vw, 160px); display: flex; justify-content: space-between; align-items: end; gap: 28px; flex-wrap: wrap; }
-.cta p { font-size: clamp(26px, 2.8vw, 40px); line-height: 1.2; max-width: 22ch; margin: 0; }
+.cta p { font-weight: 600; font-size: clamp(24px, 2.4vw, 36px); line-height: 1.2; max-width: 22ch; margin: 0; }
 .ctaRow { display: flex; gap: 12px; flex-wrap: wrap; }
 .next {
   position: relative;
@@ -29,14 +29,14 @@
   margin-top: clamp(90px, 12vw, 170px);
   padding: clamp(48px, 7vw, 90px) var(--gut);
   background: var(--ink);
-  color: var(--snow);
+  color: #fff;
   text-decoration: none;
   overflow: hidden;
 }
 .nextLabel { grid-column: 1 / -1; color: #a9a8a2; font-weight: 600; }
-.nextName { font: 860 clamp(64px, 11vw, 190px)/0.84 var(--sans); font-stretch: 66%; text-transform: uppercase; transition: color 0.3s; }
-.next:hover .nextName { color: var(--route-2); }
-.nextImg { width: clamp(180px, 26vw, 420px); border-radius: 10px; overflow: hidden; transform: rotate(-3deg) translateY(8%); transition: transform 0.6s var(--ease); box-shadow: 0 30px 60px -20px rgba(0,0,0,.6); }
+.nextName { font: 720 clamp(52px, 8vw, 140px)/1 var(--sans); font-stretch: 112%; letter-spacing: -0.035em; transition: color 0.3s; }
+.next:hover .nextName { color: var(--sel-2); }
+.nextImg { width: clamp(180px, 26vw, 420px); border-radius: 2px; outline: 1.5px solid var(--sel-2); overflow: hidden; transform: rotate(-3deg) translateY(8%); transition: transform 0.6s var(--ease); box-shadow: 0 30px 60px -20px rgba(0,0,0,.6); }
 .next:hover .nextImg { transform: rotate(0) translateY(0); }
 .nextImg img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
 @media (max-width: 760px) {

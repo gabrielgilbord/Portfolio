@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import ui, { projects, LANGS, isLang, type Lang } from "@/lib/content";
 import Reveal from "@/components/Reveal";
-import ParallaxShot from "@/components/ParallaxShot";
+import Build from "@/components/Build";
 import s from "./case.module.css";
 
 export const dynamicParams = false;
@@ -62,7 +62,7 @@ export default async function Case({ params }: { params: Promise<{ lang: string;
       </header>
 
       <div className={`wrap ${s.shot}`}>
-        <ParallaxShot img={p.img} alt={`${p.name}: ${p.kind[lang]}`} host={p.host} eager />
+        <Build img={p.img} name={p.name} host={p.host} lang={lang} mode="auto" eager sizes="(max-width: 900px) 100vw, 1300px" />
       </div>
 
       <section className={`wrap ${s.body}`}>
@@ -85,7 +85,7 @@ export default async function Case({ params }: { params: Promise<{ lang: string;
 
       {p.extra && (
         <div className={`wrap ${s.shot}`}>
-          <ParallaxShot img={p.extra} alt={`${p.name}`} host={p.host} />
+          <Build img={p.extra} name={p.name} host={p.host} lang={lang} mode="scroll" sizes="(max-width: 900px) 100vw, 1300px" />
         </div>
       )}
 

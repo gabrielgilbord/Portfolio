@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "../globals.css";
 import { SITE } from "@/lib/content";
 
-export const viewport: Viewport = { themeColor: "#E4E3DE", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#E8E8E5", width: "device-width", initialScale: 1 };
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   title: "Gabriel Gil · White-label developer for agencies",
