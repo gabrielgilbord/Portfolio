@@ -1,6 +1,7 @@
 import Link from "next/link";
 import ui, { projects, type Lang } from "@/lib/content";
 import Build from "./Build";
+import Quote from "./Quote";
 import s from "./WorkRows.module.css";
 
 type Extra = { kind: "phone" | "page"; img: string; label: { en: string; es: string } };
@@ -30,6 +31,7 @@ export default function WorkRows({ lang }: { lang: Lang }) {
                   <li key={b}>{b}</li>
                 ))}
               </ul>
+              {p.quote && <Quote q={p.quote} lang={lang} />}
               <Link href={`/${lang}/work/${slug}/`} className="btn">
                 {ui.work.open[lang]}: {p.name}
               </Link>

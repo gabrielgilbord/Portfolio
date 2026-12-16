@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import ui, { projects, LANGS, isLang, type Lang } from "@/lib/content";
 import Reveal from "@/components/Reveal";
 import Build from "@/components/Build";
+import Quote from "@/components/Quote";
 import s from "./case.module.css";
 
 export const dynamicParams = false;
@@ -67,6 +68,11 @@ export default async function Case({ params }: { params: Promise<{ lang: string;
 
       <section className={`wrap ${s.body}`}>
         <p className={`${s.summary} serif`}>{p.summary[lang]}</p>
+        {p.quote && (
+          <div className={s.quote}>
+            <Quote q={p.quote} lang={lang} />
+          </div>
+        )}
         <div className={s.cols}>
           <div>
             <h2 className={s.h}>{t.brief[lang]}</h2>

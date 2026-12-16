@@ -44,3 +44,5 @@
   .next { grid-template-columns: minmax(0, 1fr); }
   .nextImg { width: 70%; }
 }
+
+.quote { max-width: 620px; margin: -40px 0 clamp(56px, 8vw, 100px); }

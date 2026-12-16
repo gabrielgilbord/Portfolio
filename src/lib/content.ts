@@ -18,6 +18,7 @@ export type Project = {
   brief: L;
   built: Record<Lang, string[]>;
   tags: string[];
+  quote?: { text: L; by: string };
 };
 
 export const projects: Project[] = [
@@ -43,6 +44,13 @@ export const projects: Project[] = [
       es: ["Cobro de cuotas por remesa SEPA", "Matrículas online", "Horarios y clases", "Portal de familias", "Facturación conforme a VeriFactu", "Acompañamiento en la migración de datos"],
     },
     tags: ["SaaS", "SEPA", "Multi-tenant", "Billing"],
+    quote: {
+      text: {
+        en: "You save time and money, and you can keep track of the accounts at any moment. Everything is in one place.",
+        es: "Te ahorras tiempo y dinero y puedes llevar la contabilidad en todo momento. Lo tienes todo en un mismo lugar.",
+      },
+      by: "Centro de Danza Zaida Ortiz",
+    },
   },
   {
     slug: "atenta",
@@ -355,6 +363,8 @@ const ui = {
     visit: { en: "Visit the site", es: "Visitar la web" },
     next: { en: "Next project", es: "Siguiente proyecto" },
     cta: { en: "Need something like this for a client?", es: "¿Necesitas algo así para un cliente?" },
+    client: { en: "Client", es: "Cliente" },
+    translated: { en: "Translated from Spanish", es: "" },
   },
   pick: { line: "Choose a language to continue.", line2: "Elige un idioma para continuar." },
 };
