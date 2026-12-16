@@ -1,5 +1,7 @@
-.rows { display: grid; gap: clamp(90px, 13vw, 190px); margin-top: clamp(60px, 8vw, 110px); }
-.row { display: grid; grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr); gap: clamp(28px, 5vw, 80px); align-items: start; }
+.rows { display: grid; gap: clamp(110px, 14vw, 210px); margin-top: clamp(60px, 8vw, 110px); }
+.row { display: grid; grid-template-columns: minmax(0, 0.68fr) minmax(0, 1.32fr); gap: clamp(28px, 5vw, 80px); align-items: start; }
+.flip { grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.68fr); }
+.flip .text { order: 2; }
 .text { position: sticky; top: 104px; padding-top: 26px; }
 .kind { color: var(--sel); margin: 0 0 12px; }
 .name { font-size: clamp(40px, 4.6vw, 72px); margin-bottom: 18px; }
@@ -7,8 +9,26 @@
 .built { list-style: none; margin: 22px 0 28px; padding: 0; border-top: 1px solid var(--hair); }
 .built li { padding: 10px 0 10px 22px; border-bottom: 1px solid var(--hair); position: relative; font-size: 15.5px; }
 .built li::before { content: ""; position: absolute; left: 2px; top: 18px; width: 8px; height: 8px; border: 1.5px solid var(--sel); background: #fff; }
+
+.shot { position: relative; }
+/* Phone: the mobile build overlaps the desktop frame's lower corner */
+.phone { padding-bottom: 14%; }
+.phone .extra { position: absolute; right: -2%; bottom: 0; width: 25%; }
+.flip .phone .extra { right: auto; left: -2%; }
+/* Page: a second artboard, smaller, offset below */
+.page .extra { width: 64%; margin: -6% 0 0 auto; position: relative; }
+.flip .page .extra { margin-left: 0; margin-right: auto; }
+.page .main { width: 88%; }
+.flip .page .main { margin-left: auto; }
+
 @media (max-width: 900px) {
-  .row { grid-template-columns: minmax(0, 1fr); }
+  .row, .flip { grid-template-columns: minmax(0, 1fr); }
+  .flip .text { order: 0; }
   .text { position: static; padding-top: 0; }
   .shot { order: -1; }
+  .phone { padding-bottom: 30%; }
+  .phone .extra { width: 38%; right: 0; }
+  .flip .phone .extra { left: 0; }
+  .page .main { width: 100%; }
+  .page .extra { width: 78%; margin-top: 24px; }
 }

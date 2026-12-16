@@ -15,13 +15,15 @@ type Props = {
   eager?: boolean;
   sizes?: string;
   onBuilt?: () => void;
+  phone?: boolean;
+  className?: string;
 };
 
 /**
  * A frame that goes from the wireframe (traced from the live site) to the live screenshot.
  * The progress lives in one CSS variable, --p, so the clip, the build line and the label stay in step.
  */
-const Build = forwardRef<BuildHandle, Props>(function Build({ img, name, host, lang, mode, eager, sizes = "(max-width: 900px) 100vw, 900px", onBuilt }, ref) {
+const Build = forwardRef<BuildHandle, Props>(function Build({ img, name, host, lang, mode, eager, sizes = "(max-width: 900px) 100vw, 900px", onBuilt, phone, className }, ref) {
   const root = useRef<HTMLElement>(null);
   const pct = useRef<HTMLSpanElement>(null);
   const tag = useRef<HTMLSpanElement>(null);
@@ -91,7 +93,7 @@ const Build = forwardRef<BuildHandle, Props>(function Build({ img, name, host, l
   }, []);
 
   return (
-    <figure className={styles.b} ref={root} data-state="wire" style={{ ["--p" as string]: 0 }}>
+    <figure className={`${styles.b} ${phone ? styles.phone : ""} ${className || ""}`} ref={root} data-state="wire" style={{ ["--p" as string]: 0 }}>
       <figcaption className={styles.cap}>
         <span className="mono" ref={tag}>
           {name}
@@ -108,22 +110,22 @@ const Build = forwardRef<BuildHandle, Props>(function Build({ img, name, host, l
         <img
           className={styles.wire}
           src={`/work/${img}-wf-1600.webp`}
-          srcSet={`/work/${img}-wf-800.webp 800w, /work/${img}-wf-1600.webp 1600w`}
+          srcSet={phone ? `/work/${img}-wf-800.webp 520w, /work/${img}-wf-1600.webp 780w` : `/work/${img}-wf-800.webp 800w, /work/${img}-wf-1600.webp 1600w`}
           sizes={sizes}
           alt=""
-          width={1600}
-          height={1000}
+          width={phone ? 780 : 1600}
+          height={phone ? 1688 : 1000}
           loading={eager ? "eager" : "lazy"}
           decoding="async"
         />
         <div className={styles.live}>
           <img
             src={`/work/${img}-1600.webp`}
-            srcSet={`/work/${img}-800.webp 800w, /work/${img}-1600.webp 1600w`}
+            srcSet={phone ? `/work/${img}-800.webp 520w, /work/${img}-1600.webp 780w` : `/work/${img}-800.webp 800w, /work/${img}-1600.webp 1600w`}
             sizes={sizes}
             alt={`${name}, ${host}`}
-            width={1600}
-            height={1000}
+            width={phone ? 780 : 1600}
+            height={phone ? 1688 : 1000}
             loading={eager ? "eager" : "lazy"}
             fetchPriority={eager ? "high" : "auto"}
             decoding="async"
@@ -136,7 +138,7 @@ const Build = forwardRef<BuildHandle, Props>(function Build({ img, name, host, l
         <i className={styles.hd} aria-hidden="true" />
       </div>
       <div className={`mono ${styles.dim}`} aria-hidden="true">
-        <span>1440</span>
+        <span>{phone ? 390 : 1440}</span>
       </div>
     </figure>
   );

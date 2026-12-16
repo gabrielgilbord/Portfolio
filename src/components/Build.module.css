@@ -27,3 +27,10 @@
 .dim::after { content: ""; position: absolute; left: 0; right: 0; top: 2px; height: 11px; border-left: 1px solid var(--red); border-right: 1px solid var(--red); }
 .dim span { position: relative; z-index: 1; padding: 0 8px; background: var(--canvas); line-height: 15px; }
 .b[data-state="live"] .dim { opacity: 0; }
+
+.phone .frame { aspect-ratio: 390 / 844; border-radius: 22px; overflow: hidden; outline: 6px solid #0e0f12; }
+.phone[data-state="build"] .frame, .phone[data-state="wire"] .frame { outline: 6px solid #0e0f12; box-shadow: 0 0 0 8px var(--sel); }
+.phone .hd { display: none; }
+.phone .cap > span:first-child { display: none; }
+.phone .cap { justify-content: flex-start; }
+@media (max-width: 900px) { .phone .cap, .phone .dim { display: none; } }

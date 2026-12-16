@@ -71,6 +71,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
             <p className={s.termsP}>{ui.terms.p2[lang]}</p>
           </div>
           <dl className={s.dl}>
+            <p className={`mono ${s.dlHead}`}>{lang === "es" ? "Notas de entrega" : "Handoff notes"}</p>
             {terms.map(([a, b]) => (
               <div key={a.en}>
                 <dt>{a[lang]}</dt>
@@ -83,18 +84,26 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
 
       <section className={s.about} id="about">
         <div className={`wrap ${s.aboutGrid}`}>
+          <figure className={`sel ${s.photo}`}>
+            <i className="h" />
+            <i className="h" />
+            <i className="h" />
+            <i className="h" />
+            <span className={`mono ${s.photoTag}`}>gabriel-gil.jpg</span>
+            <img src="/me-800.webp" alt="Gabriel Gil" width={800} height={868} loading="lazy" />
+          </figure>
           <div>
             <Reveal className={s.h2}>{ui.about.title[lang]}</Reveal>
             <p className={s.say}>{ui.about.p[lang]}</p>
+            <ol className={s.tl}>
+              {timeline.map(([a, b]) => (
+                <li key={a.en}>
+                  <b>{a[lang]}</b>
+                  <span>{b[lang]}</span>
+                </li>
+              ))}
+            </ol>
           </div>
-          <ol className={s.tl}>
-            {timeline.map(([a, b]) => (
-              <li key={a.en}>
-                <b>{a[lang]}</b>
-                <span>{b[lang]}</span>
-              </li>
-            ))}
-          </ol>
         </div>
       </section>
 
