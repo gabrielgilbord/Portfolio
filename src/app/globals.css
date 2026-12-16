@@ -71,7 +71,8 @@ button { font: inherit; color: inherit; }
 .serif { font-family: var(--serif); font-optical-sizing: auto; }
 .kicker { display: inline-flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 650; color: var(--route); }
 .kicker::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
-.split-line { display: block; overflow: hidden; padding-bottom: 0.04em; margin-bottom: -0.04em; }
+.split-line { display: block; }
+.split-line-mask { padding: 0.2em 0 0.06em; margin: -0.2em 0 -0.06em; }
 
 .btn {
   position: relative;
