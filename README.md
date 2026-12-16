@@ -1,24 +1,15 @@
 # Gabriel Gil — portfolio
 
-Portfolio for agencies and startups. A single static page (`index.html`), with English by default and a button to switch to Spanish. It needs no build step and has no dependencies.
+White-label developer for agencies. Next.js (App Router, static export), GSAP + ScrollTrigger + SplitText, Lenis (desktop only), self-hosted Archivo + Newsreader.
 
-## Publish it on Vercel
+- `/` language chooser (remembers the choice), `/en/` and `/es/` homes, `/{lang}/work/{slug}/` for the 11 projects.
+- Content lives in `src/lib/content.ts` (projects, terms, timeline, every UI string in both languages).
+- Screenshots in `public/work/*-1600.webp` and `*-800.webp`.
 
-1. Create an empty repository on GitHub (for example `gabriel-gil-portfolio`).
-2. Upload these files:
-   ```bash
-   git init
-   git add .
-   git commit -m "Portfolio for agencies"
-   git branch -M main
-   git remote add origin https://github.com/gabrielgilbord/gabriel-gil-portfolio.git
-   git push -u origin main
-   ```
-3. On vercel.com: **Add New → Project**, choose the repository and click **Deploy**. Leave the framework preset on "Other".
+```bash
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # static site in out/
+```
 
-## Edit the content
-
-- **Projects:** the `cases` array in the `<script>` at the end of `index.html`. Each project has its English and Spanish text.
-- **Technologies:** the `stack` array.
-- **Spanish text:** the `es` object. Every key matches a `data-k` attribute in the HTML.
-- **Prices and contact:** the "How I work with agencies" and "Contact" sections.
+Deploy on Vercel: import the repo, framework "Next.js", no settings to change.

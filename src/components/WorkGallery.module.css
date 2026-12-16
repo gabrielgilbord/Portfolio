@@ -1,0 +1,93 @@
+.pin {
+  position: relative;
+  overflow: hidden;
+}
+.track {
+  display: flex;
+  gap: clamp(28px, 4vw, 64px);
+  padding: clamp(24px, 8vh, 90px) var(--gut) clamp(40px, 8vh, 90px);
+  width: max-content;
+  will-change: transform;
+}
+.panel {
+  display: block;
+  width: min(62vw, 980px, calc((100svh - 300px) * 1.6));
+  text-decoration: none;
+}
+.frame {
+  border-radius: 14px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgba(22, 24, 23, 0.12),
+    0 40px 80px -40px rgba(22, 24, 23, 0.55);
+  transition: transform 0.6s var(--ease);
+}
+.panel:hover .frame { transform: translateY(-8px); }
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 38px;
+  padding: 0 16px;
+  background: #f0efea;
+  border-bottom: 1px solid #dcdad3;
+}
+.bar i { width: 11px; height: 11px; border-radius: 50%; background: #d0cec6; }
+.bar em {
+  margin-left: 14px;
+  height: 24px;
+  padding: 0 12px;
+  border-radius: 7px;
+  background: #fff;
+  font: 500 13px/24px var(--sans);
+  font-style: normal;
+  color: var(--rock);
+  min-width: 40%;
+}
+.viewport { overflow: hidden; aspect-ratio: 16 / 10; }
+.viewport img {
+  width: 112%;
+  max-width: none;
+  height: 100%;
+  margin-left: -6%;
+  object-fit: cover;
+  object-position: top;
+}
+.cap {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: baseline;
+  column-gap: 20px;
+  margin-top: 22px;
+}
+.idx { font-weight: 650; color: var(--route); font-size: 15px; }
+.cap h3 { font-size: clamp(40px, 4.4vw, 68px); }
+.cap p { grid-column: 2; margin: 8px 0 0; color: var(--rock); }
+.open {
+  grid-row: 1;
+  grid-column: 3;
+  font-weight: 650;
+  font-size: 15px;
+  padding: 8px 16px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  transition: background 0.25s, color 0.25s;
+}
+.panel:hover .open { background: var(--ink); color: var(--snow); }
+
+@media (max-width: 899px), (hover: none) {
+  .pin { overflow: visible; }
+  .track {
+    width: auto;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding-top: 24px;
+  }
+  .track::-webkit-scrollbar { display: none; }
+  .panel { width: 86vw; flex: none; scroll-snap-align: center; }
+  .viewport img { width: 100%; margin: 0; }
+  .cap { grid-template-columns: auto 1fr; }
+  .open { display: none; }
+}
