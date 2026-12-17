@@ -371,4 +371,4 @@ const ui = {
 export default ui;
 
 export const EMAIL = "ggilbordon@gmail.com";
-export const SITE = "https://gabriel-gil-portfolio.vercel.app";
+export const SITE = "https://gabrielgil.dev";
