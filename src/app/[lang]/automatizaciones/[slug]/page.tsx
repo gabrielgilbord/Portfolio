@@ -53,14 +53,29 @@ export default async function DemoPage({ params }: { params: Promise<{ lang: str
         <p id="demo" className={s.label}>
           {tx.pruebalo[lang]}
         </p>
-        {tx.enEspanol[lang] && (
-          <p className={s.lang} lang="en">
-            {tx.enEspanol[lang]}
+        {(() => {
+          const bilingue = tx.bilingues.includes(d.slug);
+          return (
+            <>
+              {!bilingue && tx.enEspanol[lang] && (
+                <p className={s.lang} lang="en">
+                  {tx.enEspanol[lang]}
+                </p>
+              )}
+              <div lang={bilingue ? lang : "es"}>
+                <DemoWidget slug={d.slug} lang={bilingue ? lang : "es"} />
+              </div>
+            </>
+          );
+        })()}
+        {d.n8n && (
+          <p className={s.n8n}>
+            <a className="btn" href={d.n8n} download>
+              {tx.n8n[lang]} (.json)
+            </a>
+            <span>{tx.n8nNota[lang]}</span>
           </p>
         )}
-        <div lang="es">
-          <DemoWidget slug={d.slug} />
-        </div>
       </section>
 
       <section className={`wrap ${s.section}`} aria-labelledby="dentro">

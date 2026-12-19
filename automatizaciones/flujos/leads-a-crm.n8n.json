@@ -1,0 +1,518 @@
+{
+  "name": "Demo · Contactos que llegan solos a una hoja (CRM)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "nuevo-contacto",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "9782bf8c-53c3-537c-9b85-991840209fb1",
+      "name": "Nuevo contacto (webhook)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        220,
+        300
+      ],
+      "webhookId": "00000000-0000-4000-8000-000000000006"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "adc15ae9-32c9-5019-8eba-19f73396c889",
+              "name": "nombre",
+              "value": "={{ ($json.body.nombre || '').trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "7320870b-3837-5f99-823e-70e1a962b357",
+              "name": "email",
+              "value": "={{ ($json.body.email || ($json.body.mensaje || '').match(/[\\w.+-]+@[\\w-]+\\.[\\w.]+/)?.[0] || '').trim().toLowerCase() }}",
+              "type": "string"
+            },
+            {
+              "id": "f93e61c8-eaa3-57d2-9aa6-2b952445d2a8",
+              "name": "telefono",
+              "value": "={{ (() => { const d = String($json.body.telefono || '').replace(/\\D/g, ''); return d.length === 9 ? '+34' + d : (d ? '+' + d : ''); })() }}",
+              "type": "string"
+            },
+            {
+              "id": "7dc2fbba-771a-5e44-b7ab-0654e7784c7c",
+              "name": "mensaje",
+              "value": "={{ ($json.body.mensaje || '').slice(0, 2000) }}",
+              "type": "string"
+            },
+            {
+              "id": "5780108c-e27a-5e33-b619-f8a41415b341",
+              "name": "canal",
+              "value": "={{ $json.body.canal || 'web' }}",
+              "type": "string"
+            },
+            {
+              "id": "8df4d263-3a73-57a9-a008-ebcdde8e2152",
+              "name": "interes",
+              "value": "={{ /presupuesto|precio|cu[aá]nto|quote|price|cost/i.test($json.body.mensaje) ? 'presupuesto' : /cita|reserv|hueco|appointment|book/i.test($json.body.mensaje) ? 'cita' : 'informacion' }}",
+              "type": "string"
+            },
+            {
+              "id": "b5ec0afa-d840-5a42-94e9-554f452ac67b",
+              "name": "urgente",
+              "value": "={{ /urgente|hoy|cuanto antes|lo antes posible|asap|urgent|today/i.test($json.body.mensaje) }}",
+              "type": "boolean"
+            },
+            {
+              "id": "a80c037f-6874-5ccb-9787-6d208c83ed75",
+              "name": "etapa",
+              "value": "nuevo",
+              "type": "string"
+            },
+            {
+              "id": "db034749-81fa-550a-be4d-ca6d4dd121c3",
+              "name": "creado",
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
+            },
+            {
+              "id": "2b384428-22ca-57aa-a8d5-cae422342998",
+              "name": "actualizado",
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "f9667f8e-3784-5270-acf8-c979ee9534af",
+      "name": "Normalizar contacto",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        440,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "mode": "url",
+          "value": "https://docs.google.com/spreadsheets/d/PEGA_AQUI_EL_ID_DE_TU_HOJA/edit"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Contactos"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [
+            "email"
+          ],
+          "schema": [
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "telefono",
+              "displayName": "telefono",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "nombre",
+              "displayName": "nombre",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "canal",
+              "displayName": "canal",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "interes",
+              "displayName": "interes",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "urgente",
+              "displayName": "urgente",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "etapa",
+              "displayName": "etapa",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "mensaje",
+              "displayName": "mensaje",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "creado",
+              "displayName": "creado",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "actualizado",
+              "displayName": "actualizado",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "43606f49-6fe1-5710-b1e6-d7030977b8bd",
+      "name": "Guardar sin duplicados (correo)",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        660,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "644b81f6-8f52-5078-9a14-cfb47b331453",
+              "leftValue": "={{ $('Normalizar contacto').item.json.email }}",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "a086e120-1fbc-5024-a5d4-e0540b3bafd7",
+      "name": "¿Tiene correo?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "fromEmail": "avisos@tu-dominio.example",
+        "toEmail": "={{ $('Normalizar contacto').item.json.email }}",
+        "subject": "Hemos recibido tu mensaje",
+        "emailFormat": "text",
+        "text": "=Hola {{ $('Normalizar contacto').item.json.nombre }}, gracias por escribirnos. Te respondemos {{ $('Normalizar contacto').item.json.urgente ? 'hoy mismo' : 'en menos de un día laborable' }}.",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "5bd46eac-2a1e-5583-b571-e6048870cf7b",
+      "name": "Respuesta al cliente",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        1100,
+        180
+      ]
+    },
+    {
+      "parameters": {
+        "fromEmail": "avisos@tu-dominio.example",
+        "toEmail": "tu-correo@tu-dominio.example",
+        "subject": "={{ $('Normalizar contacto').item.json.urgente ? '🔴 URGENTE · ' : '' }}Nuevo contacto: {{ $('Normalizar contacto').item.json.nombre || $('Normalizar contacto').item.json.email || $('Normalizar contacto').item.json.telefono }}",
+        "emailFormat": "text",
+        "text": "={{ $('Normalizar contacto').item.json.nombre }} · {{ $('Normalizar contacto').item.json.telefono }} · {{ $('Normalizar contacto').item.json.email }}\nInterés: {{ $('Normalizar contacto').item.json.interes }} · Canal: {{ $('Normalizar contacto').item.json.canal }}\n\n{{ $('Normalizar contacto').item.json.mensaje }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "5a3071c3-71ef-5713-89e3-90511edfa1b6",
+      "name": "Aviso al dueño",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        880,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: true } }}",
+        "options": {}
+      },
+      "id": "d63d5cb9-1b53-5a48-9f7e-316925eca151",
+      "name": "Responder al formulario",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1100,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 9 * * 1-5"
+            }
+          ]
+        }
+      },
+      "id": "204476ef-ae73-562d-b673-c218a297d418",
+      "name": "Cada mañana (L-V 9:00)",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        220,
+        640
+      ]
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "mode": "url",
+          "value": "https://docs.google.com/spreadsheets/d/PEGA_AQUI_EL_ID_DE_TU_HOJA/edit"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Contactos"
+        },
+        "options": {}
+      },
+      "id": "1081a0c5-9299-5eec-be25-009d5f0fdfb1",
+      "name": "Leer contactos",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        440,
+        640
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "8fb13c5c-3a10-516a-8696-cc22fdc8b605",
+              "leftValue": "={{ ['nuevo','contactado','presupuesto'].includes($json.etapa) }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "34c0c1a1-78b1-5dc1-8307-6a4c6560fde3",
+              "leftValue": "={{ $now.diff(DateTime.fromISO($json.actualizado), 'days').days }}",
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              },
+              "rightValue": 3
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "2ca9d6d7-2395-5056-9be6-b2982ea5ad73",
+      "name": "¿Abierto y parado 3 días?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        660,
+        640
+      ]
+    },
+    {
+      "parameters": {
+        "fromEmail": "avisos@tu-dominio.example",
+        "toEmail": "tu-correo@tu-dominio.example",
+        "subject": "=⏰ {{ $json.nombre || $json.email }} lleva días en «{{ $json.etapa }}»",
+        "emailFormat": "text",
+        "text": "={{ $json.nombre || $json.email }} ({{ $json.telefono }}) lleva {{ Math.floor($now.diff(DateTime.fromISO($json.actualizado), 'days').days) }} días en la etapa «{{ $json.etapa }}». ¿Le escribes o lo mueves de etapa?",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "b2d41163-c0fc-5783-87fa-642164cdef18",
+      "name": "Recordatorio al dueño",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        880,
+        640
+      ]
+    }
+  ],
+  "connections": {
+    "Nuevo contacto (webhook)": {
+      "main": [
+        [
+          {
+            "node": "Normalizar contacto",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalizar contacto": {
+      "main": [
+        [
+          {
+            "node": "Guardar sin duplicados (correo)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Guardar sin duplicados (correo)": {
+      "main": [
+        [
+          {
+            "node": "¿Tiene correo?",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Aviso al dueño",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "¿Tiene correo?": {
+      "main": [
+        [
+          {
+            "node": "Respuesta al cliente",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aviso al dueño": {
+      "main": [
+        [
+          {
+            "node": "Responder al formulario",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cada mañana (L-V 9:00)": {
+      "main": [
+        [
+          {
+            "node": "Leer contactos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Leer contactos": {
+      "main": [
+        [
+          {
+            "node": "¿Abierto y parado 3 días?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "¿Abierto y parado 3 días?": {
+      "main": [
+        [
+          {
+            "node": "Recordatorio al dueño",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "active": false,
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

@@ -40,3 +40,20 @@ export function fechaCorta(d: Dia): string {
 }
 
 export { DIAS, MESES };
+
+const DIAS_EN = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+const MESES_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+/** «jueves 24 de diciembre» / «Thursday 24 December» */
+export function fechaLargaEn(d: Dia, lang: "es" | "en"): string {
+  if (lang === "es") return fechaLarga(d);
+  const x = aUTC(d);
+  return `${DIAS_EN[x.getUTCDay()]} ${x.getUTCDate()} ${MESES_EN[x.getUTCMonth()]}`;
+}
+
+/** «jue 24 dic» / «Thu 24 Dec» */
+export function fechaCortaEn(d: Dia, lang: "es" | "en"): string {
+  if (lang === "es") return fechaCorta(d);
+  const x = aUTC(d);
+  return `${DIAS_EN[x.getUTCDay()].slice(0, 3)} ${x.getUTCDate()} ${MESES_EN[x.getUTCMonth()].slice(0, 3)}`;
+}

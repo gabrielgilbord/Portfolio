@@ -14,6 +14,7 @@ import {
   type Estado,
   type Prioridad,
 } from "@/lib/automatizaciones/recepcionista";
+import type { Lang } from "@/lib/content";
 import s from "./Demo.module.css";
 
 /** Si se define, la demo usa el endpoint con LLM (ver integrations/). Es una URL pública, no un secreto. */
@@ -54,7 +55,7 @@ const CAMPOS: [keyof Datos, string][] = [
 
 const CLASE: Record<Prioridad, string> = { urgente: s.urgente, "esta-semana": s.semana, presupuesto: s.presupuesto };
 
-export default function Recepcionista() {
+export default function Recepcionista(_props: { lang: Lang }) {
   const [estado, setEstado] = useState<Estado>(inicio);
   const [texto, setTexto] = useState("");
   const [escuchando, setEscuchando] = useState(false);

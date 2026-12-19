@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { aDia, diaSemana, fechaCorta, sumarDias, type Dia } from "@/lib/automatizaciones/fechas";
 import { HORARIO, hhmm, LIMITE_GRATIS_SERVICIO, NEGOCIO_CITAS, nuevaConversacion, proyectarMes, responderCita, SERVICIOS, type EstadoCitas } from "@/lib/automatizaciones/citas";
+import type { Lang } from "@/lib/content";
 import s from "./Demo.module.css";
 import c from "./Citas.module.css";
 
@@ -11,7 +12,7 @@ const minutosAhora = () => {
   return d.getHours() * 60 + d.getMinutes();
 };
 
-export default function Citas() {
+export default function Citas(_props: { lang: Lang }) {
   const [e, setE] = useState<EstadoCitas | null>(null);
   const [texto, setTexto] = useState("");
   const [clientes, setClientes] = useState(120);

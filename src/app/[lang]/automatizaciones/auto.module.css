@@ -56,3 +56,14 @@
   .steps { grid-template-columns: minmax(0, 1fr); }
   .problem { grid-template-columns: minmax(0, 1fr); gap: 6px; }
 }
+.n8n { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 22px 0 0; color: var(--mute); font-size: 14.5px; }
+.blockHead { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: end; margin-top: clamp(44px, 6vw, 72px); }
+.blockHead h3 { font-size: clamp(24px, 2.6vw, 38px); }
+.blockHead p { margin: 0; color: var(--ink-2); max-width: 46ch; }
+.blockHead + .list { margin-top: 18px; }
+.gestoria { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: center; margin-top: clamp(70px, 9vw, 130px); padding: clamp(24px, 4vw, 40px); background: var(--night); color: #f2f2f0; border-radius: 12px; }
+.gestoria h2 { color: #fff; font-size: clamp(28px, 3.4vw, 48px); margin-bottom: 14px; }
+.gestoria p { margin: 0; color: #c9cad0; font-size: 17px; line-height: 1.55; max-width: 52ch; }
+@media (max-width: 900px) {
+  .blockHead, .gestoria { grid-template-columns: minmax(0, 1fr); }
+}

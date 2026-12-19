@@ -47,13 +47,16 @@ export function ajustarFranja(d: Date, [desde, hasta]: [number, number]): Date {
 
 const horas = (d: Date, h: number) => new Date(d.getTime() + h * 3_600_000);
 
+export type Idioma = "es" | "en";
+
 const NEGATIVAS = [
+  "bad", "terrible", "awful", "still leaking", "still not", "not working", "doesn't work", "broken", "dirty", "mess", "not happy", "unhappy", "disappointed", "late", "complaint", "problem*", "leaking", "leaks", "issue*", "wrong", "poor",
   "mal", "fatal", "horrible", "desastre", "queja", "reclamacion", "problema*", "sigue goteando", "sigue sin", "vuelve a", "otra vez",
   "no funciona", "no va", "no arranca", "roto", "rota", "estropead*", "decepcion*", "descontent*", "insatisfech*", "caro", "sucio",
   "mancha*", "llego tarde", "vino tarde", "no vino", "no ha venido", "no me gusto", "no estoy contento", "no estoy contenta", "gotea", "pierde agua",
 ];
-const POSITIVAS = ["genial", "perfecto", "perfecta", "muy bien", "bien", "gracias", "contento", "contenta", "estupendo", "excelente", "encantad*", "todo ok", "todo bien", "fenomenal", "de lujo", "un 10"];
-const NEGACION_DE_PROBLEMA = ["ningun problema", "sin problema*", "ni un problema", "no hay problema", "nada mal", "no esta mal", "todo perfecto"];
+const POSITIVAS = ["great", "perfect", "thanks", "thank you", "happy", "excellent", "brilliant", "all good", "lovely", "fantastic", "spot on", "awesome", "genial", "perfecto", "perfecta", "muy bien", "bien", "gracias", "contento", "contenta", "estupendo", "excelente", "encantad*", "todo ok", "todo bien", "fenomenal", "de lujo", "un 10"];
+const NEGACION_DE_PROBLEMA = ["no problem*", "no issue*", "not bad", "nothing wrong", "ningun problema", "sin problema*", "ni un problema", "no hay problema", "nada mal", "no esta mal", "todo perfecto"];
 
 /** Clasificación por reglas de la respuesta del cliente. Ante la duda, «neutra». */
 export function clasificar(texto: string): Sentimiento {
@@ -67,11 +70,14 @@ export function clasificar(texto: string): Sentimiento {
 
 const pila = (c: string) => c.split(/\s+/)[0];
 
-export function mensajeInicial(t: Trabajo, negocio: string): string {
+export function mensajeInicial(t: Trabajo, negocio: string, lang: Idioma = "es"): string {
+  if (lang === "en")
+    return `Hi ${pila(t.cliente)}, it's ${negocio}: thanks for trusting us with ${t.trabajo.charAt(0).toLowerCase() + t.trabajo.slice(1)}. If you have a minute, a review helps us a lot: ${ENLACE_RESENA}\nAnd if anything isn't right, just reply here and we'll fix it.`;
   return `Hola, ${pila(t.cliente)}. Soy de ${negocio}: gracias por confiar en nosotros para ${t.trabajo.toLowerCase()}. Si tienes un minuto, una reseña nos ayuda muchísimo: ${ENLACE_RESENA}\nY si algo no ha quedado bien, contéstanos aquí y lo arreglamos.`;
 }
 
-export function mensajeRecordatorio(t: Trabajo): string {
+export function mensajeRecordatorio(t: Trabajo, lang: Idioma = "es"): string {
+  if (lang === "en") return `Hi again ${pila(t.cliente)}, a one-time reminder: if you'd like to leave us a review, here's the link: ${ENLACE_RESENA}. Thanks!`;
   return `Hola de nuevo, ${pila(t.cliente)}. Solo te lo recuerdo una vez: si te apetece dejarnos la reseña, está aquí: ${ENLACE_RESENA}. ¡Gracias!`;
 }
 
@@ -79,10 +85,11 @@ export function mensajeRecordatorio(t: Trabajo): string {
  * Calcula la secuencia. `respuesta` es lo que contesta el cliente (opcional) y `respondeTrasHoras`
  * cuántas horas después del primer mensaje lo hace.
  */
-export function planResenas(t: Trabajo, reglas: ReglasResenas = REGLAS_RESENAS, respuesta?: { texto: string; trasHoras: number }, negocio = "Fontanería Ejemplo"): Evento[] {
+export function planResenas(t: Trabajo, reglas: ReglasResenas = REGLAS_RESENAS, respuesta?: { texto: string; trasHoras: number }, negocio = "Fontanería Ejemplo", lang: Idioma = "es"): Evento[] {
+  const en = lang === "en";
   const primero = ajustarFranja(horas(t.terminado, reglas.espera), reglas.franja);
   const recordatorio = ajustarFranja(horas(primero, reglas.recordatorio), reglas.franja);
-  const ev: Evento[] = [{ cuando: primero, tipo: "mensaje", para: "cliente", texto: mensajeInicial(t, negocio) }];
+  const ev: Evento[] = [{ cuando: primero, tipo: "mensaje", para: "cliente", texto: mensajeInicial(t, negocio, lang) }];
 
   if (respuesta && respuesta.texto.trim()) {
     const cuando = horas(primero, Math.max(0, respuesta.trasHoras));
@@ -93,18 +100,20 @@ export function planResenas(t: Trabajo, reglas: ReglasResenas = REGLAS_RESENAS, 
           cuando,
           tipo: "aviso-dueno",
           para: "dueno",
-          texto: `⚠️ ${t.cliente} no ha quedado contento con «${t.trabajo}». Dice: «${respuesta.texto.trim().slice(0, 200)}». Llámale hoy. No se le enviará el recordatorio de reseña.`,
+          texto: en
+            ? `⚠️ ${t.cliente} isn't happy with “${t.trabajo}”. They said: “${respuesta.texto.trim().slice(0, 200)}”. Call them today. The review reminder won't be sent.`
+            : `⚠️ ${t.cliente} no ha quedado contento con «${t.trabajo}». Dice: «${respuesta.texto.trim().slice(0, 200)}». Llámale hoy. No se le enviará el recordatorio de reseña.`,
         });
-        ev.push({ cuando, tipo: "mensaje", para: "cliente", texto: `Sentimos mucho que no haya quedado bien, ${pila(t.cliente)}. Se lo paso ahora mismo al técnico y te llama hoy para solucionarlo.` });
-        ev.push({ cuando, tipo: "fin", para: "nadie", texto: "Secuencia parada: el dueño se encarga personalmente." });
+        ev.push({ cuando, tipo: "mensaje", para: "cliente", texto: en ? `We're really sorry it isn't right, ${pila(t.cliente)}. I'm passing it to the technician now and they'll call you today to sort it out.` : `Sentimos mucho que no haya quedado bien, ${pila(t.cliente)}. Se lo paso ahora mismo al técnico y te llama hoy para solucionarlo.` });
+        ev.push({ cuando, tipo: "fin", para: "nadie", texto: en ? "Sequence stopped: the owner takes it from here." : "Secuencia parada: el dueño se encarga personalmente." });
         return ev;
       }
-      ev.push({ cuando, tipo: "gracias", para: "cliente", texto: s === "positiva" ? `¡Muchas gracias, ${pila(t.cliente)}! Nos alegra mucho.` : `Gracias por contestar, ${pila(t.cliente)}. Cualquier cosa, aquí estamos.` });
-      ev.push({ cuando, tipo: "fin", para: "nadie", texto: "El cliente ya ha respondido: no se envía recordatorio." });
+      ev.push({ cuando, tipo: "gracias", para: "cliente", texto: en ? (s === "positiva" ? `Thank you so much, ${pila(t.cliente)}! We're really glad.` : `Thanks for replying, ${pila(t.cliente)}. Anything else, we're here.`) : s === "positiva" ? `¡Muchas gracias, ${pila(t.cliente)}! Nos alegra mucho.` : `Gracias por contestar, ${pila(t.cliente)}. Cualquier cosa, aquí estamos.` });
+      ev.push({ cuando, tipo: "fin", para: "nadie", texto: en ? "The customer already replied: no reminder is sent." : "El cliente ya ha respondido: no se envía recordatorio." });
       return ev;
     }
   }
-  ev.push({ cuando: recordatorio, tipo: "recordatorio", para: "cliente", texto: mensajeRecordatorio(t) });
-  ev.push({ cuando: recordatorio, tipo: "fin", para: "nadie", texto: "Fin: un solo recordatorio y no se insiste más." });
+  ev.push({ cuando: recordatorio, tipo: "recordatorio", para: "cliente", texto: mensajeRecordatorio(t, lang) });
+  ev.push({ cuando: recordatorio, tipo: "fin", para: "nadie", texto: en ? "Done: a single reminder and no more follow-ups." : "Fin: un solo recordatorio y no se insiste más." });
   return ev;
 }

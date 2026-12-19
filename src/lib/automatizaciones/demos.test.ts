@@ -216,3 +216,26 @@ describe("facturas a hoja", () => {
     expect(validarFactura("hola", archivo)).toBeNull();
   });
 });
+
+/* ---------------------------------------------------------------- versión en inglés */
+describe("demos 2 y 5 en inglés", () => {
+  it("recordatorios de presupuesto en inglés", () => {
+    const p: Presupuesto = { id: "P1", cliente: "Rose M.", concepto: "Water heater replacement", importe: 420, enviado: "2026-12-14", estado: "enviado", canal: "correo" };
+    const plan = planRecordatorios(p, REGLAS_POR_DEFECTO, "2026-12-15", "Example Plumbing", "en");
+    expect(plan.recordatorios[0].texto).toMatch(/^Hi Rose, it's Example Plumbing\. .*water heater replacement \(€420\) we sent on Monday 14 December/);
+    expect(plan.recordatorios[2].asunto).toMatch(/no obligation/);
+    expect(plan.fin.texto).toMatch(/Stops as soon as/);
+    expect(planRecordatorios({ ...p, estado: "aceptado" }, REGLAS_POR_DEFECTO, "2026-12-15", "X", "en").fin.texto).toMatch(/Accepted/);
+  });
+
+  it("reseñas en inglés y clasificación de respuestas en inglés", () => {
+    const t = { cliente: "Nadia S.", trabajo: "Kitchen tap replacement", terminado: new Date(2026, 11, 21, 12, 30) };
+    expect(clasificar("All perfect, thank you!")).toBe("positiva");
+    expect(clasificar("It's still leaking under the sink")).toBe("negativa");
+    expect(clasificar("no problems at all, great job")).toBe("positiva");
+    const ev = planResenas(t, REGLAS_RESENAS, { texto: "still leaking", trasHoras: 2 }, "Example Plumbing", "en");
+    expect(ev[0].texto).toMatch(/^Hi Nadia, it's Example Plumbing: thanks for trusting us with kitchen tap replacement/);
+    expect(ev[1].texto).toMatch(/isn't happy/);
+    expect(planResenas(t, REGLAS_RESENAS, undefined, "X", "en")[1].texto).toMatch(/one-time reminder/);
+  });
+});

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import ui, { EMAIL, isLang, type Lang } from "@/lib/content";
-import { demos, tx } from "@/lib/automatizaciones/contenido";
+import { bloques, demos, tx } from "@/lib/automatizaciones/contenido";
 import Reveal from "@/components/Reveal";
 import CopyEmail from "@/components/CopyEmail";
 import s from "./auto.module.css";
@@ -44,21 +44,42 @@ export default async function Automatizaciones({ params }: { params: Promise<{ l
           {tx.demosTitulo[lang]}
         </h2>
         <p className={s.intro}>{tx.demosIntro[lang]}</p>
-        <ol className={s.list}>
-          {demos.map((d) => (
-            <li key={d.slug} className={s.item}>
-              <Link href={`/${lang}/automatizaciones/${d.slug}/`}>
-                <span className={s.n}>{d.n}</span>
-                <b>
-                  {d.titulo[lang]}
-                  <span className={s.forWho}>{d.para[lang]}</span>
-                </b>
-                <p>{d.linea[lang]}</p>
-                <span className={s.go}>{tx.probar[lang]} →</span>
-              </Link>
-            </li>
-          ))}
-        </ol>
+        {bloques.map((b, bi) => (
+          <div key={b.t.es}>
+            <div className={s.blockHead}>
+              <h3 id={`bloque-${bi}`}>{b.t[lang]}</h3>
+              <p>{b.d[lang]}</p>
+            </div>
+            <ol className={s.list} aria-labelledby={`bloque-${bi}`}>
+              {b.slugs.map((slug) => {
+                const d = demos.find((x) => x.slug === slug)!;
+                return (
+                  <li key={d.slug} className={s.item}>
+                    <Link href={`/${lang}/automatizaciones/${d.slug}/`}>
+                      <span className={s.n}>{d.n}</span>
+                      <b>
+                        {d.titulo[lang]}
+                        <span className={s.forWho}>{d.para[lang]}</span>
+                      </b>
+                      <p>{d.linea[lang]}</p>
+                      <span className={s.go}>{tx.probar[lang]} →</span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ol>
+          </div>
+        ))}
+
+        <aside className={s.gestoria} aria-labelledby="gestorias">
+          <div>
+            <h2 id="gestorias">{tx.gestorias[lang]}</h2>
+            <p>{tx.gestoriasP[lang]}</p>
+          </div>
+          <a className="btn light solid" href={`mailto:${EMAIL}?subject=${encodeURIComponent(tx.gestoriasAsunto[lang])}`}>
+            {tx.escribir[lang]}
+          </a>
+        </aside>
       </section>
 
       <section className={`wrap ${s.section}`} aria-labelledby="como">

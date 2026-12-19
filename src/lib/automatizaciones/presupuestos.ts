@@ -3,7 +3,7 @@
  * Reglas de calendario como funciones puras: dado un presupuesto, las reglas y el día de hoy,
  * devuelve qué recordatorios saldrían, cuándo y con qué texto.
  */
-import { diasEntre, esFinDeSemana, fechaLarga, sumarDias, type Dia } from "./fechas";
+import { diasEntre, esFinDeSemana, fechaLargaEn, sumarDias, type Dia } from "./fechas";
 
 export type EstadoPresupuesto = "enviado" | "aceptado" | "rechazado";
 export type Canal = "correo" | "whatsapp";
@@ -77,34 +77,44 @@ export function normalizarReglas(r: Partial<Reglas>): Reglas {
   };
 }
 
-const euros = (n: number) => n.toLocaleString("es-ES", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
+export type Idioma = "es" | "en";
+const euros = (n: number, lang: Idioma = "es") => n.toLocaleString(lang === "es" ? "es-ES" : "en-GB", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
 const nombrePila = (c: string) => c.split(/\s+/)[0];
 
 /** Textos amables y cada vez más cortos. El último cierra el tema sin presionar. */
-export function textoRecordatorio(p: Presupuesto, intento: number, maximo: number, negocio: string) {
+export function textoRecordatorio(p: Presupuesto, intento: number, maximo: number, negocio: string, lang: Idioma = "es") {
   const n = nombrePila(p.cliente);
   const ultimo = intento === maximo;
+  const c = lang === "es" ? p.concepto.toLowerCase() : p.concepto.charAt(0).toLowerCase() + p.concepto.slice(1);
+  if (lang === "en") {
+    if (intento === 1)
+      return { asunto: `Your quote for ${c}`, texto: `Hi ${n}, it's ${negocio}. I'm following up on the quote for ${c} (${euros(p.importe, lang)}) we sent on ${fechaLargaEn(p.enviado, lang)}. Any questions? Happy to go through it on a quick call.` };
+    if (ultimo)
+      return { asunto: "Closing your quote (no obligation)", texto: `Hi ${n}, I don't want to keep bothering you about this, so I'll close the quote for ${c}. If you pick it up again later, just reply to this message and we'll reopen it. Thanks for thinking of ${negocio}!` };
+    return { asunto: "Shall we go ahead?", texto: `Hi ${n}, just checking whether you're still interested in ${c}. If it works for you we can find a date; if not, no problem, just let me know and I won't write again.` };
+  }
   if (intento === 1)
     return {
-      asunto: `Tu presupuesto de ${p.concepto.toLowerCase()}`,
-      texto: `Hola, ${n}. Soy de ${negocio}. Te escribo por el presupuesto de ${p.concepto.toLowerCase()} (${euros(p.importe)}) que te mandamos el ${fechaLarga(p.enviado)}. ¿Te surgió alguna duda? Si quieres lo vemos por teléfono en un momento.`,
+      asunto: `Tu presupuesto de ${c}`,
+      texto: `Hola, ${n}. Soy de ${negocio}. Te escribo por el presupuesto de ${c} (${euros(p.importe)}) que te mandamos el ${fechaLargaEn(p.enviado, "es")}. ¿Te surgió alguna duda? Si quieres lo vemos por teléfono en un momento.`,
     };
   if (ultimo)
     return {
       asunto: "Cierro tu presupuesto (sin compromiso)",
-      texto: `Hola, ${n}. No quiero molestarte más con esto: doy por cerrado el presupuesto de ${p.concepto.toLowerCase()}. Si más adelante lo retomas, responde a este mensaje y lo reactivamos. ¡Gracias por pensar en ${negocio}!`,
+      texto: `Hola, ${n}. No quiero molestarte más con esto: doy por cerrado el presupuesto de ${c}. Si más adelante lo retomas, responde a este mensaje y lo reactivamos. ¡Gracias por pensar en ${negocio}!`,
     };
   return {
     asunto: "¿Seguimos con lo tuyo?",
-    texto: `Hola, ${n}. Solo por saber si sigues interesado en ${p.concepto.toLowerCase()}. Si te encaja, podemos buscar fecha; si no, no pasa nada, me lo dices y no te escribo más.`,
+    texto: `Hola, ${n}. Solo por saber si sigues interesado en ${c}. Si te encaja, podemos buscar fecha; si no, no pasa nada, me lo dices y no te escribo más.`,
   };
 }
 
 /** Calcula la secuencia completa de recordatorios de un presupuesto. */
-export function planRecordatorios(p: Presupuesto, reglas: Reglas, hoy: Dia, negocio = "Fontanería Ejemplo"): Plan {
+export function planRecordatorios(p: Presupuesto, reglas: Reglas, hoy: Dia, negocio = "Fontanería Ejemplo", lang: Idioma = "es"): Plan {
   const r = normalizarReglas(reglas);
-  if (p.estado === "aceptado") return { recordatorios: [], fin: { motivo: "aceptado", texto: "Aceptado: no sale ningún recordatorio." } };
-  if (p.estado === "rechazado") return { recordatorios: [], fin: { motivo: "rechazado", texto: "Rechazado: no se insiste." } };
+  const es = lang === "es";
+  if (p.estado === "aceptado") return { recordatorios: [], fin: { motivo: "aceptado", texto: es ? "Aceptado: no sale ningún recordatorio." : "Accepted: no reminders go out." } };
+  if (p.estado === "rechazado") return { recordatorios: [], fin: { motivo: "rechazado", texto: es ? "Rechazado: no se insiste." : "Declined: no more follow-ups." } };
 
   const recordatorios: Recordatorio[] = [];
   let dia = p.enviado;
@@ -116,7 +126,7 @@ export function planRecordatorios(p: Presupuesto, reglas: Reglas, hoy: Dia, nego
       dia,
       hora: r.hora,
       canal: p.canal,
-      ...textoRecordatorio(p, i, r.maximo, negocio),
+      ...textoRecordatorio(p, i, r.maximo, negocio, lang),
       situacion: d < 0 ? "enviado" : d === 0 ? "hoy" : "programado",
     });
   }
@@ -124,8 +134,8 @@ export function planRecordatorios(p: Presupuesto, reglas: Reglas, hoy: Dia, nego
   return {
     recordatorios,
     fin: todos || r.maximo === 0
-      ? { motivo: "maximo", texto: r.maximo === 0 ? "Sin recordatorios: los seguimientos están desactivados." : `Tras ${r.maximo} intentos se deja de insistir.` }
-      : { motivo: "pendiente", texto: `Se para en cuanto el cliente responda, o tras ${r.maximo} intentos.` },
+      ? { motivo: "maximo", texto: r.maximo === 0 ? (es ? "Sin recordatorios: los seguimientos están desactivados." : "No reminders: follow-ups are switched off.") : es ? `Tras ${r.maximo} intentos se deja de insistir.` : `After ${r.maximo} attempts it stops following up.` }
+      : { motivo: "pendiente", texto: es ? `Se para en cuanto el cliente responda, o tras ${r.maximo} intentos.` : `Stops as soon as the customer replies, or after ${r.maximo} attempts.` },
   };
 }
 

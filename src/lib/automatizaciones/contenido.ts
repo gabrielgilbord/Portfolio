@@ -9,6 +9,8 @@ export type Demo = {
   para: L;
   flujo: { t: L; d: L }[];
   necesita: L[];
+  /** Flujo de ejemplo de n8n descargable. */
+  n8n?: string;
 };
 
 export const demos: Demo[] = [
@@ -127,6 +129,90 @@ export const demos: Demo[] = [
       { es: "Un canal para escribir al cliente: WhatsApp Business, SMS o correo.", en: "A channel to message the customer: WhatsApp Business, SMS or email." },
     ],
   },
+{
+    slug: "leads-a-crm",
+    n: "06",
+    titulo: { es: "Contactos que llegan solos al CRM", en: "Leads that land in your CRM on their own" },
+    linea: {
+      es: "Recoge los contactos de la web, Instagram o el correo, quita duplicados, los clasifica y te avisa si alguno se queda parado.",
+      en: "Collects leads from your website, Instagram or email, removes duplicates, sorts them and nudges you when one stalls.",
+    },
+    problema: {
+      es: "Los contactos llegan por la web, Instagram, el correo o un formulario y se quedan sin contestar o perdidos en el móvil.",
+      en: "Leads arrive through the website, Instagram, email or a form, and sit unanswered or get lost on someone's phone.",
+    },
+    para: { es: "Cualquier negocio que capta clientes por varios canales", en: "Any business getting leads from several channels" },
+    flujo: [
+      { t: { es: "Entrada", en: "Intake" }, d: { es: "Formulario, DM, correo o WhatsApp", en: "Form, DM, email or WhatsApp" } },
+      { t: { es: "Extracción", en: "Extraction" }, d: { es: "Nombre, contacto, qué quiere y urgencia", en: "Name, contact, what they want, urgency" } },
+      { t: { es: "Sin duplicados", en: "Deduplication" }, d: { es: "Mismo correo o teléfono: se fusiona", en: "Same email or phone: merged" } },
+      { t: { es: "CRM u hoja", en: "CRM or sheet" }, d: { es: "Etapa nueva, respuesta y aviso al dueño", en: "New stage, reply and owner alert" } },
+      { t: { es: "Seguimiento", en: "Follow-up" }, d: { es: "Recordatorio si nadie lo mueve en X días", en: "Reminder if nobody moves it in X days" } },
+    ],
+    necesita: [
+      { es: "Saber dónde quieres los contactos: tu CRM (HubSpot, GoHighLevel, Pipedrive…), Airtable o una hoja de Google Sheets.", en: "Where you want your leads: your CRM (HubSpot, GoHighLevel, Pipedrive…), Airtable or a Google Sheet." },
+      { es: "Acceso a los canales de entrada: formulario de la web, correo y, si quieres, Instagram o WhatsApp Business.", en: "Access to the intake channels: your website form, email and, if you want, Instagram or WhatsApp Business." },
+      { es: "Tus etapas de venta y cuántos días es demasiado sin contestar.", en: "Your sales stages and how many days is too long without a reply." },
+      { es: "Revisar contigo el texto de la respuesta automática.", en: "Going over the automatic reply wording with you." },
+    ],
+    n8n: "/automatizaciones/flujos/leads-a-crm.n8n.json",
+  },
+  {
+    slug: "cobro-facturas",
+    n: "07",
+    titulo: { es: "Cobro de facturas pendientes", en: "Chasing unpaid invoices" },
+    linea: {
+      es: "Recuerda cada factura antes y después del vencimiento, con un tono que sube un poco de firmeza y para en cuanto pagan.",
+      en: "Reminds customers before and after each due date, a little firmer each time, and stops as soon as they pay.",
+    },
+    problema: { es: "Facturas emitidas que nadie reclama a tiempo.", en: "Invoices go out and nobody chases them in time." },
+    para: { es: "Autónomos, pymes y gestorías", en: "Freelancers, small businesses and accounting firms" },
+    flujo: [
+      { t: { es: "Facturas", en: "Invoices" }, d: { es: "De tu programa o de una hoja", en: "From your software or a sheet" } },
+      { t: { es: "Calendario", en: "Calendar" }, d: { es: "−3, 0, +7 y +15 días, nunca en fin de semana", en: "−3, 0, +7 and +15 days, never on weekends" } },
+      { t: { es: "Recordatorio", en: "Reminder" }, d: { es: "Correo amable, cada vez algo más firme", en: "Friendly email, a bit firmer each time" } },
+      { t: { es: "Pagada", en: "Paid" }, d: { es: "Se marca y el flujo se detiene", en: "Marked paid and the flow stops" } },
+    ],
+    necesita: [
+      { es: "Saber de dónde salen tus facturas (programa de facturación, Excel o Google Sheets).", en: "Where your invoices live (invoicing software, Excel or Google Sheets)." },
+      { es: "Cómo te enteras de que te han pagado (banco, programa o marcarlo a mano).", en: "How you find out a payment arrived (bank, software or marking it by hand)." },
+      { es: "Una cuenta de correo para enviar y tus textos de cobro, si ya los tienes.", en: "An email account to send from, and your own wording if you have it." },
+    ],
+    n8n: "/automatizaciones/flujos/cobro-facturas.n8n.json",
+  },
+  {
+    slug: "excel-a-facturacion",
+    n: "08",
+    titulo: { es: "De Excel a un programa de facturación", en: "From Excel to invoicing software" },
+    linea: {
+      es: "Limpia años de facturas en Excel: columnas, fechas, importes, NIF y numeración, con un informe de errores.",
+      en: "Cleans years of Excel invoices: columns, dates, amounts, tax IDs and numbering, with an error report.",
+    },
+    problema: {
+      es: "«Llevo años facturando con Excel y quiero pasarme a un programa sin perder nada.»",
+      en: "“I've been invoicing in Excel for years and want to move to proper software without losing anything.”",
+    },
+    para: { es: "Autónomos y gestorías", en: "Freelancers and accounting firms" },
+    flujo: [
+      { t: { es: "Tu Excel", en: "Your Excel" }, d: { es: "XLSX o CSV, tal como lo tengas", en: "XLSX or CSV, however it looks" } },
+      { t: { es: "Mapeo", en: "Mapping" }, d: { es: "Qué columna es qué; lo puedes corregir", en: "Which column is which; you can fix it" } },
+      { t: { es: "Limpieza", en: "Cleaning" }, d: { es: "Fechas, importes y NIF normalizados", en: "Dates, amounts and tax IDs normalised" } },
+      { t: { es: "Validación", en: "Validation" }, d: { es: "Letra del NIF, numeración y totales", en: "Tax ID check digit, numbering, totals" } },
+      { t: { es: "CSV limpios", en: "Clean CSVs" }, d: { es: "Clientes y facturas, listos para importar", en: "Customers and invoices, ready to import" } },
+    ],
+    necesita: [
+      { es: "Tus hojas de facturas, aunque estén repartidas en varios archivos o años.", en: "Your invoice spreadsheets, even if they're split across files or years." },
+      { es: "El programa de facturación al que te pasas, para ajustar las columnas a su plantilla de importación.", en: "The invoicing software you're moving to, so the columns match its import template." },
+      { es: "Revisar juntos las facturas con errores antes de importar nada.", en: "Going through the invoices with errors together before importing anything." },
+    ],
+  },
+];
+
+/** Bloques de la página índice. */
+export const bloques: { t: L; d: L; slugs: string[] }[] = [
+  { t: { es: "Que no se te escape ningún cliente", en: "Never miss a customer" }, d: { es: "Llamadas, mensajes y contactos que se contestan y se apuntan solos.", en: "Calls, messages and leads that get answered and logged on their own." }, slugs: ["recepcionista-instaladores", "leads-a-crm", "citas-whatsapp"] },
+  { t: { es: "Menos papeles", en: "Less paperwork" }, d: { es: "Facturas, cobros y datos que dejan de pasarse a mano.", en: "Invoices, payments and data you stop typing up by hand." }, slugs: ["facturas-a-hoja", "cobro-facturas", "excel-a-facturacion"] },
+  { t: { es: "Clientes que vuelven", en: "Customers who come back" }, d: { es: "Seguimiento y reseñas en el momento justo.", en: "Follow-ups and reviews at the right moment." }, slugs: ["seguimiento-presupuestos", "resenas-automaticas"] },
 ];
 
 export const tx = {
@@ -137,7 +223,7 @@ export const tx = {
     es: "Conecto tus llamadas, mensajes y papeles con tu agenda y tus presupuestos para que no pierdas clientes ni tiempo.",
     en: "I connect your calls, messages and paperwork to your calendar and your quotes, so you don't lose customers or time.",
   },
-  demosTitulo: { es: "Cinco demos que puedes probar ahora", en: "Five demos you can try now" },
+  demosTitulo: { es: "Ocho demos que puedes probar ahora", en: "Eight demos you can try now" },
   demosIntro: {
     es: "Son proyectos de demostración con negocios ficticios. Funcionan en tu navegador sin registrarte y no guardan nada de lo que escribas.",
     en: "These are demo projects with fictional businesses. They run in your browser with no sign-up and don't store anything you type.",
@@ -168,6 +254,16 @@ export const tx = {
     es: "",
     en: "The interactive demo runs in Spanish, as it would for a business in the Canary Islands.",
   },
+  /** Demos cuya parte interactiva ya está traducida. */
+  bilingues: ["leads-a-crm", "cobro-facturas", "excel-a-facturacion", "seguimiento-presupuestos", "resenas-automaticas"] as string[],
   para: { es: "Para", en: "For" },
-  tarjeta: { es: "5 demos de automatización para pymes: llamadas, presupuestos, citas, facturas y reseñas.", en: "5 automation demos for small businesses: calls, quotes, bookings, invoices and reviews." },
-} satisfies Record<string, L | { t: L; d: L }[]>;
+  tarjeta: { es: "8 demos de automatización para pymes: llamadas, contactos al CRM, citas, facturas, cobros, Excel, presupuestos y reseñas.", en: "8 automation demos for small businesses: calls, leads to CRM, bookings, invoices, payments, Excel, quotes and reviews." },
+  gestorias: { es: "Para gestorías", en: "For accounting firms" },
+  gestoriasP: {
+    es: "Si llevas la contabilidad de muchos clientes, puedo automatizar la recogida de facturas y la limpieza de datos de todos ellos.",
+    en: "If you keep the books for lots of clients, I can automate invoice collection and data cleaning for all of them.",
+  },
+  gestoriasAsunto: { es: "Automatización para mi gestoría", en: "Automation for my accounting firm" },
+  n8n: { es: "Descargar el flujo de n8n", en: "Download the n8n workflow" },
+  n8nNota: { es: "Flujo de ejemplo sin credenciales: impórtalo en n8n y conecta tus cuentas.", en: "Example workflow with no credentials: import it into n8n and connect your own accounts." },
+} satisfies Record<string, L | { t: L; d: L }[] | string[]>;

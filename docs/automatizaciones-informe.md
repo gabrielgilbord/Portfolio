@@ -107,3 +107,58 @@ Fuentes:
 
 - Pull request: https://github.com/gabrielgilbord/Portfolio/pull/1 (contra `main`, sin fusionar).
 - Preview de Vercel: la genera Vercel al abrir el PR si la integración con GitHub está activa. No la he podido comprobar.
+
+---
+
+# Fase 2
+
+Trabajo hecho de forma autónoma el 19/12/2026, en la misma rama `automatizaciones` (PR #1).
+
+## Qué está terminado
+
+| # | Demo | Estado |
+| --- | --- | --- |
+| 6 | Contactos que llegan solos al CRM (`leads-a-crm`) | **Terminada**, en español e inglés (también la parte interactiva). Formulario o mensaje pegado → extracción → deduplicación y fusión → clasificación y etapa → tablero (arrastrar o botones/selector por teclado) y vista de hoja → respuesta automática y aviso al dueño → recordatorios por días sin moverse. Exportación CSV. Flujo de n8n descargable. |
+| 7 | Cobro de facturas pendientes (`cobro-facturas`) | **Terminada**, en español e inglés. Control de «hoy», recordatorios a −3, 0, +7 y +15 días (fin de semana y festivos → siguiente día hábil), se detiene al marcar pagada, resumen pendiente/vencido/cobrado. Flujo de n8n descargable. |
+| 8 | De Excel a un programa de facturación (`excel-a-facturacion`) | **Terminada**, en español e inglés. Lee XLSX y CSV en el navegador, propone el mapeo (editable), normaliza, valida y da informe y dos CSV limpios. 4 archivos de ejemplo descargables (ordenado y desordenado, en cada idioma). |
+| — | Flujos de n8n (`automatizaciones/flujos/`) | **Terminados** y probados en parte (ver abajo). |
+| — | Índice en tres bloques, sección «Para gestorías», tarjeta del portfolio y README | **Terminado.** |
+| — | Traducción de la parte interactiva de las demos 2 y 5 | **Terminada.** |
+| — | Traducción de la parte interactiva de las demos 1, 3 y 4 | **Pendiente.** En inglés siguen mostrando el aviso «The interactive demo runs in Spanish». La 1 y la 3 son motores de conversación en español; traducirlas bien es casi rehacer las reglas. |
+
+## Qué he ejecutado y verificado
+
+| Comando / prueba | Resultado |
+| --- | --- |
+| `npm run typecheck` | Sin errores |
+| `npm test` (Vitest) | **83/83**: recepcionista 15, demos 2-5 + inglés 27, contactos 11, cobros 9, Excel y NIF 13, integraciones 8 |
+| `npm run build` | Correcto: 16 páginas de automatizaciones (índice + 8 demos, en 2 idiomas) |
+| Playwright, demos nuevas, **es y en**, **390 px y 1366 px**, modo demo | **126/126** comprobaciones, **0 errores de consola** |
+| Playwright, las 5 demos anteriores (regresión) | **68/68**, 0 errores de consola |
+| CLI de n8n 2.50.16 (con Node 24) | Los dos flujos se **importan** sin errores. Ejecuté en local los nodos de lógica con datos de prueba: «Normalizar contacto» (correo en minúsculas sacado del mensaje, teléfono a +34, interés «presupuesto», urgente) y «Calcular paso» + IF + «Redactar recordatorio» (5 facturas: salen las de −3, 0 y +7 días; no salen la de +4 ni la pagada). |
+
+Qué comprueba Playwright en las demos nuevas, en cada idioma y tamaño: el índice tiene 3 bloques y la sección para gestorías con el botón de correo; en la 6, el tablero empieza con 3 contactos, los ejemplos extraen nombre, teléfono y correo, el correo se marca urgente, el duplicado se fusiona (5 tarjetas), una tarjeta se mueve **con teclado** (y arrastrando en escritorio), la vista de hoja tiene las filas, el CSV tiene 11 columnas y la cabecera esperada, aparecen recordatorios al simular días y el JSON de n8n se descarga; en la 8, el ejemplo desordenado da el informe, detecta la letra de control del NIF y el total que no cuadra, quita 2 duplicados, se puede cambiar el mapeo, se descargan los dos CSV y el XLSX ordenado sale con «24 correctas, 0 avisos, 0 errores»; no aparecen «VeriFactu», «AEAT» ni «compatible»; en la 7, el resumen, 4 recordatorios y ninguno en sábado o domingo, y al marcar pagada se detiene; en inglés, las demos 2 y 5 muestran textos y mensajes en inglés. Ninguna página tiene scroll horizontal.
+
+### No verificado
+
+- **Nodos de Google Sheets y de correo de los flujos de n8n**: necesitan credenciales reales. Tampoco he probado el webhook de contactos de punta a punta ni la importación desde la interfaz web de n8n (solo con la CLI).
+- **XLSX reales variados**: el lector cubre la primera hoja, celdas compartidas, texto en línea y fechas como número de serie. No está probado con libros con fórmulas sin valor guardado, celdas combinadas ni `.xls` antiguo (este último no se admite y la demo lo dice).
+- **Importar los CSV en un programa de facturación concreto**: a propósito, no se afirma compatibilidad con ninguno.
+- **Lectores de pantalla reales** y Safari/Firefox.
+
+## Decisiones que tomé sin preguntarte
+
+1. **Negocios de ejemplo**: «Reformas Ejemplo / Example Renovations» (demo 6) y «Estudio Ejemplo / Example Studio» (demo 7). Correos `@example.com` y teléfonos de ejemplo (en inglés, números del rango reservado para ficción en Reino Unido).
+2. **NIF de los ejemplos**: válidos por algoritmo pero con patrones de prueba (`12345678Z`, `X1234567L`) o números de relleno con «Ejemplo/Demo/Prueba» en el nombre. Los archivos llevan una fila «DATOS FICTICIOS PARA UNA DEMO», que el procesador ignora (filas con menos de dos celdas).
+3. **Deduplicación** por correo **o** teléfono normalizados. Al fusionar se conserva lo que ya había, se suma el mensaje, la urgencia y el interés solo suben, y un contacto «perdido» vuelve a «nuevo». Un contacto sin correo ni teléfono se guarda pero se avisa de que no se puede comprobar si está repetido.
+4. **Recordatorios de contactos**: los urgentes avisan a la mitad del plazo.
+5. **CSV de la demo 6**: cabeceras en inglés (First Name, Last Name, Email, Phone Number, Lead Status…), que son las habituales en importaciones de CRM, separado por comas. En la página se nombran HubSpot, GoHighLevel, Pipedrive, Airtable y Google Sheets solo como sitios a los que se pueden llevar los contactos, sin logos ni alianzas.
+6. **Cobros**: «pendiente» = sin pagar y aún no vencida (incluye «vence hoy»); «vencido» = sin pagar y pasada la fecha. Un pago con fecha futura no cuenta todavía. No se programan recordatorios anteriores a la emisión. Después del de +15 días, la demo sugiere una llamada en vez de seguir escribiendo. Un test comprueba que los textos no contienen palabras como abogado, intereses, recargo o acciones legales (ni sus equivalentes en inglés).
+7. **Excel**: fechas «dd/mm» por defecto y «mm/dd» si el segundo número pasa de 12; «1.234» se lee como mil doscientos treinta y cuatro. Los NIF inválidos se marcan como error y no se usan para buscar clientes con varios NIF, para no llenar el informe de avisos repetidos. El CSV en español usa «;» y coma decimal; en inglés, «,» y punto.
+8. **Lector de XLSX propio** con `fflate` (8 KB, sin vulnerabilidades conocidas) en vez de SheetJS, cuyo paquete en npm está anticuado.
+9. **Flujos de n8n**: el original vive en `automatizaciones/flujos/`; `npm run build` y `npm run dev` lo copian a `public/` para descargarlo (la copia está en `.gitignore`). Los flujos se ejecutan de lunes a viernes a las 9:00 y los lunes recuperan los avisos del fin de semana. Para validarlos tuve que usar Node 24 en local (n8n 2.x no arranca con Node 22).
+10. **Sin ayudas públicas ni «subvencionable»** en ningún texto nuevo; tampoco «VeriFactu», «AEAT» ni «compatible con…».
+
+## Capturas nuevas
+
+En `docs/capturas/fase2/`: índice (escritorio es, móvil en), contactos al CRM (escritorio en, móvil es), Excel a facturación (escritorio es, móvil en) y cobros (escritorio en, móvil es).

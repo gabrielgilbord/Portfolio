@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { aCSV, aNumero, comprobar, FACTURAS_EJEMPLO, filaVacia, validarFactura, type FilaFactura } from "@/lib/automatizaciones/facturas";
+import type { Lang } from "@/lib/content";
 import s from "./Demo.module.css";
 import f from "./Facturas.module.css";
 
@@ -30,7 +31,7 @@ const COLS: { k: keyof FilaFactura; t: string; num?: boolean; w?: string }[] = [
   { k: "total", t: "Total", num: true, w: "104px" },
 ];
 
-export default function Facturas() {
+export default function Facturas(_props: { lang: Lang }) {
   const [filas, setFilas] = useState<FilaFactura[]>([]);
   const [vista, setVista] = useState<Vista | null>(null);
   const [estado, setEstado] = useState<string>("");

@@ -1,0 +1,244 @@
+{
+  "name": "Demo · Cobro de facturas pendientes",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 9 * * 1-5"
+            }
+          ]
+        }
+      },
+      "id": "204476ef-ae73-562d-b673-c218a297d418",
+      "name": "Cada mañana (L-V 9:00)",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "mode": "url",
+          "value": "https://docs.google.com/spreadsheets/d/PEGA_AQUI_EL_ID_DE_TU_HOJA/edit"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Facturas"
+        },
+        "options": {}
+      },
+      "id": "8cae8817-c118-5906-8408-be62b2637185",
+      "name": "Leer facturas",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        440,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1f543fc9-4629-5ef1-9ee3-da040e8ef4fc",
+              "name": "dias_desde_vencimiento",
+              "value": "={{ Math.round($now.startOf('day').diff(DateTime.fromISO($json.vence).startOf('day'), 'days').days) }}",
+              "type": "number"
+            },
+            {
+              "id": "dbc4270a-0805-5846-91fa-506c66520436",
+              "name": "paso",
+              "value": "={{ (() => { const d = Math.round($now.startOf('day').diff(DateTime.fromISO($json.vence).startOf('day'), 'days').days); const dias = $now.weekday === 1 ? [d, d - 1, d - 2] : [d]; const pasos = [-3, 0, 7, 15]; return pasos.findIndex(p => dias.includes(p)); })() }}",
+              "type": "number"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "3e670546-72bd-5524-a58f-93cc662799fb",
+      "name": "Calcular paso",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        660,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "94296ab0-1dd0-5478-8ba0-f46ff5e5fae8",
+              "leftValue": "={{ $json.pagada }}",
+              "operator": {
+                "type": "string",
+                "operation": "empty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "b4d32b74-6a29-513f-b4a9-dbe88fd92310",
+              "leftValue": "={{ $json.paso }}",
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              },
+              "rightValue": 0
+            },
+            {
+              "id": "9a755b17-be08-56aa-8bf8-d46f3391b3d4",
+              "leftValue": "={{ $json.email }}",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "ff560f4c-197b-508a-9462-5d6a610d3bfe",
+      "name": "¿Sin pagar y toca aviso?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "7f9c4507-914d-558c-b9d6-e10869bd5688",
+              "name": "asunto",
+              "value": "={{ ['Recordatorio: tu factura ' + $json.numero + ' vence pronto', 'Hoy vence la factura ' + $json.numero, 'Factura ' + $json.numero + ': seguimos pendientes del pago', 'Factura ' + $json.numero + ': vencida desde el ' + $json.vence][$json.paso] }}",
+              "type": "string"
+            },
+            {
+              "id": "efe2c86e-0b9b-561f-a36a-1d6f8d8406e0",
+              "name": "texto",
+              "value": "={{ ['Hola, ' + $json.cliente + ':\\n\\nSolo un recordatorio amable: la factura ' + $json.numero + ' (' + $json.importe + ' €) vence el ' + $json.vence + '. Si ya la tienes en marcha, ignora este mensaje.', 'Hola, ' + $json.cliente + ':\\n\\nHoy vence la factura ' + $json.numero + ' de ' + $json.importe + ' €. Cualquier duda, dime.', 'Hola, ' + $json.cliente + ':\\n\\nNo nos consta todavía el pago de la factura ' + $json.numero + '. ¿Puede que se haya traspapelado? Te agradecería que la abonases esta semana o que me dijeras si hay algún problema.', 'Hola, ' + $json.cliente + ':\\n\\nTe escribo de nuevo por la factura ' + $json.numero + ', que vencía el ' + $json.vence + '. Si te resulta difícil pagarla de una vez, contéstame y buscamos una solución.'][$json.paso] }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "a4a45080-cd75-57c8-99cf-e531b098f718",
+      "name": "Redactar recordatorio",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1100,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "fromEmail": "avisos@tu-dominio.example",
+        "toEmail": "={{ $json.email }}",
+        "subject": "={{ $json.asunto }}",
+        "emailFormat": "text",
+        "text": "={{ $json.texto }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "2da06863-37c6-5ceb-b99d-a093536cc8e9",
+      "name": "Enviar recordatorio",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        1320,
+        280
+      ]
+    }
+  ],
+  "connections": {
+    "Cada mañana (L-V 9:00)": {
+      "main": [
+        [
+          {
+            "node": "Leer facturas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Leer facturas": {
+      "main": [
+        [
+          {
+            "node": "Calcular paso",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calcular paso": {
+      "main": [
+        [
+          {
+            "node": "¿Sin pagar y toca aviso?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "¿Sin pagar y toca aviso?": {
+      "main": [
+        [
+          {
+            "node": "Redactar recordatorio",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Redactar recordatorio": {
+      "main": [
+        [
+          {
+            "node": "Enviar recordatorio",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "active": false,
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}
