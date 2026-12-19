@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 595 842" width="595" height="842" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1d1e22">
+<rect width="595" height="842" fill="#fff"/>
+<rect x="0" y="0" width="595" height="8" fill="#2342f5"/>
+<text x="297" y="430" font-size="64" fill="#000" fill-opacity="0.05" text-anchor="middle" transform="rotate(-30 297 430)" font-weight="700">EJEMPLO FICTICIO</text>
+<text x="48" y="70" font-size="18" font-weight="700">Suministros Ficticios del Atlántico S.L.</text>
+<text x="48" y="92" fill="#5b5d63">NIF B00000001 · C/ Inventada 12, 35000 Ejemplo (Gran Canaria)</text>
+<text x="547" y="70" font-size="22" font-weight="700" text-anchor="end">FACTURA</text>
+<text x="547" y="92" text-anchor="end">Nº FA-2026/0412</text>
+<text x="547" y="110" text-anchor="end">Fecha: 02/12/2026</text>
+<rect x="48" y="140" width="250" height="88" rx="4" fill="#f6f6f4"/>
+<text x="62" y="162" fill="#5b5d63" font-size="10.5">CLIENTE</text>
+<text x="62" y="182" font-weight="700">Fontanería Ejemplo</text>
+<text x="62" y="200">NIF B99999999</text>
+<text x="62" y="216">Las Palmas de Gran Canaria</text>
+<text x="48" y="290" font-size="10.5" fill="#5b5d63">CONCEPTO</text><text x="370" y="290" font-size="10.5" fill="#5b5d63" text-anchor="end">UDS.</text><text x="455" y="290" font-size="10.5" fill="#5b5d63" text-anchor="end">PRECIO</text><text x="547" y="290" font-size="10.5" fill="#5b5d63" text-anchor="end">IMPORTE</text>
+<line x1="48" x2="547" y1="302" y2="302" stroke="#1d1e22"/>
+<text x="48" y="330">Tubo multicapa 20 mm (rollo 100 m)</text><text x="370" y="330" text-anchor="end">1</text><text x="455" y="330" text-anchor="end">168,90 €</text><text x="547" y="330" text-anchor="end">168,90 €</text><line x1="48" x2="547" y1="342" y2="342" stroke="#e3e3df"/><text x="48" y="364">Codo press 20 mm</text><text x="370" y="364" text-anchor="end">40</text><text x="455" y="364" text-anchor="end">3,25 €</text><text x="547" y="364" text-anchor="end">130,00 €</text><line x1="48" x2="547" y1="376" y2="376" stroke="#e3e3df"/><text x="48" y="398">Llave de paso 3/4&quot;</text><text x="370" y="398" text-anchor="end">6</text><text x="455" y="398" text-anchor="end">14,50 €</text><text x="547" y="398" text-anchor="end">87,00 €</text><line x1="48" x2="547" y1="410" y2="410" stroke="#e3e3df"/><text x="48" y="432">Sifón botella cromado</text><text x="370" y="432" text-anchor="end">5</text><text x="455" y="432" text-anchor="end">23,50 €</text><text x="547" y="432" text-anchor="end">117,50 €</text><line x1="48" x2="547" y1="444" y2="444" stroke="#e3e3df"/>
+<text x="455" y="506" text-anchor="end">Base imponible</text><text x="547" y="506" text-anchor="end">503,40 €</text>
+<text x="455" y="528" text-anchor="end">IGIC 7 %</text><text x="547" y="528" text-anchor="end">35,24 €</text>
+<line x1="330" x2="547" y1="542" y2="542" stroke="#1d1e22"/>
+<text x="455" y="566" text-anchor="end" font-size="15" font-weight="700">TOTAL</text><text x="547" y="566" text-anchor="end" font-size="15" font-weight="700">538,64 €</text>
+<text x="48" y="790" font-size="10" fill="#8a8c91">Documento ficticio generado para una demo. No es una factura real; empresas y NIF inventados.</text>
+<text x="48" y="806" font-size="10" fill="#8a8c91">Forma de pago: transferencia a 30 días.</text>
+</svg>

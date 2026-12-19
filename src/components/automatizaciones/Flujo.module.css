@@ -1,0 +1,16 @@
+.fig { margin: 0; }
+.h, .v { display: block; width: 100%; height: auto; overflow: visible; }
+.v { display: none; max-width: 420px; }
+.box { fill: var(--frame); stroke: var(--hair); stroke-width: 1.5; }
+.boxFirst { fill: var(--frame); stroke: var(--sel); stroke-width: 1.5; }
+.num { font: 400 11.5px var(--mono); fill: var(--sel); }
+.t { font: 700 16px var(--sans); font-stretch: 110%; fill: var(--ink); letter-spacing: -0.01em; }
+.d { font: 400 13px var(--sans); fill: var(--mute); }
+.arrow { stroke: var(--sel); stroke-width: 1.5; }
+.head { fill: var(--sel); }
+.cota line { stroke: var(--red); stroke-width: 1.2; }
+.cota text { font: 400 11.5px var(--mono); fill: var(--red); }
+@media (max-width: 760px) {
+  .h { display: none; }
+  .v { display: block; }
+}
