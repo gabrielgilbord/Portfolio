@@ -105,5 +105,5 @@ Fuentes:
 
 ## Enlaces
 
-- Pull request: (ver la descripción del PR; se abre contra `main` sin fusionar).
+- Pull request: https://github.com/gabrielgilbord/Portfolio/pull/1 (contra `main`, sin fusionar).
 - Preview de Vercel: la genera Vercel al abrir el PR si la integración con GitHub está activa. No la he podido comprobar.
