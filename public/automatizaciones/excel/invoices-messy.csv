@@ -1,0 +1,27 @@
+﻿Inv #,Issued,Client,VAT ID,Item,Amount,IGIC %,IGIC,TOTAL
+F2026-0001,15/01/2026,Ana Demo Perez,12 345 678-z,Annual service,"250,00",7,17.50,267.50
+F2026-0002,2026-01-03,Demo Mainland Supplies SA,A28000032,Monthly maintenance,120.00,21%,"25,2",145.20
+F2026-0003,"Feb 15, 2026",Fictional Academy Ltd,B35000025,Urgent repair,180.00,7,"12,60 €","192,6"
+F2026-0003,"Feb 15, 2026",Fictional Academy Ltd,B35000025,Urgent repair,180.00,7,"12,60 €","192,6"
+F2026-0004,3-2-26,Fictional Academy Ltd,b-35000025,Parts and labour,120,7%,"8,40","128,40 €"
+F2026-0005,15/03/2026,Sample Workshop Ltd,12345678A,Monthly maintenance,"120,00 €",7,8.40,"128,40"
+F2026-0006,2026-03-03,Luis Sample Garcia,X1234567L,Monthly maintenance,"430,00",7%,30.10,460.10
+F2026-0007,"Apr 15, 2026",Sample Workshop Ltd,b-38000048,Parts and labour,180.00,7,"12,6","202,60"
+F2026-0008,3-4-26,Luis Sample Garcia,X1234567L,Parts and labour,120.00,7%,"8,40 €","128,4"
+F2026-0010,2026-05-03,Demo Mainland Supplies SA,a-28000032,Parts and labour,"120,00 €",21%,25.20,"145,20"
+F2026-0011,"Jun 15, 2026",Fictional Academy Ltd,B35000025,Monthly maintenance,"430,00",7,,460.10
+F2026-0012,3-6-26,Sample Workshop Ltd,B38000048,Parts and labour,120.00,7%,"8,4",128.40
+F2026-0013,31/02/2026,Sample Workshop Ltd,b-38000048,Annual service,980.50,7,"68,64 €","1049,14"
+F2026-0014,2026-07-03,Sample Workshop Ltd,B38000048,Monthly maintenance,310,7%,"21,70","331,70 €"
+F2026-0015,"Aug 15, 2026",Fictional Academy Ltd,B-35 000,Parts and labour,"980,50 €",7,68.64,"1.049,14"
+F2026-0016,3-8-26,Demo Mainland Supplies SA,a-28000032,Monthly maintenance,"250,00",21%,52.50,302.50
+F2026-0017,15/09/2026,Fictional Academy Ltd,B35000025,Urgent repair,75.50,7,"5,29",80.79
+F2026-0017,15/09/2026,Fictional Academy Ltd,B35000025,Urgent repair,75.50,7,"5,29",80.79
+F2026-0018,2026-09-03,Example Cafe,B35000017,Technical advice,310.00,7%,"21,70 €","331,7"
+F2026-0019,"Oct 15, 2026",Example Café Ltd,b-35000017,Parts and labour,120,7,"8,40","128,40 €"
+F2026-0020,3-10-26,Sample Workshop Ltd,B38000048,Technical advice,"62,40 €",7%,4.37,"66,77"
+F2026-0020,3-10-26,Sample Workshop Ltd,B38000048,Technical advice,"99,00",7%,"6,93","105,93"
+F2026-0021,15/11/2026,Fictional Academy Ltd,B35000025,Urgent repair,"430,00",7,30.10,460.10
+F2026-0022,2026-11-03,Luis Sample Garcia,x-1234567L,Urgent repair,62.40,7%,"4,37",66.77
+F2026-0023,"Dec 15, 2026",Ana Demo Perez,12345678Z,Equipment installation,75.50,7,"5,29 €","80,79"
+F2026-0024,3-12-26,Demo Mainland Supplies SA,A28000032,Monthly maintenance,"75,5",21%,"15,86","91,36 €"

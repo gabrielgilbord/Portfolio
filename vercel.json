@@ -1,0 +1,6 @@
+{
+  "redirects": [
+    { "source": "/automatizaciones", "destination": "/es/automatizaciones/", "permanent": false },
+    { "source": "/automatizaciones/:slug*", "destination": "/es/automatizaciones/:slug*", "permanent": false }
+  ]
+}

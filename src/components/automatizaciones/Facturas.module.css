@@ -1,0 +1,22 @@
+.samples { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.sample { display: grid; gap: 6px; padding: 6px; border: 1px solid var(--hair); background: var(--panel); border-radius: 8px; cursor: pointer; font-size: 13.5px; font-weight: 600; }
+.sample img { width: 100%; height: auto; aspect-ratio: 595 / 842; object-fit: cover; object-position: top; border-radius: 3px; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12); }
+.sample:hover { border-color: var(--sel); color: var(--sel); }
+.drop { position: relative; display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 12px 14px; border: 1.5px dashed #b9bab6; border-radius: 8px; cursor: pointer; font-size: 15px; background: #fff; }
+.drop:hover, .drop:focus-within { border-color: var(--sel); }
+.drop input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; }
+.drop:focus-within { box-shadow: 0 0 0 3px rgba(35, 66, 245, 0.18); }
+.preview { position: relative; max-height: 420px; overflow: auto; border: 1px solid var(--hair); border-radius: 6px; background: #f3f3f1; }
+.preview img { width: 100%; height: auto; }
+.preview object { width: 100%; height: 420px; display: block; }
+.scan::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--sel); box-shadow: 0 0 12px var(--sel); animation: scan 0.65s linear infinite; }
+@keyframes scan { to { top: 100%; } }
+.sheet td { padding: 6px; }
+.sheet input, .sheet select { min-height: 36px; font-size: 14px; padding: 0 8px; }
+.warn { margin: 0; padding-left: 34px !important; color: #8a2a12; font-size: 13.5px; border-top: 1px solid var(--hair); }
+.quitar { display: none; }
+@media (max-width: 640px) {
+  .sheet tr { padding: 12px; }
+  .sheet tr + tr { border-top: 6px solid var(--panel); }
+  .quitar { display: inline; }
+}

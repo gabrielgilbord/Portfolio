@@ -7,6 +7,7 @@ import WorkRows from "@/components/WorkRows";
 import WorkIndex from "@/components/WorkIndex";
 import Briefs from "@/components/Briefs";
 import CopyEmail from "@/components/CopyEmail";
+import { tx } from "@/lib/automatizaciones/contenido";
 import s from "./home.module.css";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
@@ -53,6 +54,25 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
           <WorkRows lang={lang} />
           <h3 className={s.h3}>{ui.work.all[lang]}</h3>
           <WorkIndex lang={lang} />
+        </div>
+      </section>
+
+      <section className={s.auto} id="automatizaciones" aria-labelledby="auto-t">
+        <div className={`wrap ${s.autoGrid}`}>
+          <div>
+            <p className={`mono ${s.kicker}`}>{tx.kicker[lang]}</p>
+            <h2 id="auto-t" className={s.autoTitle}>
+              {tx.titular[lang]}
+            </h2>
+          </div>
+          <div>
+            <p className={s.intro}>{tx.lema[lang]}</p>
+            <div className={s.ctas}>
+              <Link className="btn solid" href={`/${lang}/automatizaciones/`}>
+                {lang === "es" ? "Ver las 5 demos" : "See the 5 demos"}
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
 

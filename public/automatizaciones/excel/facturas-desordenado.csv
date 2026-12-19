@@ -1,0 +1,27 @@
+﻿Nº Fra.;F. emision;Razon social;CIF/NIF;Descripcion;Importe;% IGIC;IGIC;TOTAL
+F2026-0001;15/01/2026;Ana Demo Pérez;12 345 678-z;Revisión anual;250,00;7;17.50;267.50
+F2026-0002;2026-01-03;Distribuciones Demo Península S.A.;A28000032;Mantenimiento mensual;120.00;21%;25,2;145.20
+F2026-0003;15-2-26;Academia Ficticia S.L.;B35000025;Reparación urgente;180.00;7;12,60 €;192,6
+F2026-0003;15-2-26;Academia Ficticia S.L.;B35000025;Reparación urgente;180.00;7;12,60 €;192,6
+F2026-0004;3 feb 2026;Academia Ficticia S.L.;b-35000025;Material y mano de obra;120;7%;8,40;128,40 €
+F2026-0005;15.03.2026;Talleres Prueba S.L.;12345678A;Mantenimiento mensual;120,00 €;7;8.40;128,40
+F2026-0006;03/03/2026;Luis Muestra García;X1234567L;Mantenimiento mensual;430,00;7%;30.10;460.10
+F2026-0007;2026-04-15;Talleres Prueba S.L.;b-38000048;Material y mano de obra;180.00;7;12,6;202,60
+F2026-0008;3-4-26;Luis Muestra García;X1234567L;Material y mano de obra;120.00;7%;8,40 €;128,4
+F2026-0010;03.05.2026;Distribuciones Demo Península S.A.;a-28000032;Material y mano de obra;120,00 €;21%;25.20;145,20
+F2026-0011;15/06/2026;Academia Ficticia S.L.;B35000025;Mantenimiento mensual;430,00;7;;460.10
+F2026-0012;2026-06-03;Talleres Prueba S.L.;B38000048;Material y mano de obra;120.00;7%;8,4;128.40
+F2026-0013;31/02/2026;Talleres Prueba S.L.;b-38000048;Revisión anual;980.50;7;68,64 €;1049,14
+F2026-0014;3 jul 2026;Talleres Prueba S.L.;B38000048;Mantenimiento mensual;310;7%;21,70;331,70 €
+F2026-0015;15.08.2026;Academia Ficticia S.L.;B-35 000;Material y mano de obra;980,50 €;7;68.64;1.049,14
+F2026-0016;03/08/2026;Distribuciones Demo Península S.A.;a-28000032;Mantenimiento mensual;250,00;21%;52.50;302.50
+F2026-0017;2026-09-15;Academia Ficticia S.L.;B35000025;Reparación urgente;75.50;7;5,29;80.79
+F2026-0017;2026-09-15;Academia Ficticia S.L.;B35000025;Reparación urgente;75.50;7;5,29;80.79
+F2026-0018;3-9-26;Cafeteria Ejemplo SL;B35000017;Asesoramiento técnico;310.00;7%;21,70 €;331,7
+F2026-0019;15 oct 2026;Cafetería Ejemplo S.L.;b-35000017;Material y mano de obra;120;7;8,40;128,40 €
+F2026-0020;03.10.2026;Talleres Prueba S.L.;B38000048;Asesoramiento técnico;62,40 €;7%;4.37;66,77
+F2026-0020;03.10.2026;Talleres Prueba S.L.;B38000048;Asesoramiento técnico;99,00;7%;6,93;105,93
+F2026-0021;15/11/2026;Academia Ficticia S.L.;B35000025;Reparación urgente;430,00;7;30.10;460.10
+F2026-0022;2026-11-03;Luis Muestra García;x-1234567L;Reparación urgente;62.40;7%;4,37;66.77
+F2026-0023;15-12-26;Ana Demo Pérez;12345678Z;Instalación de equipo;75.50;7;5,29 €;80,79
+F2026-0024;3 dic 2026;Distribuciones Demo Península S.A.;A28000032;Mantenimiento mensual;75,5;21%;15,86;91,36 €

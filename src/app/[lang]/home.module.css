@@ -12,6 +12,9 @@
 .intro { font-size: 18px; line-height: 1.55; color: var(--ink-2); margin: 0; max-width: 44ch; }
 
 .work, .about { padding: clamp(90px, 11vw, 160px) 0; }
+.auto { padding: clamp(70px, 9vw, 120px) 0; border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); background: rgba(255, 255, 255, 0.55); }
+.autoGrid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: clamp(28px, 5vw, 80px); align-items: end; }
+.autoTitle { font-size: clamp(32px, 4vw, 62px); max-width: 18ch; }
 .briefs { padding: clamp(90px, 11vw, 160px) 0 clamp(150px, 16vw, 230px); }
 
 .terms { background: var(--night); color: #f2f2f0; padding: clamp(90px, 11vw, 160px) 0; background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1.2px); background-size: 24px 24px; }
@@ -52,7 +55,7 @@
 .foot a { text-underline-offset: 3px; }
 
 @media (max-width: 1000px) {
-  .heroTop, .head, .termsGrid, .aboutGrid { grid-template-columns: minmax(0, 1fr); }
+  .heroTop, .head, .termsGrid, .aboutGrid, .autoGrid { grid-template-columns: minmax(0, 1fr); }
   .photo { position: relative; top: 0; max-width: 360px; }
   .hero { padding-top: 96px; }
 }

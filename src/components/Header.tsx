@@ -3,6 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import ui, { type Lang } from "@/lib/content";
+import { tx } from "@/lib/automatizaciones/contenido";
 import Logo from "./Logo";
 import styles from "./Header.module.css";
 
@@ -35,6 +36,9 @@ export default function Header({ lang }: { lang: Lang }) {
         <nav className={styles.nav} aria-label="Main">
           <Link href={`/${lang}/#work`}>{ui.nav.work[lang]}</Link>
           <Link href={`/${lang}/#briefs`}>{ui.nav.briefs[lang]}</Link>
+          <Link href={`/${lang}/automatizaciones/`} aria-current={path.includes("/automatizaciones") ? "page" : undefined}>
+            {tx.nav[lang]}
+          </Link>
           <Link href={`/${lang}/#terms`}>{ui.nav.terms[lang]}</Link>
         </nav>
         <Link href={otherPath} className={styles.lang} hrefLang={other} onClick={remember} aria-label={lang === "en" ? "Ver en español" : "View in English"}>

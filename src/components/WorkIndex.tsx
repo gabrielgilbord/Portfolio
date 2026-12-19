@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { projects, type Lang } from "@/lib/content";
+import { tx } from "@/lib/automatizaciones/contenido";
 import { gsap, finePointer, reduced } from "@/lib/gsap";
 import styles from "./WorkIndex.module.css";
 
@@ -44,10 +45,16 @@ export default function WorkIndex({ lang }: { lang: Lang }) {
           <em>{p.host}</em>
         </Link>
       ))}
+      <Link href={`/${lang}/automatizaciones/`} className={styles.row} onPointerEnter={() => setCur(projects.length)} onFocus={() => setCur(projects.length)} onBlur={() => setCur(null)}>
+        <b>{tx.nav[lang]}</b>
+        <span>{tx.tarjeta[lang]}</span>
+        <em>{lang === "es" ? "5 demos" : "5 demos"}</em>
+      </Link>
       <div className={styles.preview} ref={prev} aria-hidden="true">
         {projects.map((p, i) => (
           <img key={p.slug} src={`/work/${p.img}-800.webp`} alt="" loading="lazy" decoding="async" width={800} height={500} className={i === cur ? styles.on : undefined} />
         ))}
+        <img src="/work/automatizaciones-800.webp" alt="" loading="lazy" decoding="async" width={800} height={500} className={cur === projects.length ? styles.on : undefined} />
       </div>
     </div>
   );
