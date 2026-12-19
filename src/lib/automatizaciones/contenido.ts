@@ -1,4 +1,4 @@
-import type { L } from "@/lib/content";
+import type { L, Lang } from "@/lib/content";
 
 export type Demo = {
   slug: string;
@@ -267,3 +267,36 @@ export const tx = {
   n8n: { es: "Descargar el flujo de n8n", en: "Download the n8n workflow" },
   n8nNota: { es: "Flujo de ejemplo sin credenciales: impórtalo en n8n y conecta tus cuentas.", en: "Example workflow with no credentials: import it into n8n and connect your own accounts." },
 } satisfies Record<string, L | { t: L; d: L }[] | string[]>;
+
+
+/* ---------------------------------------------------------------- rutas */
+
+/** Slug de cada demo en inglés. El español es `Demo.slug`. */
+export const SLUG_EN: Record<string, string> = {
+  "recepcionista-instaladores": "phone-receptionist",
+  "seguimiento-presupuestos": "quote-follow-up",
+  "citas-whatsapp": "whatsapp-bookings",
+  "facturas-a-hoja": "supplier-invoices-to-sheet",
+  "resenas-automaticas": "review-requests",
+  "leads-a-crm": "leads-to-crm",
+  "cobro-facturas": "invoice-chasing",
+  "excel-a-facturacion": "excel-to-invoicing",
+};
+
+/** Carpeta de las automatizaciones en cada idioma. */
+export const CARPETA: Record<Lang, string> = { es: "automatizaciones", en: "automations" };
+
+export const slugDe = (d: Demo, lang: Lang) => (lang === "es" ? d.slug : SLUG_EN[d.slug]);
+export const rutaIndice = (lang: Lang) => `/${lang}/${CARPETA[lang]}/`;
+export const rutaDemo = (d: Demo, lang: Lang) => `/${lang}/${CARPETA[lang]}/${slugDe(d, lang)}/`;
+export const demoPorSlug = (slug: string, lang: Lang) => demos.find((d) => slugDe(d, lang) === slug);
+
+/** Ruta equivalente en el otro idioma (para el selector de idioma). `null` si no es una ruta de automatizaciones. */
+export function rutaTraducida(path: string, a: Lang): string | null {
+  const m = path.match(/^\/(es|en)\/(automatizaciones|automations)\/?(?:([^/]+)\/?)?$/);
+  if (!m) return null;
+  const de = m[1] as Lang;
+  if (!m[3]) return rutaIndice(a);
+  const d = demoPorSlug(m[3], de) ?? demos.find((x) => x.slug === m[3] || SLUG_EN[x.slug] === m[3]);
+  return d ? rutaDemo(d, a) : rutaIndice(a);
+}

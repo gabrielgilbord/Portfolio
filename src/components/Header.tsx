@@ -3,14 +3,14 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import ui, { type Lang } from "@/lib/content";
-import { tx } from "@/lib/automatizaciones/contenido";
+import { rutaIndice, rutaTraducida, tx } from "@/lib/automatizaciones/contenido";
 import Logo from "./Logo";
 import styles from "./Header.module.css";
 
 export default function Header({ lang }: { lang: Lang }) {
   const path = usePathname() || `/${lang}/`;
   const other: Lang = lang === "en" ? "es" : "en";
-  const otherPath = path.replace(/^\/(en|es)(?=\/|$)/, `/${other}`);
+  const otherPath = rutaTraducida(path, other) ?? path.replace(/^\/(en|es)(?=\/|$)/, `/${other}`);
   const [solid, setSolid] = useState(false);
 
   useEffect(() => {
@@ -36,7 +36,7 @@ export default function Header({ lang }: { lang: Lang }) {
         <nav className={styles.nav} aria-label="Main">
           <Link href={`/${lang}/#work`}>{ui.nav.work[lang]}</Link>
           <Link href={`/${lang}/#briefs`}>{ui.nav.briefs[lang]}</Link>
-          <Link href={`/${lang}/automatizaciones/`} aria-current={path.includes("/automatizaciones") ? "page" : undefined}>
+          <Link href={rutaIndice(lang)} aria-current={/\/(automatizaciones|automations)\//.test(path) ? "page" : undefined}>
             {tx.nav[lang]}
           </Link>
           <Link href={`/${lang}/#terms`}>{ui.nav.terms[lang]}</Link>

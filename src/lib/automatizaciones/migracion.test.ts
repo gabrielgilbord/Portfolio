@@ -144,3 +144,11 @@ describe("archivos que no son hojas", () => {
     expect(pareceTexto(new TextEncoder().encode("Número;Cliente\nF-1;Peña\n"))).toBe(true);
   });
 });
+
+describe("decimales en los avisos", () => {
+  it("coma en español, punto en inglés", () => {
+    const p = { nivel: "error" as const, campo: "total" as const, codigo: "total" as const, extra: "180.00 + 12.60 = 192.60 ≠ 202.60" };
+    expect(textoProblema(p, "es")).toBe("El total no cuadra con base + impuesto (180,00 + 12,60 = 192,60 ≠ 202,60)");
+    expect(textoProblema(p, "en")).toContain("180.00 + 12.60");
+  });
+});

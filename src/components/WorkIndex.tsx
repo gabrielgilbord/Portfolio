@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { projects, type Lang } from "@/lib/content";
-import { tx } from "@/lib/automatizaciones/contenido";
+import { rutaIndice, tx } from "@/lib/automatizaciones/contenido";
 import { gsap, finePointer, reduced } from "@/lib/gsap";
 import styles from "./WorkIndex.module.css";
 
@@ -45,7 +45,7 @@ export default function WorkIndex({ lang }: { lang: Lang }) {
           <em>{p.host}</em>
         </Link>
       ))}
-      <Link href={`/${lang}/automatizaciones/`} className={styles.row} onPointerEnter={() => setCur(projects.length)} onFocus={() => setCur(projects.length)} onBlur={() => setCur(null)}>
+      <Link href={rutaIndice(lang)} className={styles.row} onPointerEnter={() => setCur(projects.length)} onFocus={() => setCur(projects.length)} onBlur={() => setCur(null)}>
         <b>{tx.nav[lang]}</b>
         <span>{tx.tarjeta[lang]}</span>
         <em>{lang === "es" ? "5 demos" : "5 demos"}</em>
