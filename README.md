@@ -3,7 +3,7 @@
 White-label developer for agencies. Next.js (App Router, static export), GSAP + ScrollTrigger + SplitText, Lenis (desktop only), self-hosted Archivo + Newsreader.
 
 - `/` language chooser (remembers the choice), `/en/` and `/es/` homes, `/{lang}/work/{slug}/` for the 11 projects.
-- `/{lang}/automatizaciones/` and `/{lang}/automatizaciones/{slug}/`: 8 automation demos for small businesses (see below).
+- `/es/automatizaciones/{slug}/` and `/en/automations/{slug-en}/`: 8 automation demos for small businesses (see below). The English slugs live in `SLUG_EN` (`src/lib/automatizaciones/contenido.ts`); `vercel.json` redirects the old `/en/automatizaciones/…` URLs.
 - Content lives in `src/lib/content.ts` (projects, terms, timeline, every UI string in both languages).
 - Screenshots in `public/work/*-1600.webp` and `*-800.webp`.
 
@@ -21,16 +21,16 @@ Deploy on Vercel: import the repo, framework "Next.js", no settings to change.
 
 Ocho demos de automatización para pymes, agrupadas en la página índice en «Que no se te escape ningún cliente» (1, 6, 3), «Menos papeles» (4, 7, 8) y «Clientes que vuelven» (2, 5), más una sección para gestorías. Todas funcionan **en el navegador, sin claves y sin servidor**: el sitio es un export estático. Nada de lo que escribe el visitante se envía ni se guarda.
 
-| Demo | Ruta | Qué hace | Lógica (con tests) |
+| Demo | Ruta (es · en) | Qué hace | Lógica (con tests) |
 | --- | --- | --- | --- |
-| 1. Recepcionista telefónica para instaladores | `recepcionista-instaladores` | «Llamada» por texto o voz (Web Speech API si el navegador la tiene). Recoge nombre, teléfono, zona, problema y urgencia; genera la ficha (JSON + tarjeta), el resumen para el móvil del dueño y la prioridad. Da indicaciones de seguridad si hay gas, humo o agua saliendo. | `src/lib/automatizaciones/recepcionista.ts` |
-| 2. Seguimiento de presupuestos | `seguimiento-presupuestos` | Panel con presupuestos ficticios; al cambiar fechas, estados o reglas se ve qué recordatorios saldrían, cuándo y con qué texto. Deja de insistir tras X intentos. | `presupuestos.ts`, `fechas.ts` |
-| 3. Citas por WhatsApp | `citas-whatsapp` | Simulador de chat (sin marca de WhatsApp) con agenda ficticia: consulta huecos, reserva, cambia y cancela. Contador de mensajes de servicio frente a los 1.000 gratis al mes por número. | `citas.ts` |
-| 4. Facturas a una hoja | `facturas-a-hoja` | Tres facturas ficticias (`public/automatizaciones/facturas/`) con datos ya extraídos; tabla editable con comprobaciones (base + impuesto = total) y descarga en CSV para Excel en español. | `facturas.ts` |
-| 5. Reseñas automáticas | `resenas-automaticas` | Marca un trabajo como terminado y ve el mensaje, cuándo sale y el recordatorio único. Si el cliente se queja, avisa al dueño y no insiste. | `resenas.ts` |
-| 6. Contactos que llegan solos al CRM | `leads-a-crm` | Formulario o mensaje pegado (DM, correo, WhatsApp) → extracción de nombre, contacto, interés y urgencia → deduplicación por correo o teléfono (fusiona) → tablero tipo CRM (arrastrar o botones de teclado) y vista de hoja → respuesta automática y aviso al dueño → recordatorio si un contacto se queda parado X días. Exportación CSV con columnas típicas de importación de CRM. | `leads.ts` |
-| 7. Cobro de facturas pendientes | `cobro-facturas` | Facturas ficticias; al mover el «hoy» se ve qué recordatorios salen (−3, 0, +7, +15 días; fin de semana → lunes), con tono que sube de firmeza sin amenazar. Al marcar pagada se detiene. Resumen pendiente / vencido / cobrado. | `cobros.ts` |
-| 8. De Excel a un programa de facturación | `excel-a-facturacion` | Sube un XLSX o CSV (o usa los ejemplos de `public/automatizaciones/excel/`): mapeo de columnas editable, normalización de fechas, importes y NIF, validación (letra de control de NIF/NIE/CIF, numeración, totales, duplicados), informe y CSV limpios de clientes y facturas. | `migracion.ts`, `nif.ts`, `hoja.ts` |
+| 1. Recepcionista telefónica para instaladores | `recepcionista-instaladores` · `phone-receptionist` | «Llamada» por texto o voz (Web Speech API si el navegador la tiene). Recoge nombre, teléfono, zona, problema y urgencia; genera la ficha (JSON + tarjeta), el resumen para el móvil del dueño y la prioridad. Da indicaciones de seguridad si hay gas, humo o agua saliendo. | `src/lib/automatizaciones/recepcionista.ts` |
+| 2. Seguimiento de presupuestos | `seguimiento-presupuestos` · `quote-follow-up` | Panel con presupuestos ficticios; al cambiar fechas, estados o reglas se ve qué recordatorios saldrían, cuándo y con qué texto. Deja de insistir tras X intentos. | `presupuestos.ts`, `fechas.ts` |
+| 3. Citas por WhatsApp | `citas-whatsapp` · `whatsapp-bookings` | Simulador de chat (sin marca de WhatsApp) con agenda ficticia: consulta huecos, reserva, cambia y cancela. Contador de mensajes de servicio frente a los 1.000 gratis al mes por número. | `citas.ts` |
+| 4. Facturas a una hoja | `facturas-a-hoja` · `supplier-invoices-to-sheet` | Tres facturas ficticias (`public/automatizaciones/facturas/`) con datos ya extraídos; tabla editable con comprobaciones (base + impuesto = total) y descarga en CSV para Excel en español. | `facturas.ts` |
+| 5. Reseñas automáticas | `resenas-automaticas` · `review-requests` | Marca un trabajo como terminado y ve el mensaje, cuándo sale y el recordatorio único. Si el cliente se queja, avisa al dueño y no insiste. | `resenas.ts` |
+| 6. Contactos que llegan solos al CRM | `leads-a-crm` · `leads-to-crm` | Formulario o mensaje pegado (DM, correo, WhatsApp) → extracción de nombre, contacto, interés y urgencia → deduplicación por correo o teléfono (fusiona) → tablero tipo CRM (arrastrar o botones de teclado) y vista de hoja → respuesta automática y aviso al dueño → recordatorio si un contacto se queda parado X días. Exportación CSV con columnas típicas de importación de CRM. | `leads.ts` |
+| 7. Cobro de facturas pendientes | `cobro-facturas` · `invoice-chasing` | Facturas ficticias; al mover el «hoy» se ve qué recordatorios salen (−3, 0, +7, +15 días; fin de semana → lunes), con tono que sube de firmeza sin amenazar. Al marcar pagada se detiene. Resumen pendiente / vencido / cobrado. | `cobros.ts` |
+| 8. De Excel a un programa de facturación | `excel-a-facturacion` · `excel-to-invoicing` | Sube un XLSX o CSV (o usa los ejemplos de `public/automatizaciones/excel/`): mapeo de columnas editable, normalización de fechas, importes y NIF, validación (letra de control de NIF/NIE/CIF, numeración, totales, duplicados), informe y CSV limpios de clientes y facturas. | `migracion.ts`, `nif.ts`, `hoja.ts` |
 
 Las demos 2, 5, 6, 7 y 8 funcionan en español y en inglés también en la parte interactiva; la 1, la 3 y la 4 son en español en las dos versiones.
 

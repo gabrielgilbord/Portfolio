@@ -7,7 +7,7 @@ import WorkRows from "@/components/WorkRows";
 import WorkIndex from "@/components/WorkIndex";
 import Briefs from "@/components/Briefs";
 import CopyEmail from "@/components/CopyEmail";
-import { tx } from "@/lib/automatizaciones/contenido";
+import { rutaIndice, tx } from "@/lib/automatizaciones/contenido";
 import s from "./home.module.css";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
@@ -68,7 +68,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
           <div>
             <p className={s.intro}>{tx.lema[lang]}</p>
             <div className={s.ctas}>
-              <Link className="btn solid" href={`/${lang}/automatizaciones/`}>
+              <Link className="btn solid" href={rutaIndice(lang)}>
                 {lang === "es" ? "Ver las 5 demos" : "See the 5 demos"}
               </Link>
             </div>

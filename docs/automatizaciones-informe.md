@@ -182,3 +182,14 @@ Comprobado a mano sin fallos: llamada completa con datos corregidos, reserva esc
 Después de los arreglos: `npm test` **92/92**, typecheck sin errores, build correcto y Playwright **68/68** (demos 1-5) + **126/126** (demos 6-8, es/en, 390/1366 px), 0 errores de consola.
 
 Sigue sin verificar: el micrófono y la voz de la demo 1 (sin micrófono aquí) y la preview de Vercel en sí (pide tu sesión).
+
+## Rutas en inglés
+
+La versión inglesa usaba la ruta en español (`/en/automatizaciones/leads-a-crm/`). Ahora cada idioma tiene la suya:
+
+- Español: `/es/automatizaciones/<slug>/` (sin cambios).
+- Inglés: `/en/automations/<slug>/` con slugs en inglés: `phone-receptionist`, `quote-follow-up`, `whatsapp-bookings`, `supplier-invoices-to-sheet`, `review-requests`, `leads-to-crm`, `invoice-chasing` y `excel-to-invoicing`.
+- Las rutas mezcladas ya no se generan. `vercel.json` redirige con 308 las antiguas `/en/automatizaciones/…` y `/es/automations/…` a su equivalente, y `/automations/…` a la versión inglesa.
+- El selector de idioma, el menú, la home, la lista de proyectos, los enlaces entre demos, `canonical`, `hreflang` y el sitemap usan las rutas nuevas.
+
+Verificado: typecheck, `npm test` **94/94**, build (18 páginas: 2 índices + 8 demos × 2), un rastreo de todos los enlaces de las 18 páginas (todas dan 200, ninguna ruta mezclada, selector de idioma, `hreflang`, `canonical` y sitemap correctos) y Playwright **68/68 + 126/126** con las rutas nuevas. **Sin verificar:** las redirecciones de `vercel.json`, que solo funcionan en Vercel.

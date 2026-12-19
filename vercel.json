@@ -1,6 +1,289 @@
 {
   "redirects": [
-    { "source": "/automatizaciones", "destination": "/es/automatizaciones/", "permanent": false },
-    { "source": "/automatizaciones/:slug*", "destination": "/es/automatizaciones/:slug*", "permanent": false }
+    {
+      "source": "/automatizaciones",
+      "destination": "/es/automatizaciones/",
+      "permanent": false
+    },
+    {
+      "source": "/automatizaciones/",
+      "destination": "/es/automatizaciones/",
+      "permanent": false
+    },
+    {
+      "source": "/automatizaciones/:slug*",
+      "destination": "/es/automatizaciones/:slug*",
+      "permanent": false
+    },
+    {
+      "source": "/automations",
+      "destination": "/en/automations/",
+      "permanent": false
+    },
+    {
+      "source": "/automations/",
+      "destination": "/en/automations/",
+      "permanent": false
+    },
+    {
+      "source": "/en/automatizaciones",
+      "destination": "/en/automations/",
+      "permanent": true
+    },
+    {
+      "source": "/en/automatizaciones/",
+      "destination": "/en/automations/",
+      "permanent": true
+    },
+    {
+      "source": "/en/automatizaciones/recepcionista-instaladores",
+      "destination": "/en/automations/phone-receptionist/",
+      "permanent": true
+    },
+    {
+      "source": "/en/automatizaciones/recepcionista-instaladores/",
+      "destination": "/en/automations/phone-receptionist/",
+      "permanent": true
+    },
+    {
+      "source": "/automations/phone-receptionist",
+      "destination": "/en/automations/phone-receptionist/",
+      "permanent": false
+    },
+    {
+      "source": "/automations/phone-receptionist/",
+      "destination": "/en/automations/phone-receptionist/",
+      "permanent": false
+    },
+    {
+      "source": "/es/automations/phone-receptionist",
+      "destination": "/es/automatizaciones/recepcionista-instaladores/",
+      "permanent": true
+    },
+    {
+      "source": "/es/automations/phone-receptionist/",
+      "destination": "/es/automatizaciones/recepcionista-instaladores/",
+      "permanent": true
+    },
+    {
+      "source": "/en/automatizaciones/seguimiento-presupuestos",
+      "destination": "/en/automations/quote-follow-up/",
+      "permanent": true
+    },
+    {
+      "source": "/en/automatizaciones/seguimiento-presupuestos/",
+      "destination": "/en/automations/quote-follow-up/",
+      "permanent": true
+    },
+    {
+      "source": "/automations/quote-follow-up",
+      "destination": "/en/automations/quote-follow-up/",
+      "permanent": false
+    },
+    {
+      "source": "/automations/quote-follow-up/",
+      "destination": "/en/automations/quote-follow-up/",
+      "permanent": false
+    },
+    {
+      "source": "/es/automations/quote-follow-up",
+      "destination": "/es/automatizaciones/seguimiento-presupuestos/",
+      "permanent": true
+    },
+    {
+      "source": "/es/automations/quote-follow-up/",
+      "destination": "/es/automatizaciones/seguimiento-presupuestos/",
+      "permanent": true
+    },
+    {
+      "source": "/en/automatizaciones/citas-whatsapp",
+      "destination": "/en/automations/whatsapp-bookings/",
+      "permanent": true
+    },
+    {
+      "source": "/en/automatizaciones/citas-whatsapp/",
+      "destination": "/en/automations/whatsapp-bookings/",
+      "permanent": true
+    },
+    {
+      "source": "/automations/whatsapp-bookings",
+      "destination": "/en/automations/whatsapp-bookings/",
+      "permanent": false
+    },
+    {
+      "source": "/automations/whatsapp-bookings/",
+      "destination": "/en/automations/whatsapp-bookings/",
+      "permanent": false
+    },
+    {
+      "source": "/es/automations/whatsapp-bookings",
+      "destination": "/es/automatizaciones/citas-whatsapp/",
+      "permanent": true
+    },
+    {
+      "source": "/es/automations/whatsapp-bookings/",
+      "destination": "/es/automatizaciones/citas-whatsapp/",
+      "permanent": true
+    },
+    {
+      "source": "/en/automatizaciones/facturas-a-hoja",
+      "destination": "/en/automations/supplier-invoices-to-sheet/",
+      "permanent": true
+    },
+    {
+      "source": "/en/automatizaciones/facturas-a-hoja/",
+      "destination": "/en/automations/supplier-invoices-to-sheet/",
+      "permanent": true
+    },
+    {
+      "source": "/automations/supplier-invoices-to-sheet",
+      "destination": "/en/automations/supplier-invoices-to-sheet/",
+      "permanent": false
+    },
+    {
+      "source": "/automations/supplier-invoices-to-sheet/",
+      "destination": "/en/automations/supplier-invoices-to-sheet/",
+      "permanent": false
+    },
+    {
+      "source": "/es/automations/supplier-invoices-to-sheet",
+      "destination": "/es/automatizaciones/facturas-a-hoja/",
+      "permanent": true
+    },
+    {
+      "source": "/es/automations/supplier-invoices-to-sheet/",
+      "destination": "/es/automatizaciones/facturas-a-hoja/",
+      "permanent": true
+    },
+    {
+      "source": "/en/automatizaciones/resenas-automaticas",
+      "destination": "/en/automations/review-requests/",
+      "permanent": true
+    },
+    {
+      "source": "/en/automatizaciones/resenas-automaticas/",
+      "destination": "/en/automations/review-requests/",
+      "permanent": true
+    },
+    {
+      "source": "/automations/review-requests",
+      "destination": "/en/automations/review-requests/",
+      "permanent": false
+    },
+    {
+      "source": "/automations/review-requests/",
+      "destination": "/en/automations/review-requests/",
+      "permanent": false
+    },
+    {
+      "source": "/es/automations/review-requests",
+      "destination": "/es/automatizaciones/resenas-automaticas/",
+      "permanent": true
+    },
+    {
+      "source": "/es/automations/review-requests/",
+      "destination": "/es/automatizaciones/resenas-automaticas/",
+      "permanent": true
+    },
+    {
+      "source": "/en/automatizaciones/leads-a-crm",
+      "destination": "/en/automations/leads-to-crm/",
+      "permanent": true
+    },
+    {
+      "source": "/en/automatizaciones/leads-a-crm/",
+      "destination": "/en/automations/leads-to-crm/",
+      "permanent": true
+    },
+    {
+      "source": "/automations/leads-to-crm",
+      "destination": "/en/automations/leads-to-crm/",
+      "permanent": false
+    },
+    {
+      "source": "/automations/leads-to-crm/",
+      "destination": "/en/automations/leads-to-crm/",
+      "permanent": false
+    },
+    {
+      "source": "/es/automations/leads-to-crm",
+      "destination": "/es/automatizaciones/leads-a-crm/",
+      "permanent": true
+    },
+    {
+      "source": "/es/automations/leads-to-crm/",
+      "destination": "/es/automatizaciones/leads-a-crm/",
+      "permanent": true
+    },
+    {
+      "source": "/en/automatizaciones/cobro-facturas",
+      "destination": "/en/automations/invoice-chasing/",
+      "permanent": true
+    },
+    {
+      "source": "/en/automatizaciones/cobro-facturas/",
+      "destination": "/en/automations/invoice-chasing/",
+      "permanent": true
+    },
+    {
+      "source": "/automations/invoice-chasing",
+      "destination": "/en/automations/invoice-chasing/",
+      "permanent": false
+    },
+    {
+      "source": "/automations/invoice-chasing/",
+      "destination": "/en/automations/invoice-chasing/",
+      "permanent": false
+    },
+    {
+      "source": "/es/automations/invoice-chasing",
+      "destination": "/es/automatizaciones/cobro-facturas/",
+      "permanent": true
+    },
+    {
+      "source": "/es/automations/invoice-chasing/",
+      "destination": "/es/automatizaciones/cobro-facturas/",
+      "permanent": true
+    },
+    {
+      "source": "/en/automatizaciones/excel-a-facturacion",
+      "destination": "/en/automations/excel-to-invoicing/",
+      "permanent": true
+    },
+    {
+      "source": "/en/automatizaciones/excel-a-facturacion/",
+      "destination": "/en/automations/excel-to-invoicing/",
+      "permanent": true
+    },
+    {
+      "source": "/automations/excel-to-invoicing",
+      "destination": "/en/automations/excel-to-invoicing/",
+      "permanent": false
+    },
+    {
+      "source": "/automations/excel-to-invoicing/",
+      "destination": "/en/automations/excel-to-invoicing/",
+      "permanent": false
+    },
+    {
+      "source": "/es/automations/excel-to-invoicing",
+      "destination": "/es/automatizaciones/excel-a-facturacion/",
+      "permanent": true
+    },
+    {
+      "source": "/es/automations/excel-to-invoicing/",
+      "destination": "/es/automatizaciones/excel-a-facturacion/",
+      "permanent": true
+    },
+    {
+      "source": "/es/automations",
+      "destination": "/es/automatizaciones/",
+      "permanent": true
+    },
+    {
+      "source": "/es/automations/",
+      "destination": "/es/automatizaciones/",
+      "permanent": true
+    }
   ]
 }
