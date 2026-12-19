@@ -162,3 +162,23 @@ Qué comprueba Playwright en las demos nuevas, en cada idioma y tamaño: el índ
 ## Capturas nuevas
 
 En `docs/capturas/fase2/`: índice (escritorio es, móvil en), contactos al CRM (escritorio en, móvil es), Excel a facturación (escritorio es, móvil en) y cobros (escritorio en, móvil es).
+
+## Prueba manual de las 8 demos (19/12/2026, noche)
+
+La preview de Vercel está protegida con inicio de sesión de Vercel, así que no pude abrirla desde fuera. Probé la misma build en Chrome local, a 390 px y 1366 px, usando las demos como un visitante: mensajes escritos por mí, archivos propios y errores a propósito. Encontré y arreglé esto (cada caso tiene ahora su test):
+
+| Demo | Qué pasaba | Arreglo |
+| --- | --- | --- |
+| 1 Recepcionista | Aceptaba «asdf» como nombre; y «me llamo Pedro Suárez» dicho después no lo corregía, así que la ficha salía a nombre de «Asdf». | Rechaza tecleo al azar y palabras como «prueba» o «nada»; «me llamo…» corrige el nombre en cualquier paso y repite la pregunta pendiente. |
+| 3 Citas | «Cámbiala al lunes a las 10» con las 10 ocupadas no lo decía; «el lunes 28» se leía como el lunes más cercano; «¿cuánto cuesta?» repetía la lista de horas. | Avisa «a las 10:00 no me cabe» con las horas más cercanas; el número de día manda sobre el nombre; responde que los precios los confirma una persona. |
+| 5 Reseñas | «No estoy nada contento» y «Bien pero llegaron tarde» se tomaban como positivas (sin avisar al dueño). | Detecta negaciones delante de palabras positivas («no… contento», «not… happy») y los retrasos. |
+| 2 Presupuestos | «Tras 1 intentos». | Singular/plural correcto en los dos idiomas. |
+| 6 Contactos | Un correo firmado «Un saludo, / Marta Gil / Tel. …» no sacaba el nombre; sin nombre, el aviso al dueño repetía el teléfono o el correo dos veces; un formulario sin mensaje dejaba unas comillas vacías; al mover una tarjeta con los botones se perdía el foco. | Lee la firma aunque le siga el teléfono; «Sin nombre · contacto»; sin comillas vacías; el foco sigue en la tarjeta movida. |
+| 8 Excel | Una imagen subida se leía como CSV y daba un informe de «3 filas». | Detecta imágenes, PDF y `.xls` antiguos y pide un XLSX o CSV. |
+| 4 Facturas | En español los avisos ponían «7.00 €». | Coma decimal. |
+
+Comprobado a mano sin fallos: llamada completa con datos corregidos, reserva escribiendo «la segunda», cambio y cancelación de cita; presupuestos con reglas extremas (1 intento, sin días laborables, campo vacío); cobros con «hoy» en sábado, pagar y deshacer; facturas propias rellenadas a mano; un TSV propio con cabeceras en inglés («Invoice Date», «Bill To», «Grand Total»), números repetidos y NIF con letra mal en la demo 8; mensajes propios en inglés en la demo 6; mover tarjetas solo con teclado.
+
+Después de los arreglos: `npm test` **92/92**, typecheck sin errores, build correcto y Playwright **68/68** (demos 1-5) + **126/126** (demos 6-8, es/en, 390/1366 px), 0 errores de consola.
+
+Sigue sin verificar: el micrófono y la voz de la demo 1 (sin micrófono aquí) y la preview de Vercel en sí (pide tu sesión).

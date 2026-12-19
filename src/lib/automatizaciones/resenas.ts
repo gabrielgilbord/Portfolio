@@ -53,7 +53,7 @@ const NEGATIVAS = [
   "bad", "terrible", "awful", "still leaking", "still not", "not working", "doesn't work", "broken", "dirty", "mess", "not happy", "unhappy", "disappointed", "late", "complaint", "problem*", "leaking", "leaks", "issue*", "wrong", "poor",
   "mal", "fatal", "horrible", "desastre", "queja", "reclamacion", "problema*", "sigue goteando", "sigue sin", "vuelve a", "otra vez",
   "no funciona", "no va", "no arranca", "roto", "rota", "estropead*", "decepcion*", "descontent*", "insatisfech*", "caro", "sucio",
-  "mancha*", "llego tarde", "vino tarde", "no vino", "no ha venido", "no me gusto", "no estoy contento", "no estoy contenta", "gotea", "pierde agua",
+  "mancha*", "llego tarde", "llegaron tarde", "vino tarde", "vinieron tarde", "retraso", "con retraso", "no vino", "no ha venido", "no me gusto", "no estoy contento", "no estoy contenta", "gotea", "pierde agua",
 ];
 const POSITIVAS = ["great", "perfect", "thanks", "thank you", "happy", "excellent", "brilliant", "all good", "lovely", "fantastic", "spot on", "awesome", "genial", "perfecto", "perfecta", "muy bien", "bien", "gracias", "contento", "contenta", "estupendo", "excelente", "encantad*", "todo ok", "todo bien", "fenomenal", "de lujo", "un 10"];
 const NEGACION_DE_PROBLEMA = ["no problem*", "no issue*", "not bad", "nothing wrong", "ningun problema", "sin problema*", "ni un problema", "no hay problema", "nada mal", "no esta mal", "todo perfecto"];
@@ -63,6 +63,9 @@ export function clasificar(texto: string): Sentimiento {
   const n = normalizar(texto);
   if (!n) return "neutra";
   const sinNegaciones = NEGACION_DE_PROBLEMA.reduce((acc, k) => acc.replace(new RegExp(`\\b${k.replace("*", "\\w*")}\\b`, "g"), " ok "), n);
+  // «no estoy nada contento», «no quedó bien», «not very happy»: negación delante de una palabra positiva
+  if (/\bno\b(?:\s+\S+){0,3}?\s+(content[oa]s?|satisfech[oa]s?|bien|gust[oó]|encantad[oa]|perfect[oa])\b/.test(sinNegaciones)) return "negativa";
+  if (/\bnot\b(?:\s+\S+){0,2}?\s+(happy|good|great|satisfied|pleased|fine|right)\b/.test(sinNegaciones)) return "negativa";
   if (contiene(sinNegaciones, NEGATIVAS)) return "negativa";
   if (contiene(sinNegaciones, POSITIVAS) || sinNegaciones !== n) return "positiva";
   return "neutra";

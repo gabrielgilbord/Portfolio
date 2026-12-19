@@ -46,6 +46,16 @@ export function extraerTelefono(t: string): string | undefined {
 const PATRON_NOMBRE = /\b(?:me llamo|mi nombre es|soy)\s+([a-záéíóúüñ]+(?:\s+[a-záéíóúüñ]+){0,2})/i;
 const NO_NOMBRE = new Set(["el", "la", "de", "del", "que", "un", "una", "y", "en", "con", "por", "vecino", "vecina", "cliente", "yo"]);
 
+const TECLEO = ["asdf", "qwer", "zxcv", "hjkl"];
+const NO_SON_NOMBRES = ["test", "prueba", "nada", "nose", "no se", "nadie", "ninguno", "hola"];
+
+/** «asdf», «qwerty», «xxx», palabras sin vocales… no son nombres. */
+export function pareceBasura(nombre: string): boolean {
+  const n = normalizar(nombre);
+  if (TECLEO.some((t) => n.startsWith(t)) || NO_SON_NOMBRES.includes(n)) return true;
+  return n.split(" ").some((w) => (w.length >= 3 && !/[aeiouy]/.test(w)) || /(.)\1\1/.test(w));
+}
+
 export function extraerNombre(t: string, libre = false): string | undefined {
   const m = t.match(PATRON_NOMBRE);
   let cand = m?.[1];
@@ -58,7 +68,7 @@ export function extraerNombre(t: string, libre = false): string | undefined {
   const palabras = cand.split(/\s+/);
   const corte = palabras.findIndex((w, i) => i > 0 && NO_NOMBRE.has(normalizar(w)));
   const nombre = (corte > 0 ? palabras.slice(0, corte) : palabras).join(" ");
-  if (!nombre || NO_NOMBRE.has(normalizar(nombre)) || nombre.length < 2) return undefined;
+  if (!nombre || NO_NOMBRE.has(normalizar(nombre)) || nombre.length < 2 || pareceBasura(nombre)) return undefined;
   return capitalizar(nombre);
 }
 
@@ -140,7 +150,9 @@ export function extraer(t: string, previos: Datos, forzar = false): Datos {
     if (v !== undefined && (forzar || d[k] === undefined)) d[k] = v;
   };
   put("telefono", extraerTelefono(t));
-  put("nombre", extraerNombre(t));
+  const explicito = extraerNombre(t);
+  if (explicito && PATRON_NOMBRE.test(t)) d.nombre = explicito;
+  else put("nombre", explicito);
   put("zona", extraerZona(t));
   put("oficio", detectarOficio(t));
   put("prioridad", detectarPrioridad(t));
@@ -258,6 +270,14 @@ export function responder(estado: Estado, entrada: string): Estado {
   }
 
   const nuevos = interpretarPaso(paso, texto, datos);
+  if (!nuevos && paso !== "nombre" && PATRON_NOMBRE.test(texto)) {
+    const n = extraerNombre(texto);
+    if (n) {
+      datos = { ...datos, nombre: n };
+      decir.push(`Perdone, ${n.split(" ")[0]}, lo corrijo. ${PREGUNTA[paso]}`);
+      return { paso, datos, historial: [...historial, { de: "recepcion", texto: decir.join(" ") }], seguridad };
+    }
+  }
   if (!nuevos) {
     decir.push(paso === "telefono" ? "Perdone, no he entendido bien el número. ¿Me lo repite? Son nueve cifras." : `Perdone, no le he entendido. ${PREGUNTA[paso]}`);
     return { paso, datos, historial: [...historial, { de: "recepcion", texto: decir.join(" ") }], seguridad };

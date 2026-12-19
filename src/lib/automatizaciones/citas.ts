@@ -110,13 +110,8 @@ export function detectarDia(t: string, hoy: Dia): Dia | undefined {
   if (/\bpasado manana\b/.test(n)) return sumarDias(hoy, 2);
   if (/\bmanana\b/.test(n.replace(/\b(por|de) la manana\b|\bde manana\b/g, ""))) return sumarDias(hoy, 1);
   if (/\bhoy\b/.test(n)) return hoy;
-  const dias = DIAS.map((d) => normalizar(d));
-  const idx = dias.findIndex((d) => new RegExp(`\\b${d}\\b`).test(n));
-  if (idx >= 0) {
-    const delta = (idx - diaSemana(hoy) + 7) % 7;
-    return sumarDias(hoy, delta);
-  }
-  const m = n.match(/\b(?:el|dia)\s+(\d{1,2})\b/) ?? n.match(/\b(\d{1,2})\s+de\s+[a-z]+/);
+  // Un número de día manda sobre el nombre del día («el lunes 28» → día 28)
+  const m = n.match(/\b(?:el|dia|lunes|martes|miercoles|jueves|viernes|sabado|domingo)\s+(\d{1,2})\b(?!\s*(?::|h\b|y media))/) ?? n.match(/\b(\d{1,2})\s+de\s+[a-z]+/);
   if (m) {
     const num = Number(m[1]);
     if (num >= 1 && num <= 31) {
@@ -125,6 +120,12 @@ export function detectarDia(t: string, hoy: Dia): Dia | undefined {
         if (Number(d.slice(8)) === num) return d;
       }
     }
+  }
+  const dias = DIAS.map((d) => normalizar(d));
+  const idx = dias.findIndex((d) => new RegExp(`\\b${d}\\b`).test(n));
+  if (idx >= 0) {
+    const delta = (idx - diaSemana(hoy) + 7) % 7;
+    return sumarDias(hoy, delta);
   }
   return undefined;
 }
@@ -155,12 +156,13 @@ export function detectarFranja(t: string): "manana" | "tarde" | undefined {
   return undefined;
 }
 
-type Intencion = "cancelar" | "cambiar" | "reservar" | "mi-cita" | "saludo" | "otro";
+type Intencion = "cancelar" | "cambiar" | "reservar" | "mi-cita" | "precio" | "saludo" | "otro";
 
 export function detectarIntencion(t: string): Intencion {
   if (contiene(t, ["cancel*", "anul*", "no puedo ir", "no voy a poder"])) return "cancelar";
   if (contiene(t, ["cambi*", "mover*", "muev*", "otro dia", "otra hora", "aplaz*", "pasarla", "pasar la cita"])) return "cambiar";
   if (contiene(t, ["cuando tengo", "mi cita", "a que hora tengo"])) return "mi-cita";
+  if (contiene(t, ["cuanto cuesta", "cuanto vale", "precio*", "tarifa*", "cuanto es", "cuanto sale"])) return "precio";
   if (contiene(t, ["hueco*", "cita", "reserv*", "libre", "disponib*", "teneis", "tienes", "hay sitio", "pedir"])) return "reservar";
   if (contiene(t, ["hola", "buenas", "buenos dias", "buenas tardes"])) return "saludo";
   return "otro";
@@ -220,9 +222,20 @@ export function responderCita(estado: EstadoCitas, entrada: string, ahora = -1):
     return decir(e, mia ? `Tienes ${nombreServicio(mia.servicio).toLowerCase()} el ${fechaLarga(mia.dia)} a las ${hhmm(mia.inicio)}.` : "Ahora mismo no tienes ninguna cita. ¿Te busco hueco?");
   }
 
+  if (intencion === "precio") {
+    return decir(e, `Los precios te los confirma una persona del equipo, que te escribirá en cuanto pueda. Yo te puedo ayudar con la cita: ${e.pendiente?.huecos?.length ? "¿te reservo alguna de las horas que te he dicho?" : "¿qué día te viene bien?"}`);
+  }
+
   if (intencion === "cambiar") {
     if (!mia) return decir({ ...e, pendiente: null }, "No tienes ninguna cita que cambiar. ¿Te busco hueco para una nueva?");
-    if (dia && hora !== undefined && huecosLibres(e.agenda, dia, mia.servicio, e.hoy, ahora, mia.id).includes(hora)) return confirmar(e, "cambiar", mia.servicio, dia, hora);
+    if (dia && hora !== undefined) {
+      const libres = huecosLibres(e.agenda, dia, mia.servicio, e.hoy, ahora, mia.id);
+      if (libres.includes(hora)) return confirmar(e, "cambiar", mia.servicio, dia, hora);
+      if (libres.length) {
+        const cercanos = [...libres].sort((a, b) => Math.abs(a - hora) - Math.abs(b - hora)).slice(0, 3).sort((a, b) => a - b);
+        return decir({ ...e, pendiente: { accion: "cambiar", servicio: mia.servicio, dia, huecos: libres } }, `El ${fechaLarga(dia)} a las ${hhmm(hora)} no me cabe. Lo más cerca que tengo: ${cercanos.map(hhmm).join(", ")}.`, cercanos);
+      }
+    }
     if (dia) return ofrecerHuecos({ ...e, pendiente: null }, "cambiar", mia.servicio, dia, franja, ahora);
     return decir({ ...e, pendiente: { accion: "cambiar", servicio: mia.servicio } }, `Claro. Tu cita es el ${fechaLarga(mia.dia)} a las ${hhmm(mia.inicio)}. ¿A qué día la paso?`);
   }
@@ -254,6 +267,10 @@ export function responderCita(estado: EstadoCitas, entrada: string, ahora = -1):
     if (hora !== undefined) {
       const libres = huecosLibres(e.agenda, diaFinal, servicio, e.hoy, ahora, accion === "cambiar" ? mia?.id : undefined);
       if (libres.includes(hora)) return confirmar(e, accion, servicio, diaFinal, hora);
+      if (libres.length) {
+        const cercanos = [...libres].sort((a, b) => Math.abs(a - hora) - Math.abs(b - hora)).slice(0, 3).sort((a, b) => a - b);
+        return decir({ ...e, pendiente: { accion, servicio, dia: diaFinal, huecos: libres } }, `El ${fechaLarga(diaFinal)} a las ${hhmm(hora)} no me cabe. Lo más cerca que tengo: ${cercanos.map(hhmm).join(", ")}.`, cercanos);
+      }
     }
     return ofrecerHuecos(e, accion, servicio, diaFinal, franja, ahora);
   }

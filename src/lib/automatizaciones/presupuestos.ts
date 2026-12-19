@@ -134,8 +134,8 @@ export function planRecordatorios(p: Presupuesto, reglas: Reglas, hoy: Dia, nego
   return {
     recordatorios,
     fin: todos || r.maximo === 0
-      ? { motivo: "maximo", texto: r.maximo === 0 ? (es ? "Sin recordatorios: los seguimientos están desactivados." : "No reminders: follow-ups are switched off.") : es ? `Tras ${r.maximo} intentos se deja de insistir.` : `After ${r.maximo} attempts it stops following up.` }
-      : { motivo: "pendiente", texto: es ? `Se para en cuanto el cliente responda, o tras ${r.maximo} intentos.` : `Stops as soon as the customer replies, or after ${r.maximo} attempts.` },
+      ? { motivo: "maximo", texto: r.maximo === 0 ? (es ? "Sin recordatorios: los seguimientos están desactivados." : "No reminders: follow-ups are switched off.") : es ? `Tras ${r.maximo} ${r.maximo === 1 ? "intento" : "intentos"} se deja de insistir.` : `After ${r.maximo} ${r.maximo === 1 ? "attempt" : "attempts"} it stops following up.` }
+      : { motivo: "pendiente", texto: es ? `Se para en cuanto el cliente responda, o tras ${r.maximo} ${r.maximo === 1 ? "intento" : "intentos"}.` : `Stops as soon as the customer replies, or after ${r.maximo} ${r.maximo === 1 ? "attempt" : "attempts"}.` },
   };
 }
 

@@ -239,3 +239,30 @@ describe("demos 2 y 5 en inglés", () => {
     expect(planResenas(t, REGLAS_RESENAS, undefined, "X", "en")[1].texto).toMatch(/one-time reminder/);
   });
 });
+
+describe("casos encontrados probando a mano", () => {
+  it("reseñas: negaciones y retrasos son quejas", () => {
+    expect(clasificar("No estoy nada contento")).toBe("negativa");
+    expect(clasificar("Bien pero llegaron tarde")).toBe("negativa");
+    expect(clasificar("no quedó bien el sellado")).toBe("negativa");
+    expect(clasificar("I'm not very happy with it")).toBe("negativa");
+    expect(clasificar("No hay problema, todo bien")).toBe("positiva");
+    expect(clasificar("todo ok, el fontanero muy majo")).toBe("positiva");
+  });
+  it("presupuestos: singular con un intento", () => {
+    const p: Presupuesto = { id: "P", cliente: "Rosa", concepto: "X", importe: 1, enviado: "2026-12-01", estado: "enviado", canal: "correo" };
+    expect(planRecordatorios(p, { ...REGLAS_POR_DEFECTO, maximo: 1 }, "2027-01-01").fin.texto).toBe("Tras 1 intento se deja de insistir.");
+  });
+  it("citas: precio y hora ocupada al cambiar", () => {
+    const HOY = "2026-12-21";
+    let e: EstadoCitas = { ...nuevaConversacion(HOY), agenda: [{ id: "x", dia: "2026-12-28", inicio: 600, minutos: 60, servicio: "facial", mia: false }] };
+    e = responderCita(e, "¿hay hueco el jueves para manicura a las 10?");
+    expect(e.miCita).not.toBeNull();
+    e = responderCita(e, "¿cuánto cuesta una manicura?");
+    expect(e.historial.at(-1)?.texto).toMatch(/precios te los confirma una persona/);
+    e = responderCita(e, "cámbiala al lunes 28 a las 10");
+    expect(e.historial.at(-1)?.texto).toMatch(/a las 10:00 no me cabe/);
+    e = responderCita(e, "la primera");
+    expect(e.agenda.find((c) => c.id === e.miCita)?.dia).toBe("2026-12-28");
+  });
+});

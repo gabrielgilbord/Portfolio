@@ -95,8 +95,16 @@ export function extraerNombre(t: string): string {
     const n = limpiarNombre(pat[1]);
     if (n) return n;
   }
-  const firma = t.match(/(?:saludos|un saludo|gracias|muchas gracias|atentamente|best|regards|thanks|thank you|cheers|kind regards|best regards)[,!.]?\s*\n+\s*[-—–]?\s*([A-Za-zÁÉÍÓÚÜÑáéíóúüñ' ]{2,40})\s*$/i);
-  if (firma) return limpiarNombre(firma[1]);
+  // Firma: la primera línea con letras después de «Saludos», «Gracias», «Best regards»… (puede seguirle el teléfono)
+  const lineas = t.split(/\r?\n/).map((l) => l.trim());
+  const iFirma = lineas.findIndex((l) => /^(?:un saludo|saludos|gracias|muchas gracias|atentamente|un abrazo|best|regards|thanks|thank you|cheers|kind regards|best regards|many thanks)[,!.]?$/i.test(l));
+  if (iFirma >= 0) {
+    const cand = lineas.slice(iFirma + 1).find((l) => l && !/[\d@]/.test(l) && !/^(tel|tlf|telefono|teléfono|phone|mob|movil|móvil)\b/i.test(l));
+    if (cand) {
+      const n = limpiarNombre(cand.replace(/^[-—–]\s*/, ""));
+      if (n) return n;
+    }
+  }
   const guion = t.match(/\n\s*[-—–]\s*([A-Za-zÁÉÍÓÚÜÑáéíóúüñ' ]{2,40})\s*$/);
   return guion ? limpiarNombre(guion[1]) : "";
 }
@@ -235,7 +243,8 @@ export function avisoDueno(l: Lead, fusionado: boolean, lang: Idioma): string {
   const cab = lang === "es"
     ? `${l.urgencia === "alta" ? "🔴 URGENTE · " : ""}${fusionado ? "Contacto que ya tenías" : "Nuevo contacto"} (${T.canal[l.canal].es})`
     : `${l.urgencia === "alta" ? "🔴 URGENT · " : ""}${fusionado ? "Existing contact" : "New lead"} (${T.canal[l.canal].en})`;
-  return [cab, `${quien(l, lang)} · ${c}`, `${T.interes[l.interes][lang]} · ${T.etapa[l.etapa][lang]}`, `“${resumen}”`].join("\n");
+  const persona = l.nombre ? `${l.nombre} · ${c}` : `${lang === "es" ? "Sin nombre" : "No name"} · ${c}`;
+  return [cab, persona, `${T.interes[l.interes][lang]} · ${T.etapa[l.etapa][lang]}`, ...(resumen ? [`“${resumen}”`] : [])].join("\n");
 }
 
 /* ---------------------------------------------------------------- exportación */

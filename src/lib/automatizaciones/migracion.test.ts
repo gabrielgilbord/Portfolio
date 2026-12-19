@@ -134,3 +134,13 @@ describe("avisos de clientes sin ruido", () => {
     expect(r.resumen.conAvisos).toBeLessThanOrEqual(6);
   });
 });
+
+describe("archivos que no son hojas", () => {
+  it("descarta imágenes y PDF", async () => {
+    const { pareceTexto } = await import("./hoja");
+    expect(pareceTexto(new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0, 0, 1, 2]))).toBe(false);
+    expect(pareceTexto(new TextEncoder().encode("%PDF-1.7 …"))).toBe(false);
+    expect(pareceTexto(new TextEncoder().encode("a;b\n1;2\n"))).toBe(true);
+    expect(pareceTexto(new TextEncoder().encode("Número;Cliente\nF-1;Peña\n"))).toBe(true);
+  });
+});

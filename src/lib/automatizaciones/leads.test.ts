@@ -111,3 +111,15 @@ describe("mensajes y exportación", () => {
     expect(filas[2]).toContain(`"dijo ""hola"", vale"`);
   });
 });
+
+describe("casos encontrados probando a mano", () => {
+  it("firma seguida del teléfono", () => {
+    expect(extraerNombre("Buenas tardes,\nnecesito presupuesto.\n\nUn saludo,\nMarta Gil\nTel. 928 123 456")).toBe("Marta Gil");
+    expect(extraerNombre("Hi,\nquote please\n\nBest regards,\nPeter Example\nMob: +44 7700 900999")).toBe("Peter Example");
+  });
+  it("el aviso no repite el contacto ni deja comillas vacías", () => {
+    const l = extraerLead({ canal: "web", texto: "", email: "marta.gil@example.com" }, AHORA, "1");
+    const a = avisoDueno(l, false, "es");
+    expect(a).toBe("Nuevo contacto (Formulario web)\nSin nombre · marta.gil@example.com\nPide información · Nuevo");
+  });
+});

@@ -57,9 +57,9 @@ export function comprobar(f: FilaFactura): Aviso[] {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(f.fecha)) a.push({ campo: "fecha", texto: "Fecha con formato AAAA-MM-DD" });
   if (f.nif && !/^[A-Z0-9]\d{7}[A-Z0-9]$/i.test(f.nif.replace(/[\s-]/g, ""))) a.push({ campo: "nif", texto: "El NIF no tiene buen formato" });
   const cuota = redondear((f.base * f.tipo) / 100);
-  if (Math.abs(cuota - f.cuota) > 0.02) a.push({ campo: "cuota", texto: `La cuota debería ser ${cuota.toFixed(2)} €` });
+  if (Math.abs(cuota - f.cuota) > 0.02) a.push({ campo: "cuota", texto: `La cuota debería ser ${cuota.toFixed(2).replace(".", ",")} €` });
   const total = redondear(f.base + f.cuota);
-  if (Math.abs(total - f.total) > 0.02) a.push({ campo: "total", texto: `Base + ${f.impuesto} = ${total.toFixed(2)} €` });
+  if (Math.abs(total - f.total) > 0.02) a.push({ campo: "total", texto: `Base + ${f.impuesto} = ${total.toFixed(2).replace(".", ",")} €` });
   if (f.impuesto === "IGIC" && ![0, 3, 5, 7, 9.5, 15, 20].includes(f.tipo)) a.push({ campo: "tipo", texto: "Tipo de IGIC poco habitual" });
   if (f.impuesto === "IVA" && ![0, 4, 5, 10, 21].includes(f.tipo)) a.push({ campo: "tipo", texto: "Tipo de IVA poco habitual" });
   return a;

@@ -1,6 +1,6 @@
 "use client";
 import { useMemo, useState } from "react";
-import { leerCSV, leerXLSX, type Tabla } from "@/lib/automatizaciones/hoja";
+import { leerCSV, leerXLSX, pareceTexto, type Tabla } from "@/lib/automatizaciones/hoja";
 import { CAMPOS, csvClientes, csvFacturas, NOMBRE_CAMPO, OBLIGATORIOS, procesar, proponerMapeo, textoProblema, type Campo, type Factura, type Mapeo } from "@/lib/automatizaciones/migracion";
 import type { Lang } from "@/lib/content";
 import s from "./Demo.module.css";
@@ -64,7 +64,8 @@ export default function ExcelFacturacion({ lang }: { lang: Lang }) {
   const [filtro, setFiltro] = useState<"todas" | "aviso" | "error">("todas");
 
   const cargar = (tb: Tabla, n: string) => {
-    if (!tb.cabeceras.length) {
+    if (!tb.cabeceras.length || !tb.filas.length) {
+      setTabla(null);
       setMsg(TX.noLeido[lang]);
       return;
     }
@@ -77,7 +78,13 @@ export default function ExcelFacturacion({ lang }: { lang: Lang }) {
 
   const leer = async (nombreArchivo: string, buf: ArrayBuffer) => {
     try {
-      const esXlsx = /\.xlsx$/i.test(nombreArchivo) || new Uint8Array(buf.slice(0, 2)).join(",") === "80,75";
+      const bytes = new Uint8Array(buf);
+      const esXlsx = bytes[0] === 0x50 && bytes[1] === 0x4b; // ZIP: «PK»
+      if (!esXlsx && !pareceTexto(bytes)) {
+        setTabla(null);
+        setMsg(TX.noLeido[lang]);
+        return;
+      }
       cargar(esXlsx ? leerXLSX(new Uint8Array(buf)) : leerCSV(new TextDecoder("utf-8").decode(buf)), nombreArchivo);
     } catch {
       setMsg(TX.noLeido[lang]);

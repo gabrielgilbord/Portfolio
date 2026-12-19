@@ -70,6 +70,15 @@ export default function Leads({ lang }: { lang: Lang }) {
   const [limite, setLimite] = useState(3);
   const [arrastrando, setArrastrando] = useState<string | null>(null);
   const [n, setN] = useState(4);
+  // Tras mover una tarjeta con teclado, el foco sigue en el mismo control de esa tarjeta (que ya está en otra columna)
+  const [foco, setFoco] = useState<{ id: string; ctl: "prev" | "next" | "sel" } | null>(null);
+  useEffect(() => {
+    if (!foco) return;
+    const card = document.querySelector<HTMLElement>(`[data-lead="${foco.id}"]`);
+    const el = card?.querySelector<HTMLElement>(`[data-ctl="${foco.ctl}"]`);
+    (el && !(el as HTMLButtonElement).disabled ? el : card?.querySelector<HTMLElement>('[data-ctl="sel"]'))?.focus();
+    setFoco(null);
+  }, [foco, leads]);
 
   const reiniciar = () => {
     const d = new Date();
@@ -276,6 +285,7 @@ export default function Leads({ lang }: { lang: Lang }) {
                       return (
                         <article
                           key={l.id}
+                          data-lead={l.id}
                           className={`${k.card} ${ultimo?.lead.id === l.id ? k.fresh : ""}`}
                           draggable
                           onDragStart={(e) => {
@@ -295,17 +305,17 @@ export default function Leads({ lang }: { lang: Lang }) {
                             </span>
                           </span>
                           <span className={k.move}>
-                            <button type="button" disabled={!prev} onClick={() => prev && mover(l.id, prev)} aria-label={prev ? `${t("mover")} ${T.etapa[prev][lang]}: ${nom}` : undefined}>
+                            <button type="button" data-ctl="prev" disabled={!prev} onClick={() => { if (prev) { mover(l.id, prev); setFoco({ id: l.id, ctl: "prev" }); } }} aria-label={prev ? `${t("mover")} ${T.etapa[prev][lang]}: ${nom}` : undefined}>
                               ←
                             </button>
-                            <select aria-label={`${t("etapa")}: ${nom}`} value={l.etapa} onChange={(e) => mover(l.id, e.target.value as Etapa)}>
+                            <select data-ctl="sel" aria-label={`${t("etapa")}: ${nom}`} value={l.etapa} onChange={(e) => { mover(l.id, e.target.value as Etapa); setFoco({ id: l.id, ctl: "sel" }); }}>
                               {ETAPAS.map((x) => (
                                 <option key={x} value={x}>
                                   {T.etapa[x][lang]}
                                 </option>
                               ))}
                             </select>
-                            <button type="button" disabled={!next} onClick={() => next && mover(l.id, next)} aria-label={next ? `${t("mover")} ${T.etapa[next][lang]}: ${nom}` : undefined}>
+                            <button type="button" data-ctl="next" disabled={!next} onClick={() => { if (next) { mover(l.id, next); setFoco({ id: l.id, ctl: "next" }); } }} aria-label={next ? `${t("mover")} ${T.etapa[next][lang]}: ${nom}` : undefined}>
                               →
                             </button>
                           </span>

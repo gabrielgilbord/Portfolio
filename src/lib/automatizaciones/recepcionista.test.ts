@@ -139,3 +139,26 @@ describe("salida", () => {
     if (!r.ok) expect(r.errores.join(" ")).toMatch(/nombre.*telefono.*oficio.*prioridad.*no permitidos/);
   });
 });
+
+describe("errores del visitante (pruebas manuales)", () => {
+  it("no acepta tecleo al azar como nombre", () => {
+    const e = conversar("tengo el váter atascado", "asdf");
+    expect(e.paso).toBe("nombre");
+    expect(e.datos.nombre).toBeUndefined();
+  });
+  it("«me llamo…» en otro paso corrige el nombre y repite la pregunta", () => {
+    let e = conversar("tengo el váter atascado", "Pedrito");
+    e = responder(e, "perdona, me llamo Pedro Suárez");
+    expect(e.datos.nombre).toBe("Pedro Suárez");
+    expect(e.paso).toBe("telefono");
+    expect(e.historial.at(-1)?.texto).toMatch(/Perdone, Pedro, lo corrijo\. ¿En qué teléfono/);
+  });
+});
+describe("nombres legítimos que no deben rechazarse", () => {
+  it("Nadal, Ng Lyn, Prudencio", () => {
+    expect(extraerNombre("Nadal", true)).toBe("Nadal");
+    expect(extraerNombre("Lyn Ng", true)).toBe("Lyn Ng");
+    expect(extraerNombre("xkcd", true)).toBeUndefined();
+    expect(extraerNombre("Prudencio", true)).toBe("Prudencio");
+  });
+});

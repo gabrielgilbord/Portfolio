@@ -6,6 +6,16 @@ import { unzipSync, strFromU8 } from "fflate";
 
 export type Tabla = { cabeceras: string[]; filas: string[][] };
 
+/** ¿Son bytes de texto? Descarta imágenes, PDF y otros binarios antes de leerlos como CSV. */
+export function pareceTexto(b: Uint8Array): boolean {
+  const muestra = b.subarray(0, 4096);
+  const firmas = [[0x89, 0x50, 0x4e, 0x47], [0xff, 0xd8, 0xff], [0x25, 0x50, 0x44, 0x46], [0x47, 0x49, 0x46], [0xd0, 0xcf, 0x11, 0xe0]];
+  if (firmas.some((f) => f.every((x, i) => muestra[i] === x))) return false;
+  let raros = 0;
+  for (const c of muestra) if (c === 0 || (c < 9) || (c > 13 && c < 32)) raros++;
+  return raros <= muestra.length * 0.01;
+}
+
 /** Lee un CSV con comillas. Detecta «;», «,» o tabulador mirando la primera línea. */
 export function leerCSV(texto: string): Tabla {
   const t = texto.replace(/^\uFEFF/, "");
