@@ -1,6 +1,94 @@
 {
   "redirects": [
-    { "source": "/automatizaciones", "destination": "/es/automatizaciones/", "permanent": false },
-    { "source": "/automatizaciones/:slug*", "destination": "/es/automatizaciones/:slug*", "permanent": false }
+    {
+      "source": "/automatizaciones",
+      "destination": "/es/automatizaciones/",
+      "permanent": false
+    },
+    {
+      "source": "/automatizaciones/",
+      "destination": "/es/automatizaciones/",
+      "permanent": false
+    },
+    {
+      "source": "/automatizaciones/recepcionista-instaladores",
+      "destination": "/es/automatizaciones/recepcionista-instaladores/",
+      "permanent": false
+    },
+    {
+      "source": "/automatizaciones/recepcionista-instaladores/",
+      "destination": "/es/automatizaciones/recepcionista-instaladores/",
+      "permanent": false
+    },
+    {
+      "source": "/automatizaciones/seguimiento-presupuestos",
+      "destination": "/es/automatizaciones/seguimiento-presupuestos/",
+      "permanent": false
+    },
+    {
+      "source": "/automatizaciones/seguimiento-presupuestos/",
+      "destination": "/es/automatizaciones/seguimiento-presupuestos/",
+      "permanent": false
+    },
+    {
+      "source": "/automatizaciones/citas-whatsapp",
+      "destination": "/es/automatizaciones/citas-whatsapp/",
+      "permanent": false
+    },
+    {
+      "source": "/automatizaciones/citas-whatsapp/",
+      "destination": "/es/automatizaciones/citas-whatsapp/",
+      "permanent": false
+    },
+    {
+      "source": "/automatizaciones/facturas-a-hoja",
+      "destination": "/es/automatizaciones/facturas-a-hoja/",
+      "permanent": false
+    },
+    {
+      "source": "/automatizaciones/facturas-a-hoja/",
+      "destination": "/es/automatizaciones/facturas-a-hoja/",
+      "permanent": false
+    },
+    {
+      "source": "/automatizaciones/resenas-automaticas",
+      "destination": "/es/automatizaciones/resenas-automaticas/",
+      "permanent": false
+    },
+    {
+      "source": "/automatizaciones/resenas-automaticas/",
+      "destination": "/es/automatizaciones/resenas-automaticas/",
+      "permanent": false
+    },
+    {
+      "source": "/automatizaciones/leads-a-crm",
+      "destination": "/es/automatizaciones/leads-a-crm/",
+      "permanent": false
+    },
+    {
+      "source": "/automatizaciones/leads-a-crm/",
+      "destination": "/es/automatizaciones/leads-a-crm/",
+      "permanent": false
+    },
+    {
+      "source": "/automatizaciones/cobro-facturas",
+      "destination": "/es/automatizaciones/cobro-facturas/",
+      "permanent": false
+    },
+    {
+      "source": "/automatizaciones/cobro-facturas/",
+      "destination": "/es/automatizaciones/cobro-facturas/",
+      "permanent": false
+    },
+    {
+      "source": "/automatizaciones/excel-a-facturacion",
+      "destination": "/es/automatizaciones/excel-a-facturacion/",
+      "permanent": false
+    },
+    {
+      "source": "/automatizaciones/excel-a-facturacion/",
+      "destination": "/es/automatizaciones/excel-a-facturacion/",
+      "permanent": false
+    }
   ]
 }
