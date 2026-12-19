@@ -195,6 +195,9 @@ export type Resultado = {
 
 const r2 = (n: number) => Math.round((n + Number.EPSILON) * 100) / 100;
 
+/** «180.00» → «180,00» en los textos en español. */
+const coma = (x?: string) => (x ?? "").replace(/(\d)\.(\d)/g, "$1,$2");
+
 const TEXTOS: Record<Codigo, Record<Idioma, (x?: string) => string>> = {
   "sin-numero": { es: () => "Falta el número de factura", en: () => "Missing invoice number" },
   fecha: { es: (x) => `Fecha que no se entiende: «${x}»`, en: (x) => `Date not recognised: “${x}”` },
@@ -203,8 +206,8 @@ const TEXTOS: Record<Codigo, Record<Idioma, (x?: string) => string>> = {
   "nif-formato": { es: (x) => `NIF con formato inválido: «${x}»`, en: (x) => `Invalid tax ID format: “${x}”` },
   "nif-control": { es: (x) => `NIF con letra o dígito de control incorrecto: ${x}`, en: (x) => `Tax ID with a wrong check character: ${x}` },
   "sin-nif": { es: () => "Sin NIF del cliente", en: () => "No customer tax ID" },
-  total: { es: (x) => `El total no cuadra con base + impuesto (${x})`, en: (x) => `Total doesn't match net + tax (${x})` },
-  cuota: { es: (x) => `La cuota no cuadra con base × tipo (${x})`, en: (x) => `Tax amount doesn't match net × rate (${x})` },
+  total: { es: (x) => `El total no cuadra con base + impuesto (${coma(x)})`, en: (x) => `Total doesn't match net + tax (${x})` },
+  cuota: { es: (x) => `La cuota no cuadra con base × tipo (${coma(x)})`, en: (x) => `Tax amount doesn't match net × rate (${x})` },
   "numero-repetido": { es: (x) => `Número repetido en otra factura distinta (fila ${x})`, en: (x) => `Number reused by a different invoice (row ${x})` },
   salto: { es: (x) => `Salto en la numeración: falta ${x}`, en: (x) => `Gap in numbering: ${x} is missing` },
   impuesto: { es: () => "No se sabe si es IGIC o IVA", en: () => "Can't tell whether it's IGIC or VAT" },
