@@ -255,7 +255,7 @@ export const tx = {
     en: "The interactive demo runs in Spanish, as it would for a business in the Canary Islands.",
   },
   /** Demos cuya parte interactiva ya está traducida. */
-  bilingues: ["leads-a-crm", "cobro-facturas", "excel-a-facturacion", "seguimiento-presupuestos", "resenas-automaticas"] as string[],
+  bilingues: ["recepcionista-instaladores", "leads-a-crm", "cobro-facturas", "excel-a-facturacion", "seguimiento-presupuestos", "resenas-automaticas"] as string[],
   para: { es: "Para", en: "For" },
   tarjeta: { es: "8 demos de automatización para pymes: llamadas, contactos al CRM, citas, facturas, cobros, Excel, presupuestos y reseñas.", en: "8 automation demos for small businesses: calls, leads to CRM, bookings, invoices, payments, Excel, quotes and reviews." },
   gestorias: { es: "Para gestorías", en: "For accounting firms" },

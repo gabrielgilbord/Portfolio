@@ -29,15 +29,16 @@ export function capitalizar(t: string): string {
     .join(" ");
 }
 
-const SI = ["si", "sip", "vale", "correcto", "eso es", "exacto", "perfecto", "de acuerdo", "ok", "okay", "todo bien", "esta bien", "claro"];
-const NO = ["no", "nop", "incorrecto", "mal", "falta", "cambia", "corrige"];
+const SI = ["si", "sip", "vale", "correcto", "eso es", "exacto", "perfecto", "de acuerdo", "ok", "okay", "todo bien", "esta bien", "claro",
+  "yes", "yeah", "yep", "yup", "correct", "that's right", "thats right", "right", "sure", "all good", "perfect", "spot on", "exactly"];
+const NO = ["no", "nop", "incorrecto", "mal", "falta", "cambia", "corrige", "nope", "wrong", "incorrect", "change", "actually"];
 
 /** Respuesta de sí o no. `null` si no está claro. */
 export function siNo(t: string): boolean | null {
   const n = normalizar(t);
   if (!n) return null;
   const first = n.split(" ")[0];
-  if (NO.includes(first) || contiene(n, ["no es", "esta mal", "no esta bien"])) return false;
+  if (NO.includes(first) || contiene(n, ["no es", "esta mal", "no esta bien", "not right", "not correct", "that's wrong", "not quite"])) return false;
   if (SI.includes(first) || contiene(n, SI)) return true;
   return null;
 }

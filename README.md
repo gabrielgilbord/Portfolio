@@ -32,7 +32,7 @@ Ocho demos de automatización para pymes, agrupadas en la página índice en «Q
 | 7. Cobro de facturas pendientes | `cobro-facturas` · `invoice-chasing` | Facturas ficticias; al mover el «hoy» se ve qué recordatorios salen (−3, 0, +7, +15 días; fin de semana → lunes), con tono que sube de firmeza sin amenazar. Al marcar pagada se detiene. Resumen pendiente / vencido / cobrado. | `cobros.ts` |
 | 8. De Excel a un programa de facturación | `excel-a-facturacion` · `excel-to-invoicing` | Sube un XLSX o CSV (o usa los ejemplos de `public/automatizaciones/excel/`): mapeo de columnas editable, normalización de fechas, importes y NIF, validación (letra de control de NIF/NIE/CIF, numeración, totales, duplicados), informe y CSV limpios de clientes y facturas. | `migracion.ts`, `nif.ts`, `hoja.ts` |
 
-Las demos 2, 5, 6, 7 y 8 funcionan en español y en inglés también en la parte interactiva; la 1, la 3 y la 4 son en español en las dos versiones.
+Las demos 1, 2, 5, 6, 7 y 8 funcionan en español y en inglés también en la parte interactiva; la 3 y la 4 son en español en las dos versiones.
 
 ### Flujos de n8n
 

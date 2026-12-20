@@ -193,3 +193,11 @@ La versión inglesa usaba la ruta en español (`/en/automatizaciones/leads-a-crm
 - El selector de idioma, el menú, la home, la lista de proyectos, los enlaces entre demos, `canonical`, `hreflang` y el sitemap usan las rutas nuevas.
 
 Verificado: typecheck, `npm test` **94/94**, build (18 páginas: 2 índices + 8 demos × 2), un rastreo de todos los enlaces de las 18 páginas (todas dan 200, ninguna ruta mezclada, selector de idioma, `hreflang`, `canonical` y sitemap correctos) y Playwright **68/68 + 126/126** con las rutas nuevas. **Sin verificar:** las redirecciones de `vercel.json`, que solo funcionan en Vercel.
+
+## Recepcionista en inglés (demo 1)
+
+La parte interactiva de la recepcionista ya funciona en inglés en `/en/automations/phone-receptionist/`: saludo, preguntas, confirmación y cierre («Example Plumbing»), avisos de seguridad (gas, humo, agua) con «112 (or your local emergency number)», ficha (Problem, Name, Phone, Area, Priority, Trade), resumen para el dueño («🔴 URGENT · New job…») y ejemplos en inglés. Entiende «my name is / I'm / it's / this is» (con «I'm locked out» no toma «locked» por un nombre), números españoles, internacionales (+44 7700 900123) y nacionales de 10-11 cifras (07700 900123), sí/no en inglés («yep», «that's right», «nope»), urgencia («not urgent», «no rush», «burst», «flooding», «no power», «smell gas»…) y presupuesto («quote», «how much», «replace»). El dictado y la voz usan el inglés del navegador. Si se activa el modo con LLM, el endpoint recibe `lang` y responde en inglés.
+
+Verificado: `npm test` **101/101** (7 tests nuevos en inglés), typecheck, build, Playwright de la demo en inglés a 390 y 1366 px **18/18** sin errores de consola, una conversación libre en inglés escrita a mano (con corrección del nombre) y regresión **68/68 + 126/126** y rastreo de rutas sin fallos. **Sin verificar:** el micrófono y la voz en inglés (aquí no hay micrófono).
+
+Quedan solo en español las demos 3 (citas) y 4 (facturas a hoja).
