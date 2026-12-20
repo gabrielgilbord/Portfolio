@@ -70,3 +70,15 @@ describe("tono", () => {
     }
   });
 });
+
+describe("arreglos 20/12: festivos en los cobros", () => {
+  it("nunca programa un recordatorio el día de Navidad ni en Reyes", () => {
+    // vence el 25/12 (viernes festivo): el aviso del día pasa al lunes 28
+    const p = planCobro({ ...F, vence: "2026-12-25" }, "2026-12-01", "es", "X");
+    expect(p.recordatorios.map((r) => r.dia)).toEqual(["2026-12-22", "2026-12-28", "2027-01-04", "2027-01-11"]);
+    // +7 días desde el 30/12 = 6 de enero (festivo) → jueves 7
+    expect(planCobro({ ...F, vence: "2026-12-30" }, "2026-12-01", "es", "X").recordatorios[2].dia).toBe("2027-01-07");
+    for (const v of ["2026-12-18", "2026-12-20", "2026-12-25", "2026-12-28"])
+      expect(planCobro({ ...F, vence: v }, "2026-12-01", "es", "X").recordatorios.some((r) => r.dia === "2026-12-25")).toBe(false);
+  });
+});

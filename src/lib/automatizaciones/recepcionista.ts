@@ -122,6 +122,20 @@ const ALIAS_ZONA: Record<string, string> = {
   "la aldea": "La Aldea de San Nicolás",
 };
 
+/** «Calle Mayor 3, Telde», «c/ Triana 12», «12 High Street»: una dirección dicha en cualquier momento. */
+const VIA = /\b(calle|c\/|avda\.?|avenida|plaza|paseo|camino|carretera|ctra\.?|urbanizaci[oó]n|urb\.|barrio|street|st\.|road|rd\.|avenue|ave\.|lane|drive|way|close)\b/i;
+
+export function extraerDireccion(t: string): string | undefined {
+  if (!VIA.test(t)) return undefined;
+  const trozo = t
+    .split(/[.;!?\n]|\b(?:y|and)\s+(?:mi|my)\b/i)
+    .find((x) => VIA.test(x))
+    ?.replace(/^.*?\b(?:es en|vivo en|estoy en|en la|en el|en|is at|i live at|i live on|at|on|the address is|la direcci[oó]n es)\s+(?=(?:la\s+|el\s+)?(?:calle|c\/|avda|avenida|plaza|paseo|camino|carretera|ctra|urb|barrio|\d))/i, "")
+    .replace(/^(?:la|el)\s+/i, "")
+    .trim();
+  return trozo && trozo.length >= 5 && trozo.length <= 120 ? trozo.charAt(0).toUpperCase() + trozo.slice(1) : undefined;
+}
+
 export function extraerZona(t: string, libre = false): string | undefined {
   const n = ` ${normalizar(t)} `;
   const conocida = [...ZONAS].sort((a, b) => b.length - a.length).find((z) => n.includes(` ${normalizar(z)} `));
@@ -150,7 +164,7 @@ export function detectarOficio(t: string): Oficio | undefined {
 }
 
 const URGENTE = [
-  "urgente", "urgencia", "ya mismo", "cuanto antes", "ahora mismo", "inund*", "se sale el agua", "sale agua", "chorro",
+  "urgente", "urgencia", "ya mismo", "cuanto antes", "ahora mismo", "inund*", "se sale el agua", "sale agua", "sale el agua", "se me sale", "saliendo agua", "chorro",
   "reventad*", "revent*", "no tengo luz", "sin luz", "no tengo agua", "sin agua", "chispa*", "humo", "olor a gas", "huele a gas",
   "cerrado fuera", "no puedo entrar", "me he quedado fuera", "hoy",
   "urgent", "emergency", "asap", "right now", "flood*", "burst", "pouring", "no power", "no electricity", "power is out", "power's out", "no water",
@@ -173,6 +187,11 @@ export function detectarPrioridad(t: string): Prioridad | undefined {
   return undefined;
 }
 
+const AGUA_SALIENDO = [
+  "inund*", "revent*", "chorro", "se sale el agua", "sale agua", "sale el agua", "se me sale", "sale mucha agua", "saliendo agua", "esta saliendo agua", "pierde agua", "perdiendo agua",
+  "fuga de agua", "salta el agua", "se esta saliendo", "flood*", "burst", "pouring", "gushing", "water everywhere", "leaking everywhere",
+];
+
 /** Avisos de seguridad que la recepcionista debe dar antes que cualquier otra cosa. */
 export function avisoSeguridad(t: string, lang: Idioma = "es"): string | null {
   const en = lang === "en";
@@ -184,7 +203,7 @@ export function avisoSeguridad(t: string, lang: Idioma = "es"): string | null {
     return en
       ? "If there's smoke, sparks or a burning smell: don't touch the appliance, switch off the main breaker only if it's safe to do so and, if there's a fire, call 112 (or your local emergency number)."
       : "Si hay humo, chispas o olor a quemado: no toque el aparato, baje el interruptor general solo si puede hacerlo sin riesgo y, si hay fuego, llame al 112.";
-  if (contiene(t, ["inund*", "revent*", "chorro", "se sale el agua", "sale agua", "flood*", "burst", "pouring", "gushing"]))
+  if (contiene(t, AGUA_SALIENDO))
     return en ? "Until the technician arrives, turn off the main water valve (stopcock) if you can." : "Mientras llega el técnico, cierre la llave de paso general del agua si puede.";
   return null;
 }
@@ -199,7 +218,7 @@ export function extraer(t: string, previos: Datos, forzar = false, lang: Idioma 
   const explicito = extraerNombre(t);
   if (explicito && PATRON_NOMBRE.test(t) && extraerNombre(t) !== undefined) d.nombre = explicito;
   else put("nombre", explicito);
-  put("zona", extraerZona(t));
+  put("zona", extraerDireccion(t) ?? extraerZona(t));
   put("oficio", detectarOficio(t));
   put("prioridad", detectarPrioridad(t));
   return d;
@@ -241,6 +260,8 @@ const FR = {
     corrigeNombre: (n: string) => `Perdone, ${n}, lo corrijo.`,
     noNumero: "Perdone, no he entendido bien el número. ¿Me lo repite? Son nueve cifras.",
     noEntiendo: "Perdone, no le he entendido.",
+    hola: "¡Hola!",
+    siONo: "¿Está todo bien? Dígame sí o no, o el dato que haya que cambiar.",
     urgente: "Entendido, lo marco como urgente. ",
     entendido: "Entendido. ",
     gracias: (n: string) => `Gracias, ${n}. `,
@@ -253,6 +274,8 @@ const FR = {
     corrigeNombre: (n: string) => `Sorry, ${n}, let me fix that.`,
     noNumero: "Sorry, I didn't catch the number. Could you repeat it?",
     noEntiendo: "Sorry, I didn't understand.",
+    hola: "Hello!",
+    siONo: "Is that all correct? Just say yes or no, or tell me what to change.",
     urgente: "Got it, I'll mark it as urgent. ",
     entendido: "Got it. ",
     gracias: (n: string) => `Thanks, ${n}. `,
@@ -281,9 +304,8 @@ function interpretarPaso(paso: Paso, t: string, d: Datos, lang: Idioma): Datos |
   const extra = extraer(t, d, false, lang);
   switch (paso) {
     case "problema": {
-      const limpio = t.trim();
-      if (limpio.length < 4) return null;
-      return { ...extra, problema: recortarProblema(limpio) };
+      if (!describeProblema(t)) return null;
+      return { ...extra, problema: recortarProblema(limpiarProblema(t)) };
     }
     case "nombre": {
       const nombre = extraerNombre(t, true);
@@ -292,7 +314,10 @@ function interpretarPaso(paso: Paso, t: string, d: Datos, lang: Idioma): Datos |
     case "telefono":
       return extra.telefono ? extra : null;
     case "zona": {
-      const zona = extra.zona ?? extraerZona(t, true);
+      if (extra.zona) return extra;
+      // «Sí, es urgente», «mi teléfono es…» o una presentación no son una zona
+      const pareceOtraCosa = detectarPrioridad(t) || siNo(t) !== null || extraerTelefono(t, lang) || PATRON_NOMBRE.test(t) || detectarOficio(t);
+      const zona = pareceOtraCosa ? undefined : extraerZona(t, true);
       return zona ? { ...extra, zona } : null;
     }
     case "urgencia": {
@@ -306,6 +331,32 @@ function interpretarPaso(paso: Paso, t: string, d: Datos, lang: Idioma): Datos |
     default:
       return extra;
   }
+}
+
+/** Quita del mensaje el saludo, la presentación («me llamo Pedro Suárez»), el teléfono y la dirección. */
+export function limpiarProblema(t: string): string {
+  return t
+    .replace(/^(hola|buenas|buenos d[ií]as|buenas tardes|hi|hello|hey|good morning|good afternoon|good evening)(\s+there)?[,.!\s]*/i, "")
+    .replace(/^(mira|oiga|oye|pues|bueno|verá|vera|look|well|so|right)[,.\s]+/i, "")
+    .replace(/\b(me llamo|mi nombre es|soy|my name is|my name's|i'm|i am|this is|it's)\s+[A-ZÁÉÍÓÚÑ][\wáéíóúñ'-]*(\s+[A-ZÁÉÍÓÚÑ][\wáéíóúñ'-]*){0,2}\s*[,.;]?/g, " ")
+    .replace(/\b(mi (tel[eé]fono|n[uú]mero|m[oó]vil) es( el)?|my (phone|number|mobile)( number)? is|ll[aá]mame al|call me on)\s*/gi, " ")
+    .replace(/(?:\+|00)?\d[\d\s.-]{7,}\d/g, " ")
+    .replace(/\b(llamo desde|te llamo desde|i'm in|i am in|i live in|vivo en|estoy en)\s+[A-ZÁÉÍÓÚÑ][\wáéíóúñ]*(\s+(de|del|la|las|los|el|[A-ZÁÉÍÓÚÑ][\wáéíóúñ]*))*\s*[,.;]?/g, " ")
+    .replace(/\s+([,.;])/g, "$1")
+    .replace(/^[\s,.;:y]+|^(and|y)\s+/i, "")
+    .replace(/\s+/g, " ")
+    .replace(/[\s,;]+$/, "")
+    .trim();
+}
+
+const VACIAS = new Set(["hola", "buenas", "si", "no", "vale", "pues", "que", "y", "el", "la", "de", "a", "hi", "hello", "hey", "yes", "ok", "so", "and", "the", "um", "eh", "gracias", "thanks", "llamaba", "calling", "te", "le", "por", "for", "about"]);
+
+/** ¿Describe un problema o solo es un saludo o una presentación? */
+export function describeProblema(t: string): boolean {
+  const resto = limpiarProblema(t);
+  if (!resto) return false;
+  if (detectarOficio(resto) || detectarPrioridad(resto) || avisoSeguridad(resto)) return true;
+  return normalizar(resto).split(" ").filter((w) => w.length > 1 && !VACIAS.has(w)).length >= 3;
 }
 
 function recortarProblema(t: string): string {
@@ -346,13 +397,26 @@ export function responder(estado: Estado, entrada: string): Estado {
       decir.push(`${f.corregido} ${resumenConfirmar(datos, lang)}`);
       return sigue({ paso: "confirmar", datos, historial: [...historial, { de: "recepcion", texto: decir.join(" ") }], seguridad });
     }
+    if (sn === null) {
+      decir.push(f.siONo);
+      return sigue({ paso: "confirmar", datos, historial: [...historial, { de: "recepcion", texto: decir.join(" ") }], seguridad });
+    }
     decir.push(PREGUNTA.corregir);
     return sigue({ paso: "corregir", datos, historial: [...historial, { de: "recepcion", texto: decir.join(" ") }], seguridad });
   }
 
   if (paso === "corregir") {
     const corregido = extraer(texto, datos, true, lang);
-    if (JSON.stringify(corregido) === JSON.stringify(datos)) {
+    const sinCambios = JSON.stringify(corregido) === JSON.stringify(datos);
+    if (sinCambios && siNo(texto) === true) {
+      decir.push(f.fin(datos.nombre?.split(" ")[0] ?? "", datos.prioridad === "urgente", datos.telefono ?? ""));
+      return sigue({ paso: "fin", datos, historial: [...historial, { de: "recepcion", texto: decir.join(" ") }], seguridad });
+    }
+    if (sinCambios && !describeProblema(texto)) {
+      decir.push(PREGUNTA.corregir);
+      return sigue({ paso: "corregir", datos, historial: [...historial, { de: "recepcion", texto: decir.join(" ") }], seguridad });
+    }
+    if (sinCambios) {
       // Si no reconocemos el dato, entendemos que corrige el problema descrito.
       corregido.problema = recortarProblema(texto);
     }
@@ -361,7 +425,26 @@ export function responder(estado: Estado, entrada: string): Estado {
     return sigue({ paso: "confirmar", datos, historial: [...historial, { de: "recepcion", texto: decir.join(" ") }], seguridad });
   }
 
-  const nuevos = interpretarPaso(paso, texto, datos, lang);
+  let nuevos = interpretarPaso(paso, texto, datos, lang);
+  // El problema puede llegar en cualquier momento («me llamo Pedro» → «se me ha roto el grifo»)
+  if (nuevos && !nuevos.problema && paso !== "problema" && describeProblema(texto) && !PATRON_NOMBRE.test(texto.split(/[,.]/)[0] ?? "")) {
+    nuevos = { ...nuevos, problema: recortarProblema(limpiarProblema(texto)) };
+  }
+  // (si corrige un nombre que ya teníamos, lo gestiona el bloque siguiente con «Perdone, …, lo corrijo»)
+  if (!nuevos && !(datos.nombre && PATRON_NOMBRE.test(texto) && extraerNombre(texto))) {
+    const extra = extraer(texto, datos, false, lang);
+    if (!extra.problema && paso !== "problema" && describeProblema(texto)) extra.problema = recortarProblema(limpiarProblema(texto));
+    const aprendido = (Object.keys(extra) as (keyof Datos)[]).filter((k) => k !== "oficio" && extra[k] !== datos[k]);
+    if (aprendido.length) {
+      datos = { ...extra, oficio: extra.oficio ?? datos.oficio };
+      const sig = siguientePaso(datos);
+      const nombre = aprendido.includes("nombre") && datos.nombre ? datos.nombre.split(" ")[0] : null;
+      const ack = nombre ? f.gracias(nombre) : f.apuntado;
+      if (sig === "confirmar") decir.push(resumenConfirmar(datos, lang));
+      else decir.push(ack + (sig === "problema" ? PREGUNTAS[lang].problema : PREGUNTA[sig]));
+      return sigue({ paso: sig, datos, historial: [...historial, { de: "recepcion", texto: decir.join(" ") }], seguridad });
+    }
+  }
   if (!nuevos && paso !== "nombre" && PATRON_NOMBRE.test(texto)) {
     const n = extraerNombre(texto);
     if (n) {
@@ -370,8 +453,9 @@ export function responder(estado: Estado, entrada: string): Estado {
       return sigue({ paso, datos, historial: [...historial, { de: "recepcion", texto: decir.join(" ") }], seguridad });
     }
   }
+  const soloSaludo = /^(hola|buenas|buenos d[ií]as|buenas tardes|hi|hello|hey|good morning|good afternoon|good evening)(\s+there)?[\s,.!]*$/i.test(texto);
   if (!nuevos) {
-    decir.push(paso === "telefono" ? f.noNumero : `${f.noEntiendo} ${PREGUNTA[paso]}`);
+    decir.push(soloSaludo ? `${f.hola} ${PREGUNTA[paso]}` : paso === "telefono" ? f.noNumero : `${f.noEntiendo} ${PREGUNTA[paso]}`);
     return sigue({ paso, datos, historial: [...historial, { de: "recepcion", texto: decir.join(" ") }], seguridad });
   }
   datos = { ...nuevos, oficio: nuevos.oficio ?? datos.oficio };

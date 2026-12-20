@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useMemo, useState, type DragEvent } from "react";
 import {
-  aCSV, anadirLead, avisoDueno, EJEMPLOS, ETAPAS, etapaVecina, extraerLead, leadsIniciales, moverEtapa, NEGOCIO_LEADS, recordatorios, respuestaAutomatica, T,
+  aCSV, anadirLead, avisoDueno, EJEMPLOS, ETAPAS, etapaVecina, extraerLead, leadsIniciales, mismoContacto, moverEtapa, NEGOCIO_LEADS, recordatorios, respuestaAutomatica, T,
   type Canal, type Entrada, type Etapa, type Lead, type ResultadoAlta,
 } from "@/lib/automatizaciones/leads";
 import type { Lang } from "@/lib/content";
@@ -103,6 +103,22 @@ export default function Leads({ lang }: { lang: Lang }) {
     setUltimo(r);
   };
 
+  /** El ejemplo de duplicado necesita que exista el primer mensaje de Carla: si no está, se procesa antes. */
+  const procesarDuplicado = () => {
+    const [original, , dup] = EJEMPLOS[lang];
+    let lista = leads;
+    let i = n;
+    const nuevoDup = extraerLead(dup.entrada, ahora, "tmp");
+    if (!lista.some((l) => mismoContacto(l, nuevoDup))) {
+      lista = anadirLead(lista, extraerLead(original.entrada, new Date(ahora.getTime() - 3_600_000), `L-${i}`)).leads;
+      i++;
+    }
+    const r = anadirLead(lista, { ...nuevoDup, id: `L-${i}` });
+    setN(i + 1);
+    setLeads(r.leads);
+    setUltimo(r);
+  };
+
   const mover = (id: string, etapa: Etapa) => setLeads((l) => moverEtapa(l, id, etapa, ahora));
 
   const soltar = (ev: DragEvent, etapa: Etapa) => {
@@ -150,8 +166,8 @@ export default function Leads({ lang }: { lang: Lang }) {
               }}
             >
               <div className={s.btnRow} role="group" aria-label={t("ejemplos")}>
-                {EJEMPLOS[lang].map((x) => (
-                  <button key={x.titulo} type="button" className={s.chip} onClick={() => procesar(x.entrada)}>
+                {EJEMPLOS[lang].map((x, i) => (
+                  <button key={x.titulo} type="button" className={s.chip} onClick={() => (i === 2 ? procesarDuplicado() : procesar(x.entrada))}>
                     {x.titulo}
                   </button>
                 ))}

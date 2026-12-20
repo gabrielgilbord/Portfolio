@@ -42,3 +42,13 @@ export function siNo(t: string): boolean | null {
   if (SI.includes(first) || contiene(n, SI)) return true;
   return null;
 }
+
+/**
+ * Protege una celda de CSV contra fórmulas (=, @, tabulador, retorno de carro, o + y - seguidos de algo que no
+ * sea un número). Teléfonos como «+34612345678» e importes como «-10,00» se dejan tal cual.
+ */
+export function celdaSegura(v: string): string {
+  if (/^[=@\t\r]/.test(v)) return `'${v}`;
+  if (/^[+-]/.test(v) && !/^[+-][\d\s.,()]+$/.test(v)) return `'${v}`;
+  return v;
+}
