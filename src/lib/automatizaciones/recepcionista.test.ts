@@ -162,3 +162,68 @@ describe("nombres legítimos que no deben rechazarse", () => {
     expect(extraerNombre("Prudencio", true)).toBe("Prudencio");
   });
 });
+
+describe("recepcionista en inglés", () => {
+  const hablar = (...f: string[]) => f.reduce(responder, inicio("en"));
+
+  it("saludo, preguntas y cierre en inglés", () => {
+    const e = hablar("Hi, a pipe has burst under the kitchen sink and water is pouring out", "Peter Smith", "07700 900123", "Maspalomas", "yes");
+    expect(e.historial[0].texto).toMatch(/^Example Plumbing, good morning/);
+    expect(e.historial[2].texto).toMatch(/^Until the technician arrives, turn off the main water valve/);
+    expect(e.historial[2].texto).toMatch(/Got it, I'll mark it as urgent\. Could I have your name/);
+    expect(e.paso).toBe("fin");
+    expect(e.datos).toMatchObject({ nombre: "Peter Smith", telefono: "07700 900123", zona: "Maspalomas", prioridad: "urgente", oficio: "fontaneria" });
+    expect(e.historial.at(-1)?.texto).toMatch(/^Perfect, Peter\. I'm passing this to the technician now as urgent and they'll call you on 07700 900123\. Thanks for calling Example Plumbing\.$/);
+    expect(e.lang).toBe("en");
+  });
+
+  it("todo de golpe, con número internacional y presupuesto", () => {
+    const e = hablar("Hello, my name is Anna Jones, I'm in Puerto Rico, my number is +44 7700 900456 and I'd like a quote to replace the water heater");
+    expect(e.paso).toBe("confirmar");
+    expect(e.datos).toMatchObject({ nombre: "Anna Jones", zona: "Puerto Rico", telefono: "+44 7700 900456", prioridad: "presupuesto" });
+    expect(e.historial.at(-1)?.texto).toMatch(/^Let me read that back: Anna Jones, phone \+44 7700 900456, in Puerto Rico\..*Priority: quote\. Is that all correct\?$/);
+  });
+
+  it("«I'm locked out» no es un nombre, y pregunta la urgencia en inglés", () => {
+    let e = hablar("I'm locked out of my flat");
+    expect(e.datos.nombre).toBeUndefined();
+    expect(e.datos).toMatchObject({ oficio: "cerrajeria", prioridad: "urgente" });
+    e = hablar("The toilet is running constantly", "Tom", "+34 655 12 34 56", "in Telde");
+    expect(e.paso).toBe("urgencia");
+    expect(e.historial.at(-1)?.texto).toMatch(/Is it urgent for today/);
+    e = responder(e, "no rush, this week is fine");
+    expect(e.datos.prioridad).toBe("esta-semana");
+    expect(e.datos.telefono).toBe("655 12 34 56");
+  });
+
+  it("corrige datos y avisos de seguridad en inglés", () => {
+    let e = hablar("I can smell gas in the kitchen", "Mary", "07700 900789", "Arucas", "yes");
+    expect(e.historial[2].texto).toMatch(/If you can smell gas.*112/);
+    e = hablar("Sparks coming from a socket", "Mary", "07700 900789", "Arucas");
+    expect(e.datos.oficio).toBe("electricidad");
+    e = responder(e, "no, my number is 07700 900111");
+    expect(e.datos.telefono).toBe("07700 900111");
+    expect(e.historial.at(-1)?.texto).toMatch(/^Corrected\. Let me read that back/);
+    e = hablar("Leaking tap", "asdf");
+    expect(e.historial.at(-1)?.texto).toBe("Sorry, I didn't understand. Could I have your name, please?");
+    e = responder(hablar("Leaking tap", "Bob"), "sorry, my name is Robert Brown");
+    expect(e.datos.nombre).toBe("Robert Brown");
+    expect(e.historial.at(-1)?.texto).toMatch(/^Sorry, Robert, let me fix that\. What number/);
+  });
+
+  it("resumen para el dueño en inglés", () => {
+    const e = hablar("Water pouring from the ceiling", "Jane", "07700 900222", "Telde", "yes");
+    const r = resumenDueno(crearAviso(e.datos, e.seguridad)!, "en");
+    expect(r).toMatch(/^🔴 URGENT · New job AV-/);
+    expect(r).toContain("Area: Telde");
+    expect(r).toContain("Safety advice was given.");
+  });
+});
+
+describe("saludos en inglés", () => {
+  it("«hey there, …» no se cuela en el problema", () => {
+    const e = responder(inicio("en"), "hey there, my boiler stopped working");
+    expect(e.datos.problema).toBe("My boiler stopped working");
+    expect(responder(inicio("en"), "Good morning! The sink is blocked").datos.problema).toBe("The sink is blocked");
+  });
+});

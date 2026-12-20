@@ -35,8 +35,10 @@ export function OPTIONS(req: Request) {
 
 export async function POST(req: Request) {
   let historial: Mensaje[];
+  let ingles = false;
   try {
-    const body = (await req.json()) as { historial?: unknown };
+    const body = (await req.json()) as { historial?: unknown; lang?: unknown };
+    ingles = body.lang === "en";
     if (!Array.isArray(body.historial) || body.historial.length > 40) throw new Error();
     historial = body.historial.map((m) => {
       const x = m as Mensaje;
@@ -49,7 +51,7 @@ export async function POST(req: Request) {
 
   try {
     const salida = (await llamarLLM({
-      sistema: SISTEMA,
+      sistema: ingles ? `${SISTEMA}\nEl cliente habla inglés: responde siempre en inglés (los campos de «datos» siguen el mismo esquema).` : SISTEMA,
       salida: { nombre: "responder_llamada", esquema: SALIDA },
       // El primer mensaje (saludo) es de la recepcionista; la API exige empezar por el usuario.
       mensajes: historial
