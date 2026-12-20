@@ -1,3 +1,4 @@
+import { celdaSegura } from "./texto";
 /**
  * Demo 4 · Facturas de proveedores a una hoja.
  * Datos de las facturas de ejemplo (ficticias), comprobaciones y exportación a CSV.
@@ -50,18 +51,20 @@ export const redondear = (n: number) => Math.round((n + Number.EPSILON) * 100) /
 export type Aviso = { campo: keyof FilaFactura; texto: string };
 
 /** Comprueba que cuadren base, tipo, cuota y total, y que no falten campos. */
-export function comprobar(f: FilaFactura): Aviso[] {
+export function comprobar(f: FilaFactura, lang: "es" | "en" = "es"): Aviso[] {
+  const en = lang === "en";
+  const eur = (n: number) => (en ? `€${n.toFixed(2)}` : `${n.toFixed(2).replace(".", ",")} €`);
   const a: Aviso[] = [];
-  if (!f.proveedor.trim()) a.push({ campo: "proveedor", texto: "Falta el proveedor" });
-  if (!f.numero.trim()) a.push({ campo: "numero", texto: "Falta el número de factura" });
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(f.fecha)) a.push({ campo: "fecha", texto: "Fecha con formato AAAA-MM-DD" });
-  if (f.nif && !/^[A-Z0-9]\d{7}[A-Z0-9]$/i.test(f.nif.replace(/[\s-]/g, ""))) a.push({ campo: "nif", texto: "El NIF no tiene buen formato" });
+  if (!f.proveedor.trim()) a.push({ campo: "proveedor", texto: en ? "Supplier is missing" : "Falta el proveedor" });
+  if (!f.numero.trim()) a.push({ campo: "numero", texto: en ? "Invoice number is missing" : "Falta el número de factura" });
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(f.fecha)) a.push({ campo: "fecha", texto: en ? "Date must be YYYY-MM-DD" : "Fecha con formato AAAA-MM-DD" });
+  if (f.nif && !/^[A-Z0-9]\d{7}[A-Z0-9]$/i.test(f.nif.replace(/[\s-]/g, ""))) a.push({ campo: "nif", texto: en ? "The tax ID (NIF) doesn't look right" : "El NIF no tiene buen formato" });
   const cuota = redondear((f.base * f.tipo) / 100);
-  if (Math.abs(cuota - f.cuota) > 0.02) a.push({ campo: "cuota", texto: `La cuota debería ser ${cuota.toFixed(2).replace(".", ",")} €` });
+  if (Math.abs(cuota - f.cuota) > 0.02) a.push({ campo: "cuota", texto: en ? `Tax amount should be ${eur(cuota)}` : `La cuota debería ser ${eur(cuota)}` });
   const total = redondear(f.base + f.cuota);
-  if (Math.abs(total - f.total) > 0.02) a.push({ campo: "total", texto: `Base + ${f.impuesto} = ${total.toFixed(2).replace(".", ",")} €` });
-  if (f.impuesto === "IGIC" && ![0, 3, 5, 7, 9.5, 15, 20].includes(f.tipo)) a.push({ campo: "tipo", texto: "Tipo de IGIC poco habitual" });
-  if (f.impuesto === "IVA" && ![0, 4, 5, 10, 21].includes(f.tipo)) a.push({ campo: "tipo", texto: "Tipo de IVA poco habitual" });
+  if (Math.abs(total - f.total) > 0.02) a.push({ campo: "total", texto: `${en ? "Net" : "Base"} + ${f.impuesto} = ${eur(total)}` });
+  if (f.impuesto === "IGIC" && ![0, 3, 5, 7, 9.5, 15, 20].includes(f.tipo)) a.push({ campo: "tipo", texto: en ? "Unusual IGIC rate" : "Tipo de IGIC poco habitual" });
+  if (f.impuesto === "IVA" && ![0, 4, 5, 10, 21].includes(f.tipo)) a.push({ campo: "tipo", texto: en ? "Unusual IVA (VAT) rate" : "Tipo de IVA poco habitual" });
   return a;
 }
 
@@ -71,6 +74,10 @@ export function aNumero(v: string): number {
   const n = s.includes(",") ? Number(s.replace(/\./g, "").replace(",", ".")) : Number(s);
   return Number.isFinite(n) ? n : 0;
 }
+
+const COLUMNAS_EN: Record<keyof FilaFactura, string> = {
+  archivo: "File", fecha: "Date", proveedor: "Supplier", nif: "Tax ID (NIF)", numero: "Number", base: "Net amount", impuesto: "Tax", tipo: "Rate %", cuota: "Tax amount", total: "Total",
+};
 
 const COLUMNAS: [keyof FilaFactura, string][] = [
   ["fecha", "Fecha"],
@@ -91,9 +98,9 @@ const num = (n: number) => n.toFixed(2).replace(".", ",");
  * CSV pensado para Excel en español: separador «;», coma decimal y BOM UTF-8
  * para que se lean bien las tildes. Las celdas que empiezan por = + - @ se protegen.
  */
-export function aCSV(filas: FilaFactura[]): string {
-  const proteger = (v: string) => (/^[=+\-@\t\r]/.test(v) ? `'${v}` : v);
-  const cab = COLUMNAS.map(([, t]) => t).join(";");
+export function aCSV(filas: FilaFactura[], lang: "es" | "en" = "es"): string {
+  const proteger = celdaSegura;
+  const cab = COLUMNAS.map(([k, t]) => (lang === "en" ? COLUMNAS_EN[k] : t)).join(";");
   const cuerpo = filas.map((f) =>
     COLUMNAS.map(([k]) => {
       const v = f[k];

@@ -19,19 +19,52 @@ const leerBase64 = (file: File) =>
     r.readAsDataURL(file);
   });
 
-const COLS: { k: keyof FilaFactura; t: string; num?: boolean; w?: string }[] = [
-  { k: "proveedor", t: "Proveedor", w: "220px" },
-  { k: "nif", t: "NIF", w: "110px" },
-  { k: "numero", t: "Número", w: "120px" },
-  { k: "fecha", t: "Fecha", w: "140px" },
-  { k: "base", t: "Base", num: true, w: "100px" },
-  { k: "impuesto", t: "Imp.", w: "86px" },
-  { k: "tipo", t: "%", num: true, w: "66px" },
-  { k: "cuota", t: "Cuota", num: true, w: "96px" },
-  { k: "total", t: "Total", num: true, w: "104px" },
+const COLS_BASE: { k: keyof FilaFactura; t: string; en: string; num?: boolean; w?: string }[] = [
+  { k: "proveedor", t: "Proveedor", en: "Supplier", w: "220px" },
+  { k: "nif", t: "NIF", en: "Tax ID", w: "110px" },
+  { k: "numero", t: "Número", en: "Number", w: "120px" },
+  { k: "fecha", t: "Fecha", en: "Date", w: "140px" },
+  { k: "base", t: "Base", en: "Net", num: true, w: "100px" },
+  { k: "impuesto", t: "Imp.", en: "Tax", w: "86px" },
+  { k: "tipo", t: "%", en: "%", num: true, w: "66px" },
+  { k: "cuota", t: "Cuota", en: "Tax amt", num: true, w: "96px" },
+  { k: "total", t: "Total", en: "Total", num: true, w: "104px" },
 ];
 
-export default function Facturas(_props: { lang: Lang }) {
+const T = {
+  es: {
+    leyendo: "Leyendo la factura…", extraida: (p: string) => `Extraída: ${p} (datos ya preparados en la demo).`,
+    pesa: (mb: number) => `El archivo pesa más de ${mb} MB.`, tipoMal: "Sube una imagen o un PDF.",
+    esEjemplo: "Es una de las facturas de ejemplo: datos ya preparados en la demo.",
+    sinClave: "Modo demo: sin clave no se extraen facturas propias. Te dejo una fila vacía para que veas cómo se rellena y se comprueba. El archivo no sale de tu navegador.",
+    enviando: "Enviando al extractor…", conModelo: "Extraída con el modelo. Revisa los campos marcados en rojo.",
+    fallo: "No se pudo extraer: te dejo la fila vacía para rellenarla a mano.",
+    aviso: "No subas facturas reales con datos personales. Usa las de ejemplo (empresas y NIF inventados). Lo que subas se queda en tu navegador.",
+    factura: "Factura", vision: "Visión con esquema", datosEj: "Datos de ejemplo",
+    usar: (p: string) => `Usar la factura de ejemplo de ${p}`, ejemplo: "Ejemplo", subir: "O sube una imagen o PDF",
+    max: (mb: number) => `Máx. ${mb} MB · puedes descargar un ejemplo y subirlo`, sinVista: "Vista previa de PDF no disponible:", alt: "Factura:",
+    descargarEj: "Descargar ejemplo", hojaAria: "Hoja de facturas", hoja: "Hoja", una: "factura", varias: "facturas",
+    csv: "Descargar CSV", empezar: "{t.empezar}", quitar: "Quitar", archivo: "facturas-proveedores.csv",
+  },
+  en: {
+    leyendo: "Reading the invoice…", extraida: (p: string) => `Extracted: ${p} (data already prepared in the demo).`,
+    pesa: (mb: number) => `The file is larger than ${mb} MB.`, tipoMal: "Upload an image or a PDF.",
+    esEjemplo: "That's one of the sample invoices: data already prepared in the demo.",
+    sinClave: "Demo mode: without a key your own invoices aren't extracted. Here's an empty row so you can see how it's filled in and checked. The file doesn't leave your browser.",
+    enviando: "Sending to the extractor…", conModelo: "Extracted by the model. Check the fields marked in red.",
+    fallo: "Couldn't extract it: here's an empty row to fill in by hand.",
+    aviso: "Don't upload real invoices with personal data. Use the samples (made-up companies and tax IDs). Whatever you upload stays in your browser.",
+    factura: "Invoice", vision: "Vision with schema", datosEj: "Sample data",
+    usar: (p: string) => `Use the sample invoice from ${p}`, ejemplo: "Sample", subir: "Or upload an image or PDF",
+    max: (mb: number) => `Max. ${mb} MB · you can download a sample and upload it`, sinVista: "PDF preview not available:", alt: "Invoice:",
+    descargarEj: "Download sample", hojaAria: "Invoice sheet", hoja: "Sheet", una: "invoice", varias: "invoices",
+    csv: "Download CSV", empezar: "Pick a sample invoice to start.", quitar: "Remove", archivo: "supplier-invoices.csv",
+  },
+};
+
+export default function Facturas({ lang }: { lang: Lang }) {
+  const t = T[lang];
+  const COLS = COLS_BASE.map((c) => ({ ...c, t: lang === "en" ? c.en : c.t }));
   const [filas, setFilas] = useState<FilaFactura[]>([]);
   const [vista, setVista] = useState<Vista | null>(null);
   const [estado, setEstado] = useState<string>("");
@@ -46,24 +79,24 @@ export default function Facturas(_props: { lang: Lang }) {
     const fila = FACTURAS_EJEMPLO[i];
     setVista({ nombre: fila.archivo, url: `/automatizaciones/facturas/${fila.archivo}`, tipo: "imagen" });
     setCargando(true);
-    setEstado("Leyendo la factura…");
+    setEstado(t.leyendo);
     // En modo demo los datos ya vienen extraídos; la pausa solo imita el proceso.
     setTimeout(() => {
       anadir({ ...fila });
       setCargando(false);
-      setEstado(`Extraída: ${fila.proveedor} (datos ya preparados en la demo).`);
+      setEstado(t.extraida(fila.proveedor));
     }, 650);
   };
 
   const subir = async (file: File | undefined) => {
     if (!file) return;
     if (file.size > MAX_MB * 1024 * 1024) {
-      setEstado(`El archivo pesa más de ${MAX_MB} MB.`);
+      setEstado(t.pesa(MAX_MB));
       return;
     }
     const esPdf = file.type === "application/pdf";
     if (!esPdf && !file.type.startsWith("image/")) {
-      setEstado("Sube una imagen o un PDF.");
+      setEstado(t.tipoMal);
       return;
     }
     const url = URL.createObjectURL(file);
@@ -73,16 +106,16 @@ export default function Facturas(_props: { lang: Lang }) {
     const ejemplo = FACTURAS_EJEMPLO.find((x) => x.archivo === file.name);
     if (ejemplo) {
       anadir({ ...ejemplo });
-      setEstado("Es una de las facturas de ejemplo: datos ya preparados en la demo.");
+      setEstado(t.esEjemplo);
       return;
     }
     if (!ENDPOINT) {
       anadir(filaVacia(file.name));
-      setEstado("Modo demo: sin clave no se extraen facturas propias. Te dejo una fila vacía para que veas cómo se rellena y se comprueba. El archivo no sale de tu navegador.");
+      setEstado(t.sinClave);
       return;
     }
     setCargando(true);
-    setEstado("Enviando al extractor…");
+    setEstado(t.enviando);
     try {
       const r = await fetch(ENDPOINT, {
         method: "POST",
@@ -92,10 +125,10 @@ export default function Facturas(_props: { lang: Lang }) {
       const fila = validarFactura(await r.json(), file.name);
       if (!r.ok || !fila) throw new Error("respuesta no válida");
       anadir(fila);
-      setEstado("Extraída con el modelo. Revisa los campos marcados en rojo.");
+      setEstado(t.conModelo);
     } catch {
       anadir(filaVacia(file.name));
-      setEstado("No se pudo extraer: te dejo la fila vacía para rellenarla a mano.");
+      setEstado(t.fallo);
     } finally {
       setCargando(false);
     }
@@ -105,38 +138,38 @@ export default function Facturas(_props: { lang: Lang }) {
     setFilas((l) => l.map((x, j) => (j === i ? { ...x, [k]: COLS.find((c) => c.k === k)?.num ? aNumero(v) : v } : x)));
 
   const descargar = () => {
-    const blob = new Blob([aCSV(filas)], { type: "text/csv;charset=utf-8" });
+    const blob = new Blob([aCSV(filas, lang)], { type: "text/csv;charset=utf-8" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = "facturas-proveedores.csv";
+    a.download = t.archivo;
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   };
 
   return (
     <div className={s.demo}>
-      <p className={s.notice}>No subas facturas reales con datos personales. Usa las de ejemplo (empresas y NIF inventados). Lo que subas se queda en tu navegador.</p>
+      <p className={s.notice}>{t.aviso}</p>
       <div className={s.split}>
-        <section className={s.frame} aria-label="Factura">
+        <section className={s.frame} aria-label={t.factura}>
           <div className={s.bar}>
-            <b>Factura</b>
-            <span className={s.mode}>{ENDPOINT ? "Visión con esquema" : "Datos de ejemplo"}</span>
+            <b>{t.factura}</b>
+            <span className={s.mode}>{ENDPOINT ? t.vision : t.datosEj}</span>
           </div>
           <div className={`${s.pad} ${s.demo}`}>
             <div className={f.samples}>
               {FACTURAS_EJEMPLO.map((x, i) => (
-                <button key={x.archivo} type="button" className={f.sample} onClick={() => usarEjemplo(i)} aria-label={`Usar la factura de ejemplo de ${x.proveedor}`}>
+                <button key={x.archivo} type="button" className={f.sample} onClick={() => usarEjemplo(i)} aria-label={t.usar(x.proveedor)}>
                   <img src={`/automatizaciones/facturas/${x.archivo}`} alt="" width={595} height={842} loading="lazy" />
-                  <span>Ejemplo {i + 1}</span>
+                  <span>{t.ejemplo} {i + 1}</span>
                 </button>
               ))}
             </div>
             <label className={f.drop}>
               <input type="file" accept="image/*,application/pdf" onChange={(e) => void subir(e.target.files?.[0])} />
               <span>
-                <b>O sube una imagen o PDF</b>
+                <b>{t.subir}</b>
                 <br />
-                <span className={s.small}>Máx. {MAX_MB} MB · puedes descargar un ejemplo y subirlo</span>
+                <span className={s.small}>{t.max(MAX_MB)}</span>
               </span>
             </label>
             <p className={s.small} aria-live="polite">
@@ -146,32 +179,32 @@ export default function Facturas(_props: { lang: Lang }) {
               <div className={`${f.preview} ${cargando ? f.scan : ""}`}>
                 {vista.tipo === "pdf" ? (
                   <object data={vista.url} type="application/pdf" aria-label={vista.nombre}>
-                    <p className={s.small}>Vista previa de PDF no disponible: {vista.nombre}</p>
+                    <p className={s.small}>{t.sinVista} {vista.nombre}</p>
                   </object>
                 ) : (
-                  <img src={vista.url} alt={`Factura: ${vista.nombre}`} />
+                  <img src={vista.url} alt={`${t.alt} ${vista.nombre}`} />
                 )}
               </div>
             )}
             <div className={s.btnRow}>
               {FACTURAS_EJEMPLO.map((x, i) => (
                 <a key={x.archivo} className={s.chip} href={`/automatizaciones/facturas/${x.archivo}`} download>
-                  Descargar ejemplo {i + 1}
+                  {t.descargarEj} {i + 1}
                 </a>
               ))}
             </div>
           </div>
         </section>
 
-        <section className={s.frame} aria-label="Hoja de facturas">
+        <section className={s.frame} aria-label={t.hojaAria}>
           <div className={s.bar}>
-            <b>Hoja · {filas.length} {filas.length === 1 ? "factura" : "facturas"}</b>
+            <b>{t.hoja} · {filas.length} {filas.length === 1 ? t.una : t.varias}</b>
             <button type="button" className={`${s.iconBtn} ${s.send}`} style={{ minHeight: 38 }} onClick={descargar} disabled={!filas.length}>
-              Descargar CSV
+              {t.csv}
             </button>
           </div>
           {filas.length === 0 ? (
-            <p className={`${s.pad} ${s.small}`}>Elige una factura de ejemplo para empezar.</p>
+            <p className={`${s.pad} ${s.small}`}>{t.empezar}</p>
           ) : (
             <div className={s.tableWrap}>
               <table className={`${s.table} ${s.cards} ${f.sheet}`}>
@@ -183,13 +216,13 @@ export default function Facturas(_props: { lang: Lang }) {
                       </th>
                     ))}
                     <th scope="col">
-                      <span className="sr-only">Quitar</span>
+                      <span className="sr-only">{t.quitar}</span>
                     </th>
                   </tr>
                 </thead>
                 <tbody>
                   {filas.map((fila, i) => {
-                    const avisos = comprobar(fila);
+                    const avisos = comprobar(fila, lang);
                     const mal = new Set(avisos.map((a) => a.campo));
                     return (
                       <tr key={fila.archivo}>
@@ -214,8 +247,8 @@ export default function Facturas(_props: { lang: Lang }) {
                           </td>
                         ))}
                         <td data-label="">
-                          <button type="button" className={s.chip} onClick={() => setFilas((l) => l.filter((_, j) => j !== i))} aria-label={`Quitar ${fila.archivo}`}>
-                            × <span className={f.quitar}>Quitar</span>
+                          <button type="button" className={s.chip} onClick={() => setFilas((l) => l.filter((_, j) => j !== i))} aria-label={`${t.quitar} ${fila.archivo}`}>
+                            × <span className={f.quitar}>{t.quitar}</span>
                           </button>
                         </td>
                       </tr>
@@ -225,9 +258,9 @@ export default function Facturas(_props: { lang: Lang }) {
               </table>
             </div>
           )}
-          {filas.some((x) => comprobar(x).length) && (
+          {filas.some((x) => comprobar(x, lang).length) && (
             <ul className={`${s.pad} ${f.warn}`}>
-              {filas.flatMap((x) => comprobar(x).map((a) => <li key={x.archivo + a.campo}>{`${x.proveedor || x.archivo}: ${a.texto}`}</li>))}
+              {filas.flatMap((x) => comprobar(x, lang).map((a) => <li key={x.archivo + a.campo}>{`${x.proveedor || x.archivo}: ${a.texto}`}</li>))}
             </ul>
           )}
         </section>

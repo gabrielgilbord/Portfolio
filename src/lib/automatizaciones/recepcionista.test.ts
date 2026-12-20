@@ -227,3 +227,79 @@ describe("saludos en inglés", () => {
     expect(responder(inicio("en"), "Good morning! The sink is blocked").datos.problema).toBe("The sink is blocked");
   });
 });
+
+describe("arreglos 20/12: el cliente no sigue el orden de las preguntas", () => {
+  it("empieza presentándose: guarda el nombre y pregunta el problema", () => {
+    let e = conversar("Hola, me llamo Pedro Suárez");
+    expect(e.datos).toMatchObject({ nombre: "Pedro Suárez" });
+    expect(e.datos.problema).toBeUndefined();
+    expect(e.paso).toBe("problema");
+    expect(e.historial.at(-1)?.texto).toMatch(/^Gracias, Pedro\. Cuénteme qué le pasa/);
+    e = responder(e, "Se me ha roto el grifo de la cocina");
+    expect(e.datos.problema).toBe("Se me ha roto el grifo de la cocina");
+    expect(e.paso).toBe("telefono");
+  });
+
+  it("se presenta y cuenta el problema en el mismo mensaje", () => {
+    const e = conversar("Hola, me llamo Pedro Suárez, se me ha roto el grifo de la cocina");
+    expect(e.datos).toMatchObject({ nombre: "Pedro Suárez", problema: "Se me ha roto el grifo de la cocina" });
+    expect(e.paso).toBe("telefono");
+  });
+
+  it("da la dirección cuando se le pide el teléfono: se apunta y se repite la pregunta", () => {
+    let e = conversar("Gotea el grifo", "Marta", "Calle Mayor 3, Telde");
+    expect(e.datos.zona).toBe("Calle Mayor 3, Telde");
+    expect(e.paso).toBe("telefono");
+    expect(e.historial.at(-1)?.texto).toMatch(/^Apuntado\. ¿En qué teléfono/);
+    e = responder(e, "655443322");
+    expect(e.paso).toBe("urgencia"); // la zona ya la tenía
+  });
+
+  it("«Sí, es urgente» cuando pregunta la zona no es una zona", () => {
+    const e = conversar("Gotea el grifo", "Marta", "655443322", "Sí, es urgente");
+    expect(e.datos.zona).toBeUndefined();
+    expect(e.datos.prioridad).toBe("urgente");
+    expect(e.paso).toBe("zona");
+    expect(e.historial.at(-1)?.texto).toMatch(/¿En qué zona o dirección/);
+  });
+
+  it("lo mismo en inglés", () => {
+    let e = ["Hi, my name is Peter Smith"].reduce(responder, inicio("en"));
+    expect(e.datos).toMatchObject({ nombre: "Peter Smith" });
+    expect(e.paso).toBe("problema");
+    expect(e.historial.at(-1)?.texto).toMatch(/^Thanks, Peter\. Tell me what's happening/);
+    e = ["The kitchen tap is leaking", "12 High Street, Maspalomas"].reduce(responder, e);
+    expect(e.datos.zona).toBe("12 High Street, Maspalomas");
+    expect(e.paso).toBe("telefono");
+    e = ["07700 900123", "yes it's urgent"].reduce(responder, ["Leaking tap", "Ann", "07700 900123"].reduce(responder, inicio("en")));
+    expect(e.datos.zona).toBeUndefined();
+    expect(e.datos.prioridad).toBe("urgente");
+  });
+
+  it("«se me sale el agua del calentador» da el aviso de seguridad", () => {
+    expect(avisoSeguridad("se me sale el agua del calentador")).toMatch(/llave de paso/);
+    expect(conversar("se me sale el agua del calentador").historial.at(-1)?.texto).toMatch(/^Mientras llega el técnico, cierre la llave de paso/);
+  });
+});
+
+describe("arreglos 20/12: confirmación y saludos", () => {
+  it("una respuesta que no es sí ni no en la confirmación no borra nada", () => {
+    let e = conversar("quería un presupuesto para cambiar la bañera", "Luis", "es en Vecindario y mi móvil 600 11 22 33");
+    expect(e.paso).toBe("confirmar");
+    e = responder(e, "presupuesto");
+    expect(e.paso).toBe("confirmar");
+    expect(e.historial.at(-1)?.texto).toMatch(/Dígame sí o no/);
+    e = responder(e, "no");
+    expect(e.paso).toBe("corregir");
+    e = responder(e, "correcto");
+    expect(e.paso).toBe("fin");
+    expect(e.datos.problema).toBe("Quería un presupuesto para cambiar la bañera");
+  });
+  it("un saludo solo recibe otro saludo", () => {
+    expect(conversar("Hola").historial.at(-1)?.texto).toBe("¡Hola! Cuénteme qué le pasa, aunque sea por encima.");
+    expect(["hi"].reduce(responder, inicio("en")).historial.at(-1)?.texto).toBe("Hello! Tell me what's happening, even roughly.");
+  });
+  it("muletillas fuera del problema", () => {
+    expect(conversar("Mira, el termo pierde agua por abajo").datos.problema).toBe("El termo pierde agua por abajo");
+  });
+});

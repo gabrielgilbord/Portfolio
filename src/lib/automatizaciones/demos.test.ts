@@ -102,9 +102,9 @@ describe("citas por WhatsApp", () => {
     expect(e.miCita).toBe("mia-2026-12-24-600");
     expect(e.historial.at(-1)?.texto).toMatch(/Reservado/);
 
-    e = hablar(e, "¿puedo cambiarla al viernes?", "a las 17:00");
+    e = hablar(e, "¿puedo cambiarla al lunes 28?", "a las 17:00"); // el viernes 25 es festivo
     const mia = e.agenda.find((c) => c.id === e.miCita)!;
-    expect(mia).toMatchObject({ dia: "2026-12-25", inicio: 1020 });
+    expect(mia).toMatchObject({ dia: "2026-12-28", inicio: 1020 });
 
     e = hablar(e, "al final no puedo ir, cancela");
     expect(e.miCita).toBeNull();
@@ -264,5 +264,92 @@ describe("casos encontrados probando a mano", () => {
     expect(e.historial.at(-1)?.texto).toMatch(/a las 10:00 no me cabe/);
     e = responderCita(e, "la primera");
     expect(e.agenda.find((c) => c.id === e.miCita)?.dia).toBe("2026-12-28");
+  });
+});
+
+describe("arreglos 20/12: festivos", () => {
+  it("calcula Pascua y los festivos de España y Canarias", async () => {
+    const { pascua, festivos, esFestivo } = await import("./fechas");
+    expect(pascua(2026)).toBe("2026-04-05");
+    expect(pascua(2027)).toBe("2027-03-28");
+    expect(festivos(2026)).toEqual(expect.arrayContaining(["2026-01-06", "2026-04-02", "2026-04-03", "2026-05-30", "2026-12-08", "2026-12-25"]));
+    expect(esFestivo("2026-12-25")).toBe(true);
+    expect(esFestivo("2026-12-24")).toBe(false);
+  });
+  it("citas: no ofrece horas el 25 de diciembre", () => {
+    expect(huecosLibres([], "2026-12-25", "manicura", "2026-12-21")).toEqual([]);
+    expect(nuevaConversacion("2026-12-21").agenda.some((c) => c.dia === "2026-12-25")).toBe(false);
+    const e = responderCita(nuevaConversacion("2026-12-21"), "¿tenéis hueco el viernes 25 para manicura?");
+    expect(e.historial.at(-1)?.texto).toMatch(/estamos cerrados \(es festivo\)/);
+    expect(e.historial.at(-1)?.huecos).toBeUndefined();
+  });
+  it("presupuestos: un recordatorio que cae en festivo pasa al siguiente día hábil", () => {
+    expect(siguienteHabil("2026-12-25", { soloLaborables: true, festivos: [] })).toBe("2026-12-28");
+    expect(siguienteHabil("2027-01-06", { soloLaborables: true, festivos: [] })).toBe("2027-01-07");
+  });
+});
+
+describe("arreglos 20/12: reseñas y género", () => {
+  const t = { cliente: "Nayra S.", trabajo: "Cambio de grifo", terminado: new Date(2026, 11, 21, 12, 30) };
+  it("detecta quejas con palabras propias", () => {
+    expect(clasificar("quedó regular, el grifo hace ruido")).toBe("negativa");
+    expect(clasificar("It's a bit noisy now")).toBe("negativa");
+    const ev = planResenas(t, REGLAS_RESENAS, { texto: "quedó regular, el grifo hace ruido", trasHoras: 2 });
+    expect(ev.map((x) => x.tipo)).toEqual(["mensaje", "aviso-dueno", "mensaje", "fin"]);
+  });
+  it("una respuesta concreta que no es positiva también llega al dueño", () => {
+    const ev = planResenas(t, REGLAS_RESENAS, { texto: "lo de la cocina lo hablamos mañana con calma", trasHoras: 2 });
+    expect(ev.map((x) => x.tipo)).toEqual(["mensaje", "aviso-dueno", "mensaje", "fin"]);
+    expect(ev[1].texto).toMatch(/conviene leerlo/);
+    expect(planResenas(t, REGLAS_RESENAS, { texto: "ok", trasHoras: 2 }).map((x) => x.tipo)).toEqual(["mensaje", "gracias", "fin"]);
+  });
+  it("sin género en los textos", () => {
+    const ev = planResenas(t, REGLAS_RESENAS, { texto: "fatal", trasHoras: 2 });
+    expect(ev[1].texto).toMatch(/^⚠️ Queja de Nayra S\. sobre «Cambio de grifo»/);
+    expect(ev[1].texto).not.toMatch(/content[oa]/);
+    const p: Presupuesto = { id: "P", cliente: "Rosa M.", concepto: "Cambio de termo", importe: 1, enviado: "2026-12-14", estado: "enviado", canal: "correo" };
+    const textos = planRecordatorios(p, REGLAS_POR_DEFECTO, "2026-12-15").recordatorios.map((r) => r.texto).join(" ");
+    expect(textos).not.toMatch(/interesad[oa]|contento|content[ao]|seguro de|list[oa] para/);
+    expect(textos).toMatch(/si te sigue interesando lo de cambio de termo/);
+  });
+});
+
+describe("arreglos 20/12: citas y facturas en inglés", () => {
+  const hoy = "2026-12-21"; // lunes
+  const habla = (e: EstadoCitas, ...t: string[]) => t.reduce((x, m) => responderCita(x, m, 600), e);
+  it("entiende días, horas e intenciones en inglés", () => {
+    expect(detectarDia("tomorrow", hoy)).toBe("2026-12-22");
+    expect(detectarDia("on Thursday", hoy)).toBe("2026-12-24");
+    expect(detectarDia("the 29th", hoy)).toBe("2026-12-29");
+    expect(detectarHora("at 5pm")).toBe(17 * 60);
+    expect(detectarHora("10:30 am")).toBe(10 * 60 + 30);
+    expect(detectarIntencion("Can you move it to Friday?")).toBe("cambiar");
+    expect(detectarIntencion("Cancel my appointment")).toBe("cancelar");
+    expect(detectarIntencion("Any slots on Thursday?")).toBe("reservar");
+  });
+  it("reserva, mueve y cancela una cita en inglés, y dice cerrado en festivo", () => {
+    let e = nuevaConversacion(hoy, "en");
+    expect(e.historial[0].texto).toContain("Example Beauty");
+    e = habla(e, "Any slots on Tuesday for a manicure?");
+    const r1 = e.historial.at(-1)!;
+    expect(r1.texto).toMatch(/^For a manicure on Tuesday 22 December I have: /);
+    e = habla(e, `at ${r1.huecos![0]}`);
+    expect(e.historial.at(-1)!.texto).toMatch(/^Booked! Manicure on Tuesday 22 December at /);
+    e = habla(e, "When is my appointment?");
+    expect(e.historial.at(-1)!.texto).toMatch(/^You have a manicure on Tuesday 22 December/);
+    e = habla(e, "Can you move it to Friday?");
+    expect(e.historial.at(-1)!.texto).toBe("We're closed on Friday 25 December (public holiday). Would another day work?");
+    e = habla(e, "Cancel my appointment");
+    expect(e.historial.at(-1)!.texto).toMatch(/^Done: I've cancelled your manicure/);
+    const todo = e.historial.filter((m) => m.de === "negocio").map((m) => m.texto).join(" ");
+    expect(todo).not.toMatch(/[¿¡áéíóú]|\b(el|de|las|tienes|hueco)\b/i);
+  });
+  it("las comprobaciones y el CSV de facturas salen en inglés", () => {
+    const mal = { ...FACTURAS_EJEMPLO[0], cuota: 1, proveedor: "" };
+    const av = comprobar(mal, "en").map((a) => a.texto);
+    expect(av).toContain("Supplier is missing");
+    expect(av).toContain("Tax amount should be €35.24");
+    expect(aCSV([FACTURAS_EJEMPLO[0]], "en").split("\r\n")[0]).toBe("\uFEFFDate;Supplier;Tax ID (NIF);Number;Net amount;Tax;Rate %;Tax amount;Total");
+    expect(comprobar(mal)[0].texto).toBe("Falta el proveedor");
   });
 });

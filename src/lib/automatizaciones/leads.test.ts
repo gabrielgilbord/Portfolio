@@ -123,3 +123,16 @@ describe("casos encontrados probando a mano", () => {
     expect(a).toBe("Nuevo contacto (Formulario web)\nSin nombre · marta.gil@example.com\nPide información · Nuevo");
   });
 });
+
+describe("arreglos 20/12: CSV y duplicado", () => {
+  it("los teléfonos salen sin apóstrofo y las fórmulas siguen protegidas", async () => {
+    const { celdaSegura } = await import("./texto");
+    expect(celdaSegura("+34612345678")).toBe("+34612345678");
+    expect(celdaSegura("-10,00")).toBe("-10,00");
+    expect(celdaSegura("=SUM(A1)")).toBe("'=SUM(A1)");
+    expect(celdaSegura("+cmd|' /C calc'!A0")).toBe("'+cmd|' /C calc'!A0");
+    expect(celdaSegura("-2+3+cmd")).toBe("'-2+3+cmd");
+    const l = extraerLead({ canal: "web", texto: "hola", telefono: "611 22 33 44" }, AHORA, "1");
+    expect(aCSV([l]).split("\r\n")[1]).toContain(",+34611223344,");
+  });
+});

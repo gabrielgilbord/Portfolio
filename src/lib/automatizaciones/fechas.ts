@@ -57,3 +57,29 @@ export function fechaCortaEn(d: Dia, lang: "es" | "en"): string {
   const x = aUTC(d);
   return `${DIAS_EN[x.getUTCDay()].slice(0, 3)} ${x.getUTCDate()} ${MESES_EN[x.getUTCMonth()].slice(0, 3)}`;
 }
+
+/** Domingo de Pascua (algoritmo de Gauss/Butcher para el calendario gregoriano). */
+export function pascua(y: number): Dia {
+  const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4;
+  const f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30;
+  const i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451);
+  const mes = Math.floor((h + l - 7 * m + 114) / 31), dia = ((h + l - 7 * m + 114) % 31) + 1;
+  return `${y}-${String(mes).padStart(2, "0")}-${String(dia).padStart(2, "0")}`;
+}
+
+/**
+ * Festivos nacionales de España y de Canarias (Jueves Santo y Día de Canarias).
+ * No incluye festivos locales ni los traslados de festivos que caen en domingo, que cambian cada año y en cada sitio.
+ */
+export function festivos(y: number): Dia[] {
+  const fijos = ["01-01", "01-06", "05-01", "05-30", "08-15", "10-12", "11-01", "12-06", "12-08", "12-25"].map((md) => `${y}-${md}`);
+  const p = pascua(y);
+  return [...fijos, sumarDias(p, -3), sumarDias(p, -2)].sort();
+}
+
+const cacheFestivos = new Map<number, Set<Dia>>();
+export function esFestivo(d: Dia): boolean {
+  const y = Number(d.slice(0, 4));
+  if (!cacheFestivos.has(y)) cacheFestivos.set(y, new Set(festivos(y)));
+  return cacheFestivos.get(y)!.has(d);
+}

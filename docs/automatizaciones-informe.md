@@ -201,3 +201,21 @@ La parte interactiva de la recepcionista ya funciona en inglés en `/en/automati
 Verificado: `npm test` **101/101** (7 tests nuevos en inglés), typecheck, build, Playwright de la demo en inglés a 390 y 1366 px **18/18** sin errores de consola, una conversación libre en inglés escrita a mano (con corrección del nombre) y regresión **68/68 + 126/126** y rastreo de rutas sin fallos. **Sin verificar:** el micrófono y la voz en inglés (aquí no hay micrófono).
 
 Quedan solo en español las demos 3 (citas) y 4 (facturas a hoja).
+
+## Arreglos del 20/12/2026 (fallos encontrados en producción)
+
+Cada fallo tiene su test en Vitest y su comprobación en el navegador (`arreglos.py`, 18/18).
+
+| Fallo | Arreglo |
+|---|---|
+| Recepcionista: «Hola, me llamo Pedro Suárez» se guardaba como problema | Solo se guarda como problema un texto que describe algo (oficio, urgencia, riesgo o al menos 3 palabras con contenido). El saludo y el nombre se apuntan donde toca. |
+| Recepcionista: una dirección dada al pedir el teléfono se perdía | Los datos que da el cliente fuera de orden se guardan en su campo y se salta la pregunta. |
+| Recepcionista: «Sí, es urgente» se guardaba como zona | La pregunta de zona rechaza urgencias, sí/no, teléfonos, nombres y oficios. |
+| Recepcionista: «se me sale el agua del calentador» sin aviso | Ahora da el aviso de seguridad y se marca urgente (también en inglés: «flooding», «burst»…). |
+| Citas ofrecía huecos el 25 de diciembre | Festivos nacionales (más Jueves y Viernes Santo) cerrados en el chat y en la agenda («Cerrado · festivo»). No incluye festivos autonómicos ni locales. |
+| Cobros y presupuestos programaban avisos en Navidad | Los días hábiles se saltan los mismos festivos. |
+| Reseñas: «quedó regular, el grifo hace ruido» no se detectaba | Más palabras de queja, y un comentario neutro con contenido pasa al dueño para que lo lea y no se pide reseña. |
+| Género («no ha quedado contento», «sigues interesado») | Textos reescritos sin género. |
+| Citas y Facturas de proveedores, en español en la versión inglesa | Traducidas (chat, agenda, contador, hoja, avisos y CSV). Las facturas de ejemplo siguen siendo españolas, porque es lo que la demo procesa. |
+| CRM: el ejemplo de duplicado solo funcionaba tras el de Instagram | Si el contacto original no está, se añade antes. |
+| CRM: apóstrofo delante de los teléfonos en el CSV | La protección contra fórmulas ya no toca teléfonos ni importes (`+34…`, `-10,00`) y sigue protegiendo `=`, `@` y `+`/`-` seguidos de texto. |

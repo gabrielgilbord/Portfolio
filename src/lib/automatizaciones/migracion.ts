@@ -2,7 +2,7 @@
  * Demo 8 · De Excel a un programa de facturación.
  * Mapeo de columnas, normalización (fechas, importes, NIF), validación e informe. Funciones puras.
  */
-import { normalizar } from "./texto";
+import { celdaSegura, normalizar } from "./texto";
 import { validarDoc } from "./nif";
 import type { Tabla } from "./hoja";
 
@@ -357,7 +357,7 @@ export function procesar(tabla: Tabla, mapeo: Mapeo): Resultado {
 /* ---------------------------------------------------------------- exportación */
 
 const csvCelda = (v: string, sep: string) => {
-  const s = /^[=+\-@\t\r]/.test(v) ? `'${v}` : v;
+  const s = celdaSegura(v);
   return s.includes(sep) || /["\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 };
 

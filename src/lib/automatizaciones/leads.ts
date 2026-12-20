@@ -2,7 +2,7 @@
  * Demo 6 · Contactos que llegan solos al CRM.
  * Extracción por reglas, deduplicación, etapas, recordatorios y exportación: funciones puras.
  */
-import { capitalizar, contiene, normalizar } from "./texto";
+import { capitalizar, celdaSegura, contiene, normalizar } from "./texto";
 
 export type Idioma = "es" | "en";
 export type Canal = "web" | "instagram" | "correo" | "whatsapp";
@@ -253,7 +253,7 @@ export function avisoDueno(l: Lead, fusionado: boolean, lang: Idioma): string {
 export const COLUMNAS_CSV = ["First Name", "Last Name", "Email", "Phone Number", "Lead Status", "Lead Source", "Interest", "Priority", "Notes", "Create Date", "Last Activity Date"];
 
 const celda = (v: string) => {
-  const s = /^[=+\-@\t\r]/.test(v) ? `'${v}` : v;
+  const s = celdaSegura(v);
   return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 };
 

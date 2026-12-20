@@ -3,7 +3,7 @@
  * Reglas de calendario como funciones puras: dado un presupuesto, las reglas y el día de hoy,
  * devuelve qué recordatorios saldrían, cuándo y con qué texto.
  */
-import { diasEntre, esFinDeSemana, fechaLargaEn, sumarDias, type Dia } from "./fechas";
+import { diasEntre, esFestivo, esFinDeSemana, fechaLargaEn, sumarDias, type Dia } from "./fechas";
 
 export type EstadoPresupuesto = "enviado" | "aceptado" | "rechazado";
 export type Canal = "correo" | "whatsapp";
@@ -51,11 +51,12 @@ export type Plan = {
   fin: { motivo: "aceptado" | "rechazado" | "maximo" | "pendiente"; texto: string };
 };
 
-/** Mueve un día al siguiente día hábil según las reglas. */
+/** Mueve un día al siguiente día hábil según las reglas (fines de semana, festivos de España y Canarias y festivos propios). */
 export function siguienteHabil(d: Dia, r: Pick<Reglas, "soloLaborables" | "festivos">): Dia {
   let x = d;
   for (let i = 0; i < 14; i++) {
-    if ((r.soloLaborables && esFinDeSemana(x)) || r.festivos.includes(x)) x = sumarDias(x, 1);
+    // Con «solo laborables» también se saltan los festivos nacionales y de Canarias
+    if ((r.soloLaborables && (esFinDeSemana(x) || esFestivo(x))) || r.festivos.includes(x)) x = sumarDias(x, 1);
     else return x;
   }
   return x;
@@ -105,7 +106,7 @@ export function textoRecordatorio(p: Presupuesto, intento: number, maximo: numbe
     };
   return {
     asunto: "¿Seguimos con lo tuyo?",
-    texto: `Hola, ${n}. Solo por saber si sigues interesado en ${c}. Si te encaja, podemos buscar fecha; si no, no pasa nada, me lo dices y no te escribo más.`,
+    texto: `Hola, ${n}. Solo por saber si te sigue interesando lo de ${c}. Si te encaja, podemos buscar fecha; si no, no pasa nada, me lo dices y no te escribo más.`,
   };
 }
 
